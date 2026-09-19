@@ -1,0 +1,52 @@
+# Editing and regeneration
+
+## In Unity
+
+1. Open the delivered world scene.
+2. Choose **Turku → Save editable copy** and use that copy for your work.
+3. Buildings are individually selectable under `TURKU / Buildings / Chunk_*`. Each shell contains LOD0 and LOD1 objects. Geometry and collision are already stored as native readable Mesh assets.
+4. Move, rotate, scale or replace the building group. For bespoke replacement meshes, also update its collider and LOD renderers. The delivered meshes use world-space vertex coordinates; use a parent group for placement rather than assuming each mesh has a centred pivot.
+5. Keep new objects under `ManualEdits`. Saving a working copy protects the delivered baseline scene.
+
+Meshes are editable through the included source generator and any suitable mesh-editing tool. This project does not include ProBuilder or a custom vertex-editing GUI. Terrain is chunked mesh terrain, not a Unity `TerrainData` asset with paint brushes.
+
+## Regenerate offline
+
+Python is needed only for regeneration, not for playing:
+
+```sh
+python -m pip install -r Tools/requirements.txt
+python Tools/build_world.py
+python Tools/validate_project.py
+```
+
+Run these commands from the project root, preferably with Unity closed. The generator reads the bundled clipped source database and elevation samples; it makes no network requests.
+
+- `Assets/Turku/Data/map.geojson`: local metre footprints, paths, parks, walls and tags. Edit coordinates or a building's height/levels/roof tags here.
+- `Assets/Turku/Data/elevation.json`: original queried elevation samples and grid description.
+- `Assets/Turku/Data/registration.json`: coordinate registration and boundary.
+- `Assets/Turku/Data/trees.csv`: instanced tree placements. Columns are x, y, z, scale and rotation in degrees. Direct CSV edits change visual instances. To update the associated trunk colliders consistently, change the source map/tree generation and regenerate.
+- `Tools/build_world.py`: terrain, dimensions, palette, roof and simplification rules.
+
+The generator records SHA-256 hashes in `Tools/generated-files.json`. When an output has changed since generation, it leaves that file intact and writes a `.regenerated` proposal beside it. **It preserves the whole file; it does not merge individual Unity objects.** Review proposed changes in a copied project. Changes to an asset's `.meta` file are also preserved.
+
+The generator does not delete obsolete assets automatically. This avoids deleting manual work; unused meshes can be removed after you verify a new scene.
+
+Source feature IDs are retained in object and mesh names, so a building can be traced back to its data entry. OSM-derived database modifications must retain the ODbL licence.
+
+## Performance settings
+
+- Buildings: simple LOD0 shell and a simplified LOD1 shell. Distant LODs omit the separate facade mesh.
+- World: 128 m grouping, separate terrain/streets/buildings/bridges/water/vegetation/props.
+- Trees: shared near/far mesh, GPU instancing, 128 m batches, 220 m LOD switch, 900 m perspective cull. The overhead view shows all trees using the simpler mesh.
+- One shared material using surface IDs; individual window panels are combined per building, with no per-window GameObjects or textures.
+- Static batching flags on static objects, plus URP SRP batching.
+- 110 m shadow distance, 2× MSAA, no realtime light per streetlight.
+
+Chunks support culling and editing. They are not additive streaming scenes: the complete world and collision are loaded. Occlusion has not been baked and no target-PC performance guarantee is made.
+
+## Individual windows
+
+`Data/facade-placements.json` records each opening centre (the bottom centre in world metres), horizontal right vector (X,Z), width, height, kind and evidence basis. To change a layout, copy that building ID and its array to `Data/facade-overrides.json` under `buildings`, then adjust the records and rebuild. Overrides are source inputs and are never overwritten by the generator. A record outside the authorised map boundary is omitted. Most generated records are estimates, not a manual photographic survey.
+
+Roads and visible terrain are rebuilt together. `Collision_Terrain_*` stores the continuous supporting surface; `Terrain_*` stores the visible ground with road/paving cut-outs. This prevents competing surfaces from flickering.

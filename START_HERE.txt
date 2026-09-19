@@ -1,0 +1,16 @@
+TURKU WORLD 0.1.3
+
+ALREADY HAVE A WORKING MAP?
+In Unity choose Assets > Import Package > Custom Package.
+Select Turku_Trees_Textures.unitypackage and click Import.
+The package updates the trees and surface assets. Your scene stays in place.
+Back up any meshes or materials you have edited before importing.
+
+OPENING THE FULL PROJECT FOR THE FIRST TIME
+1. Extract TurkuWorld.zip.
+2. Open the TurkuWorld folder using Unity 6000.3.10f1 in Unity Hub.
+   Windows users can also double-click OPEN_TURKU.cmd.
+3. Allow package/asset import to finish. Press Play.
+
+The saved map is Assets/Turku/Scenes/TurkuWorld.unity.
+See Documentation/VISUAL_UPDATE.md for changes and testing limits.

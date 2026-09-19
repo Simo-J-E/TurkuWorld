@@ -1,0 +1,77 @@
+# Turku World
+
+A simple, playable Unity world for the area in your screenshot. The scene and meshes are already generated. You do not need Python to open or play it.
+
+This is the first world module for **Greater Good**. The map module stays in `Assets/Turku`; your own gameplay systems and scenes belong in `Assets/Game`.
+
+**Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
+
+**Version 0.2.0:** repaired streets and roof geometry, lightweight placed windows, corrected textures and an additional **200 metres west**. The expanded world is already in the scene. See [update notes](Documentation/WEST200_UPDATE.md).
+
+## Start on GitHub
+
+Extract the ZIP and publish the **contents of `TurkuWorld`** as the repository root using GitHub Desktop or Git. The `.gitignore`, `.gitattributes`, `.editorconfig` and GitHub Actions workflow are included. No Git LFS setup or CI secrets are needed for this baseline.
+
+[GitHub setup instructions](Documentation/GITHUB.md) · [Working on the game](CONTRIBUTING.md)
+
+CI checks repository files and saved map geometry on pushes and pull requests. It does not build or play-test Unity. Keep `.meta` files tracked, and commit `Packages/packages-lock.json` after Unity creates it on the first successful import.
+
+## Open and play
+
+1. Close Unity and extract this ZIP to a new folder for a clean start.
+2. On Windows, double-click **`OPEN_TURKU.cmd`** inside the extracted `TurkuWorld` folder. It starts Unity with the actual map scene explicitly selected. On macOS, use `OPEN_TURKU.command`.
+3. Use Unity **6000.3.10f1** and allow the first package download and asset import to finish. You can also add the project folder in Unity Hub; the updated startup script opens the saved city on first import.
+4. The Scene view frames the city. The Hierarchy contains **TURKU - original map + 200m west - metres**, with Terrain, Buildings, Streets, Bridges, Water and other groups beneath it. If needed, choose **Turku → Open playable world**, then **Turku → Frame whole map**.
+5. Press **Play**, then click the Game view.
+
+If Unity requests a restart after installing the Input System package, accept it. All map geometry is saved in `Assets/Turku/Scenes/TurkuWorld.unity`; there is no generation step before playing or editing.
+
+If Unity still shows an empty scene, open that `.unity` file from the Project window. If the Turku menu is missing or meshes do not appear, check **Window → General → Console** and share the first red error together with the Hierarchy. An import/compilation failure needs that error to diagnose; it is not a request to place buildings manually.
+
+| Control | Action |
+|---|---|
+| WASD + mouse | Walk and look |
+| Left Shift | Sprint; faster movement while flying |
+| Space | Jump |
+| F | Free flight; press again to return to the last walking position |
+| Q / E | Fly down / up |
+| M | Overhead view aligned with the screenshot |
+| Mouse wheel in overhead view | Zoom |
+| R | Return to the starting point |
+| Esc / click | Release / capture the mouse |
+| F1 | Show or hide control help |
+
+Falling into the river returns you to the start. Buildings have exteriors, not full interiors.
+
+## Included
+
+- Approximately **2,196 × 1,049 metres**, covering the original rectangle plus the authorised 200 m western strip.
+- **1,620 building shells/parts**, with individual selectable objects and two geometry LODs. This is not a count of separate real-world buildings.
+- **4,314 street, path and stair segments**, plus mapped courtyards and passages.
+- **8 bridge structures or visible bridge portions**, including road/rail crossings as well as river bridges.
+- **4,348 instanced trees**, mapped walls, embankments and **479 simple streetlights**.
+- Terrain, collision, materials, C# player controls, flight and overhead cameras.
+- Editable source geometry and offline regeneration tools.
+- Updated texture/tree reviews: `Documentation/trees-materials-preview.png` and `facades-materials-preview.png`. These are independent renders, not Unity screenshots.
+
+## Accuracy and testing
+
+**This is a geographic prototype, not an exact 1:1 reconstruction.** One Unity unit equals one metre. Six mapped road intersections establish the screenshot alignment, with a **6.44 m RMS fitting residual**. That residual is not an overall accuracy guarantee.
+
+Layout comes from OpenStreetMap coordinates. Terrain uses 990 real EU-DEM elevation samples, with interpolation and documented adjustments. Heights, façades, bridge profiles and many small details are simplified or estimated. Read `Documentation/ACCURACY.md` for the differences and missing data.
+
+**Unity was not installed in the production environment.** The scene has not been opened or play-tested in Unity here. File references, mesh buffers, clipping, spawn ground and bridge surfaces were checked outside Unity. The preview images were also rendered outside Unity and do not validate the URP shader. See `Documentation/VALIDATION.md` and `validation.json`.
+
+## Performance and editing
+
+Geometry is divided into 128 m chunks. Buildings have LODs, windows are baked as lightweight panels in a combined detail mesh per building, and trees share two meshes with instancing and distance culling. Shadows are limited to 110 m. Frame rates have not been measured on your PC.
+
+Use **Turku → Save editable copy** before making scene changes. Buildings can be moved, rotated, scaled or replaced individually. Keep additions under `ManualEdits`. Changing a source footprint or height is described in `Documentation/EDITING.md`.
+
+The generator preserves modified files and writes proposed replacements with a `.regenerated` suffix. It does not automatically merge your edits.
+
+## Build a Windows application
+
+Install Windows Build Support for this editor version. Open **File → Build Profiles**, select Windows, and build. The world scene is already included in the build scene list. No executable has been built here.
+
+Map © OpenStreetMap contributors, ODbL 1.0. Elevation: EU-DEM / Copernicus, modified. See `Documentation/CREDITS.md`.

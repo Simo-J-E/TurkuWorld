@@ -1,0 +1,48 @@
+# Accuracy, estimates and missing data
+
+## Boundary and scale
+
+The supplied 1774 × 932 Google Maps screenshot defines the original area. Version 0.2.0 adds the user-authorised 200 m western strip, checked against the supplied wider Google Maps screenshot. The other three boundaries and original coordinate origin stay fixed. The visible landmarks and street intersections identify central Turku, including the Aura River, Vartiovuori, Samppalinna and the visible portion of Kupittaa.
+
+OpenStreetMap coordinates were projected into ETRS-TM35FIN (EPSG:3067). A uniform similarity transformation aligns the coordinate system to six road-centre intersections picked in the image. Geometry remains metre-based and is clipped to the resulting rectangle. The fit uses approximately 1.1252 metres per screenshot pixel, with a 6.439 m RMS control residual. The selected Hämeenkatu/Uudenmaankatu and Sirkkalankatu/Kaskenkatu coordinate anchors are approximately 621.87 m apart geodesically. These figures are derived from mapped coordinates, not field measurements.
+
+`Assets/Turku/Data/registration.json` records every control point, coordinate, residual, transform and corner. Coordinates in `map.geojson` are local metres: its x becomes Unity X and its y becomes Unity Z. They are not longitude/latitude despite the GeoJSON container format.
+
+The screenshot contains perspective-displaced roofs, foliage and labels. It is not an orthorectified survey image. Buildings and tree tops can therefore differ from a strict overhead view even where ground positions align. The control residual is not a bound on every feature's error. Image-edge placement remains approximate.
+
+## What is sourced, estimated or incomplete
+
+| Item | Basis and limitation |
+|---|---|
+| Geographic location and spacing | Retrieved OpenStreetMap geometry. Community mapping, not independently surveyed or verified for every object. |
+| River outline and bridges | Mapped polygon boundaries, clipped to the image extent. River bathymetry and bridge engineering dimensions were not available. |
+| Building footprints and courtyard holes | Mapped polygons and building parts. Parent footprints are removed where mapped parts overlap to avoid duplicate volumes. |
+| Through-block passages | Mapped `building_passage` routes open the lower 3.2 m of intersected shells. Additional unmapped doors, gates and covered passages may be missing. |
+| Building heights | Explicit height tags where available; otherwise mapped storeys × 3.05 m plus a small plinth, or a size/use-based estimate. Every delivered shell has a record in `building-estimates.json`. Floor counts do not establish exact metre heights. |
+| Roofs | Uses roof tags where present, with low-poly simplification. Several complex, hipped, mansard and asymmetric types become simpler ridge roofs. Domes and spires use simple tent/conical forms. Untagged roofs are estimated. |
+| Façades | Mapped material/colour tags where present; otherwise estimated. Individually baked window/door records use footprint and storey estimates, with reference-informed cathedral detailing and an estimated observatory profile. Most windows are not individually matched to photographs. No building interiors. |
+| Terrain | EU-DEM v1.1, nominal 25 m data, queried on a roughly 50 m grid: 990 actual samples (902 original + 88 west). Smoothed and resampled to a shared 8 m mesh triangulation. The denser mesh does not increase source elevation accuracy. This is coarse surface data, not a city bare-earth survey. |
+| Terrain adjustments | Land is kept at least 2.8 m high; riverbed is −3.2 m and water is +0.35 m in the local scene. These are gameplay estimates. They are not surveyed river levels or depths. |
+| Local ground height | Coarse elevation may include vegetation/building influence and may underestimate hill peaks or miss abrupt slopes. Fine retaining-wall and stair elevations remain approximate. |
+| Foundations | Solid plinths span sampled ground heights so shells meet the terrain. Base elevations use a local percentile, not surveyed building datum. |
+| Roads | Mapped centrelines and separate sidewalks where present. Width tags are used where available; most widths are estimated by road type. Roads and supporting ground collision share the same piecewise-planar surface, with a 4.5 cm visual lift. Visible ground is cut away underneath. Widths, inferred 1.25 m sidewalk bands and small junction details remain estimated. |
+| Steps | Source step routes have continuous sloping walking collision. Individual surveyed stair treads, landings and heights are not reconstructed. |
+| Bridges | Mapped footprints, raised solid decks, continuous railing collision and 12 m approach slabs. Deck curvature, clearances, railing dimensions and approach grades are estimated. |
+| Trees | Mapped positions, filtered out of building interiors, road corridors, the river and image-edge overhangs. Tree height uses a tag where available, otherwise an estimate. Shared low-poly canopy shapes; unmapped trees and shrubs can be missing. |
+| Walls and fences | Mapped lines with estimated heights and simple solid geometry. Crossings with mapped paths/roads are opened for exploration. No gate mechanics. |
+| Streetlights and other props | Mapped lamp positions with an estimated shared design. The lamps are decorative and do not each add a realtime light. Limited generic waterfront and park detail. |
+| Date differences | Current retrieved map data may differ from the screenshot's unknown imagery date. Individual buildings, removed objects, construction and altered paths were not exhaustively reconciled. |
+
+## Source access
+
+Google Maps lookups did not produce a usable live map in this environment. Your screenshot was used for visual identification, alignment and the boundary. Google 3D models, tiles, aerial textures and Street View imagery were not downloaded into the project.
+
+Turku's open-data catalogue was reachable, but requests for its detailed feature layers were blocked. No city LiDAR, CityGML buildings or high-resolution terrain could be retrieved. OpenStreetMap and EU-DEM were used instead. The delivered model therefore does not claim the accuracy of Turku's official 3D city model.
+
+The output is limited to the original registered rectangle plus exactly 200 m along its western edge. No further area from the larger screenshot is generated. Partly visible structures are cut at the boundary.
+
+## Most useful future refinement
+
+Replace the terrain with a local high-resolution bare-earth DTM, refine screenshot alignment using unobscured ground points, and inspect the bridge approaches and small passages in Unity. Those changes would improve accuracy more than additional decoration.
+
+Roof heights are included in tagged total height. Roof directions use the mapped downhill compass direction. Related parts share one sampled base. The cathedral belfry’s missing lower datum is estimated at 55 m above that base to align it with the mapped supporting tower. Complex roof shapes and conflicting part tags are still simplified; this is not a measured heritage model.

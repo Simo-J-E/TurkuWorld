@@ -1,0 +1,90 @@
+[
+  {
+    "asset": "Plaster001",
+    "file": "Plaster001_Color.jpg",
+    "source": "https://ambientcg.com/a/Plaster001",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Plaster001/Plaster001_SQ_Color.jpg?17825",
+    "license": "CC0-1.0",
+    "sha256": "ec76d207b21370cd3dbc7a02ac678e877396e51162c210241cccfa164c127fcd",
+    "dimensionX_cm": 0,
+    "dimensionY_cm": 0,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "Bricks052",
+    "file": "Bricks052_Color.jpg",
+    "source": "https://ambientcg.com/a/Bricks052",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Bricks052/Bricks052_SQ_Color.jpg?28380",
+    "license": "CC0-1.0",
+    "sha256": "975e92bf20a4a72c55f56b532966c1a06bdfc453413895ac27e99ffdf25c466b",
+    "dimensionX_cm": 125,
+    "dimensionY_cm": 125,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "WoodSiding002",
+    "file": "WoodSiding002_Color.jpg",
+    "source": "https://ambientcg.com/a/WoodSiding002",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/WoodSiding002/WoodSiding002_SQ_Color.jpg?95795",
+    "license": "CC0-1.0",
+    "sha256": "80a158e3a1077814993b6b59ec3f913cb896130f418aeab361e780a13009e08f",
+    "dimensionX_cm": 0,
+    "dimensionY_cm": 0,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "Asphalt012",
+    "file": "Asphalt012_Color.jpg",
+    "source": "https://ambientcg.com/a/Asphalt012",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Asphalt012/Asphalt012_SQ_Color.jpg?44169",
+    "license": "CC0-1.0",
+    "sha256": "c0365deb700caf217349c3b38dbe71463c38609e9f90b1ad9a97141ffe0d8acf",
+    "dimensionX_cm": 0,
+    "dimensionY_cm": 0,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "PavingStones036",
+    "file": "PavingStones036_Color.jpg",
+    "source": "https://ambientcg.com/a/PavingStones036",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/PavingStones036/PavingStones036_SQ_Color.jpg?83645",
+    "license": "CC0-1.0",
+    "sha256": "cbf3c47f2d79dc0c47c9e5bd6ce753c4d732040356af2f5fd734e488e1e1ea6b",
+    "dimensionX_cm": 0,
+    "dimensionY_cm": 0,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "Grass001",
+    "file": "Grass001_Color.jpg",
+    "source": "https://ambientcg.com/a/Grass001",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Grass001/Grass001_SQ_Color.jpg?28938",
+    "license": "CC0-1.0",
+    "sha256": "9512671fcda8b29b83fe6245c346faed66c2fdaa0ac9c449de1795da2c343091",
+    "dimensionX_cm": 140,
+    "dimensionY_cm": 140,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "RoofingTiles001",
+    "file": "RoofingTiles001_Color.jpg",
+    "source": "https://ambientcg.com/a/RoofingTiles001",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/RoofingTiles001/RoofingTiles001_SQ_Color.jpg?18641",
+    "license": "CC0-1.0",
+    "sha256": "5e351892c50587096cb50354f22b870c3a64f8adb6699e2518391afabb1424e7",
+    "dimensionX_cm": 0,
+    "dimensionY_cm": 0,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  },
+  {
+    "asset": "Bark001",
+    "file": "Bark001_Color.jpg",
+    "source": "https://ambientcg.com/a/Bark001",
+    "download": "https://f003.backblazeb2.com/file/ambientCG-Web/media/surface-preview/Bark001/Bark001_SQ_Color.jpg?4884",
+    "license": "CC0-1.0",
+    "sha256": "db194b87c765ddb2b3a2b3a27b8cd024bc3b78f7401c927a29291d7247db628e",
+    "dimensionX_cm": 0,
+    "dimensionY_cm": 0,
+    "modification": "Original published tiling-preview colour map, unmodified. Import capped at 1024px. Tint and tiling applied by shader."
+  }
+]
