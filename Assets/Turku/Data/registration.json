@@ -1,0 +1,142 @@
+{
+  "image_size": [
+    1774,
+    932
+  ],
+  "pixel_to_metres": 1.1252338609099106,
+  "pixel_xy_convention": "x right, y up (negative screenshot row)",
+  "rotation": [
+    [
+      0.9978314128575809,
+      -0.06582151255207386
+    ],
+    [
+      0.06582151255207389,
+      0.9978314128575813
+    ]
+  ],
+  "translation_epsg3067": [
+    239551.24382839617,
+    6711258.839078465
+  ],
+  "width_m": 2196.164869254181,
+  "depth_m": 1048.7179583680368,
+  "rms_control_residual_m": 6.439245151178877,
+  "anchors": [
+    {
+      "name": "Hameenkatu_Uudenmaankatu",
+      "pixel": [
+        727,
+        275
+      ],
+      "lonlat": [
+        22.277717,
+        60.4504072
+      ],
+      "residual_m": 8.087402866798115
+    },
+    {
+      "name": "Sirkkalankatu_Uudenmaankatu",
+      "pixel": [
+        937,
+        570
+      ],
+      "lonlat": [
+        22.2822006,
+        60.4474728
+      ],
+      "residual_m": 4.716178756327629
+    },
+    {
+      "name": "Sirkkalankatu_Kaskenkatu",
+      "pixel": [
+        579,
+        816
+      ],
+      "lonlat": [
+        22.2748264,
+        60.4450117
+      ],
+      "residual_m": 2.2492639298973596
+    },
+    {
+      "name": "Kupittaankatu_Uudenmaankatu",
+      "pixel": [
+        1047,
+        726
+      ],
+      "lonlat": [
+        22.2844434,
+        60.4459845
+      ],
+      "residual_m": 6.472404476411026
+    },
+    {
+      "name": "Hameenkatu_Kaskenkatu",
+      "pixel": [
+        366,
+        504
+      ],
+      "lonlat": [
+        22.2704134,
+        60.4480738
+      ],
+      "residual_m": 6.862697728417815
+    },
+    {
+      "name": "Eerikinkatu_Aurakatu",
+      "pixel": [
+        180,
+        256
+      ],
+      "lonlat": [
+        22.2666717,
+        60.4506935
+      ],
+      "residual_m": 8.19066624067419
+    }
+  ],
+  "accuracy": "Geographic scale; approximate screenshot registration, not survey-exact. Similarity transform preserves uniform metre scale.",
+  "corners_lonlat": [
+    [
+      22.262916592066464,
+      60.45319661881683
+    ],
+    [
+      22.29917141554646,
+      60.45330086061697
+    ],
+    [
+      22.299276945927087,
+      60.44389263996728
+    ],
+    [
+      22.26303261810613,
+      60.44378854733263
+    ]
+  ],
+  "anchor_distance_HameUudenmaa_to_SirkKaski_m": 621.8655519854399,
+  "original_width_m": 1996.1648692541814,
+  "x_min_m": -200.0,
+  "x_max_m": 1996.1648692541814,
+  "western_extension_m": 200,
+  "extension_note": "User requested 200 metres beyond the original western/left map edge on 2026-09-19. Original origin and existing coordinates retained; detailed world x=-200 to original east edge.",
+  "expanded_corners_lonlat": [
+    [
+      22.25928418266185,
+      60.45318563054227
+    ],
+    [
+      22.29917141554646,
+      60.45330086061697
+    ],
+    [
+      22.299276945927087,
+      60.44389263996728
+    ],
+    [
+      22.259401260256134,
+      60.443777574210245
+    ]
+  ]
+}
