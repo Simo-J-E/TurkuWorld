@@ -46,3 +46,8 @@ The output is limited to the original registered rectangle plus exactly 200 m al
 Replace the terrain with a local high-resolution bare-earth DTM, refine screenshot alignment using unobscured ground points, and inspect the bridge approaches and small passages in Unity. Those changes would improve accuracy more than additional decoration.
 
 Roof heights are included in tagged total height. Roof directions use the mapped downhill compass direction. Related parts share one sampled base. The cathedral belfry’s missing lower datum is estimated at 55 m above that base to align it with the mapped supporting tower. Complex roof shapes and conflicting part tags are still simplified; this is not a measured heritage model.
+
+
+## 0.3.0 detail update
+
+Additional source records and authored details are documented in `CITY_DETAILS_UPDATE.md`. Street paint, bay positions, stall positions and pavilion heights are estimates. AMK and CivilCity facades are reference-informed simplifications, not individually measured windows. The date-based sun and moon use an astronomical ephemeris and a true-north angle of 0.3369295 degrees from Unity +Z, derived from the existing EPSG:3067 map registration. Atmospheric brightness and lamp photometry are artistic approximations. Boundary fascia/parapets are gameplay additions confined to the same crop.

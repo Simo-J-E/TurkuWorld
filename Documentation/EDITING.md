@@ -50,3 +50,12 @@ Chunks support culling and editing. They are not additive streaming scenes: the 
 `Data/facade-placements.json` records each opening centre (the bottom centre in world metres), horizontal right vector (X,Z), width, height, kind and evidence basis. To change a layout, copy that building ID and its array to `Data/facade-overrides.json` under `buildings`, then adjust the records and rebuild. Overrides are source inputs and are never overwritten by the generator. A record outside the authorised map boundary is omitted. Most generated records are estimates, not a manual photographic survey.
 
 Roads and visible terrain are rebuilt together. `Collision_Terrain_*` stores the continuous supporting surface; `Terrain_*` stores the visible ground with road/paving cut-outs. This prevents competing surfaces from flickering.
+
+
+## City details and lighting (0.3.0)
+
+`Tools/city_details.py` holds the market, parking and road-detail generation rules. `Assets/Turku/Data/street-details-source.json` contains their clipped OSM records. `city-detail-placements.json` is the generated placement record. Landmark finish/height estimates are explicit in `BUILDING_TAGS`; facade profiles live in `Tools/facade_geometry.py`. Individual authored opening overrides continue to take priority.
+
+All detail meshes are saved under `Assets/Turku/Meshes/Detail_*` and placed in the scene. Edit their objects directly or add replacements under `ManualEdits`. Source building OSM IDs remain in object names.
+
+The `Turku date time and streetlights` scene object exposes UTC date, actual-clock mode, time speed and a 1–32 active-light limit (default 24). `streetlights.csv` lists luminous head positions. No city meshes are created at runtime. The light pool alone is transient and cleans itself up on disable. Sun/moon calculations run offline; no API key or live network request is required.

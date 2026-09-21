@@ -19,6 +19,8 @@ def rectangles(poly):
 def placements(feature,g,base,minh,walltop,levels,parent_id,exposed,bounds):
     oid=feature['id']; t=feature['tags'];out=[]
     if oid in OVERRIDES:return inside_boundary(OVERRIDES[oid],bounds)
+    profile={'way/9166256':'ict','way/731925812':'educity','way/1212766524':'educity','way/1091291379':'civilcity'}.get(oid)
+    if profile:return inside_boundary(landmark_placements(g,base,walltop,levels,profile,exposed),bounds)
     cathedral=parent_id=='way/437169589' or oid=='way/437169589'
     observatory=parent_id=='way/17037200' or oid=='way/17037200'
     tower=oid=='way/364752058';belfry=oid=='way/364975062'
@@ -83,6 +85,24 @@ def inside_boundary(records,bounds):
         if all(bounds[0]+.005<p[0]<bounds[2]-.005 and .005<p[1]<bounds[3]-.005 for p in points):result.append(rec)
     return result
 
+def landmark_placements(g,base,top,levels,profile,exposed):
+    """Reference-informed facade rhythms; NOT measured individual window positions."""
+    result=[];floors=max(1,int(levels));fh=(top-base)/floors
+    for p in [g] if g.geom_type=='Polygon' else g.geoms:
+      for wi,(aa,bb) in enumerate(rectangles(p)):
+        a=np.array(aa);b=np.array(bb);length=np.linalg.norm(b-a)
+        if length<2:continue
+        u=(b-a)/length;n=np.array([u[1],-u[0]])
+        spacing=1.65 if profile=='ict' else 2.6 if profile=='educity' else 3.8
+        cols=max(1,int(length/spacing));cell=length/cols
+        for row in range(floors):
+          for col in range(cols):
+            q=a+u*(col+.5)*cell+n*.065
+            y=base+row*fh+.25;h=fh-.5
+            if not exposed(q,y+h*.5):continue
+            result.append({'key':f'{profile}:{wi}:{row}:{col}', 'center':[float(q[0]),y,float(q[1])], 'right':u.tolist(), 'width':cell*.96,'height':h,'kind':profile,'row':row,'column':col,'basis':'reference-informed estimated facade, exact openings unverified'})
+    return result
+
 def mesh_from_records(records):
     mesh=Mesh()
     for rec in records:
@@ -93,6 +113,27 @@ def mesh_from_records(records):
         def quad(x0,y0,x1,y1,col,depth):
             mesh.quad(point(x0,y0,depth),point(x0,y1,depth),point(x1,y1,depth),point(x1,y0,depth),col,[(0,0),(0,1),(1,1),(1,0)])
         frame=(.79,.77,.70,22/32);glass=(.20,.29,.34,21/32);door=(.28,.23,.18,23/32)
+        if kind in ['ict','educity','civilcity']:
+            row=rec.get('row',0);column=rec.get('column',0)
+            if kind=='ict':
+                # Copper-toned screens, horizontal glass bands and silver structural ribs.
+                quad(-w/2,0,w/2,h,(.48,.36,.30,5/32),.01)
+                quad(-w/2+.06,h*.40,w/2-.06,h*.75,(.33,.47,.52,21/32),.04)
+                quad(-w/2-.03,0,-w/2+.04,h,(.65,.71,.73,19/32),.07)
+            elif kind=='educity':
+                # Exterior reference: dark masonry and staggered square windows.
+                quad(-w/2,0,w/2,h,(.34,.32,.29,2/32),.01)
+                factor=[.40,.76,.57,.85][(row*3+column)%4]
+                ww=min(w*.84,h*.76)*factor
+                yy=.3+((column+row)%3)*.32
+                xx=((column+row)%2-.5)*w*.12
+                quad(xx-ww/2,yy,xx+ww/2,yy+ww,(.29,.42,.48,21/32),.045)
+            else:
+                copper=[(.70,.43,.26),(.54,.33,.23),(.77,.54,.37)][(row+column)%3]
+                quad(-w/2,0,w/2,h,(*copper,4/32),.015)
+                quad(-w*.2,.05,w*.1,h-.04,(.31,.43,.49,21/32),.045)
+                quad(w*.16,0,w*.34,h,(.30,.26,.22,5/32),.03)
+            continue
         if kind=='clock':
             center=point(0,h/2,.03);r=w/2
             for i in range(32):

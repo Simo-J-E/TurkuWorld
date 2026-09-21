@@ -17,7 +17,7 @@ SURFACES = {0:'plain',1:'plaster facade',2:'brick facade',3:'wood facade',
             4:'concrete facade',5:'metal facade',6:'glass facade',7:'stone facade',
             8:'standing-seam metal roof',9:'tile roof',10:'felt roof',11:'asphalt',
             12:'paving',13:'gravel',14:'grass',15:'stone/concrete props',
-            16:'water',17:'bark',18:'foliage',19:'painted metal',20:'wood roof',21:'window glass',22:'window frame',23:'door/louver',24:'clock face',25:'placed window panel',26:'placed door panel'}
+            16:'water',17:'bark',18:'foliage',19:'painted metal',20:'wood roof',21:'window glass',22:'window frame',23:'door/louver',24:'clock face',25:'placed window panel',26:'placed door panel',27:'emissive streetlight head',29:'canopy fabric'}
 WALL = {'plaster':1,'brick':2,'bricks':2,'wood':3,'timber':3,'concrete':4,
         'metal':5,'glass':6,'stone':7,'tiles':7}
 ROOF = {'metal':8,'metal sheet':8,'copper':8,'roof_tiles':9,'tiles':9,'tile':9,
@@ -40,6 +40,8 @@ def tag_colour(value):
 def building_style(name):
     match = re.match(r'Building_(.+)_LOD[01]$', name)
     t = TAGS.get(match[1], {}) if match else {}
+    from city_details import BUILDING_TAGS
+    t=dict(t); t.update(BUILDING_TAGS.get(match[1].replace('_','/'),{}) if match else {})
     wall = WALL.get(t.get('building:material'), 1)
     default_roof = 10 if t.get('roof:shape') == 'flat' else 8
     roof = ROOF.get(t.get('roof:material'), default_roof)
@@ -59,7 +61,7 @@ def building_style(name):
 
 def style_vertices(vertices, path):
     name = Path(path).stem
-    if name.startswith(('Collision_', 'TreeTrunks_', 'Facade_')):
+    if name.startswith(('Collision_', 'TreeTrunks_', 'Facade_', 'Detail_')):
         return vertices
     v = vertices.copy()
     ids = np.zeros(len(v), dtype=int)
@@ -86,8 +88,9 @@ def style_vertices(vertices, path):
             ids[np.max(np.abs(rgb-c),axis=1) < .004] = surface
         for hx,idx in [('697278',11),('c1b698',13),('a9a79a',12),('bbb6a5',12),
                        ('46535a',19),('737b79',19),('4f5958',19),('587152',18),
-                       ('748f5b',14),('548f9b',16),('dbd8bd',0)]:
+                       ('748f5b',14),('548f9b',16),('dbd8bd',27)]:
             exact(hx,idx)
+    rgb[ids==11]*=.72  # Asphalt remains distinct from pale granite sidewalks.
     v[:,9] = ids / 32.
     return v
 

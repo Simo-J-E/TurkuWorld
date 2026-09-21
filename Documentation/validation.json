@@ -2,69 +2,69 @@
   "status": "PASS",
   "scope": "Static file, source-boundary and saved-mesh geometric checks. Not a Unity import, shader compile, PhysX or Play Mode test.",
   "checks": {
-    "scene_objects_and_components": 29384,
-    "resolved_external_references": 12461,
-    "saved_transform_count": 7648,
-    "saved_mesh_renderers": 5099,
+    "scene_objects_and_components": 29765,
+    "resolved_external_references": 12705,
+    "saved_transform_count": 7721,
+    "saved_mesh_renderers": 5172,
     "preconfigured_URP_references": "PASS",
-    "decoded_meshes": 5413,
-    "mesh_triangles_including_LODs_and_colliders": 1512677,
-    "mesh_vertices_including_LODs_and_colliders": 2891689,
+    "decoded_meshes": 5503,
+    "mesh_triangles_including_LODs_and_colliders": 1586041,
+    "mesh_vertices_including_LODs_and_colliders": 2847879,
     "surface_texture_checks": "8 credited texture files and shared-material references; mipmaps and 1024px import limit",
     "mesh_asset_name_checks": "All main-object names match filenames",
     "clipped_source_features": 13529,
-    "normalized_scene_rotations": 7648,
+    "normalized_scene_rotations": 7721,
     "western_strip_source_features": 976,
     "bridge_surface_checks": [
       {
         "id": "way_529921265",
         "samples_hit": 60,
-        "maximum_grade": 0.046996106214403754
+        "maximum_grade": 0.030650303980467603
       },
       {
         "id": "way_526219736",
         "samples_hit": 60,
-        "maximum_grade": 0.06875663437795743
+        "maximum_grade": 0.044694799879442644
       },
       {
         "id": "way_563707939",
         "samples_hit": 60,
-        "maximum_grade": 0.2220985727106288
+        "maximum_grade": 0.05316436218112164
       },
       {
         "id": "way_529165089",
         "samples_hit": 45,
-        "maximum_grade": 0.04566045377923439
+        "maximum_grade": 0.0272844202167308
       },
       {
         "id": "way_526095387",
         "samples_hit": 59,
-        "maximum_grade": 0.1435690321145543
+        "maximum_grade": 0.07931440957027457
       },
       {
         "id": "way_530667438",
         "samples_hit": 2,
-        "maximum_grade": 0.07304862231109571
+        "maximum_grade": 0.050287481347360455
       },
       {
         "id": "way_782074004",
         "samples_hit": 60,
-        "maximum_grade": 0.0285707443694299
+        "maximum_grade": 0.09812413762877614
       },
       {
         "id": "way_986922994",
         "samples_hit": 60,
-        "maximum_grade": 0.2605819488696961
+        "maximum_grade": 0.15470671825332516
       }
     ],
     "road_ground_checks": {
-      "saved_triangle_samples": 12067,
-      "minimum_clearance_m": 0.04496002197265625,
-      "maximum_clearance_m": 0.04501152038574219,
+      "saved_triangle_samples": 12356,
+      "minimum_clearance_m": 0.04492378234863281,
+      "maximum_clearance_m": 0.045013427734375,
       "target_clearance_m": 0.045
     },
     "nonoverlapping_road_classes": 4,
-    "baked_facade_openings": 91790,
+    "baked_facade_openings": 92386,
     "roof_height_bounds": "Total heights include roof; checked against saved meshes",
     "input_configuration": "Input System 1.17.0 only; no legacy input API calls in project C# sources",
     "registration_residual_rms_m": 6.439245151178877

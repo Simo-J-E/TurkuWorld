@@ -6,7 +6,7 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
-**Version 0.2.0:** repaired streets and roof geometry, lightweight placed windows, corrected textures and an additional **200 metres west**. The expanded world is already in the scene. See [update notes](Documentation/WEST200_UPDATE.md).
+**Version 0.3.0:** Kauppatori details, working streetlights, date-based sun/moon, bridge approach and roof-hole repairs, road markings, parking and revised campus/office facades. Everything is already placed in the scene. See [update notes](Documentation/CITY_DETAILS_UPDATE.md).
 
 ## Start on GitHub
 
@@ -40,19 +40,23 @@ If Unity still shows an empty scene, open that `.unity` file from the Project wi
 | R | Return to the starting point |
 | Esc / click | Release / capture the mouse |
 | F1 | Show or hide control help |
+| N | Day/night inspection on the same date |
+| F2 | Resume actual UTC time |
+| [ / ] | Slower/faster simulated time |
 
 Falling into the river returns you to the start. Buildings have exteriors, not full interiors.
 
 ## Included
 
 - Approximately **2,196 × 1,049 metres**, covering the original rectangle plus the authorised 200 m western strip.
-- **1,620 building shells/parts**, with individual selectable objects and two geometry LODs. This is not a count of separate real-world buildings.
+- **1,613 building shells/parts**, with individual selectable objects and two geometry LODs. This is not a count of separate real-world buildings.
 - **4,314 street, path and stair segments**, plus mapped courtyards and passages.
 - **8 bridge structures or visible bridge portions**, including road/rail crossings as well as river bridges.
-- **4,348 instanced trees**, mapped walls, embankments and **479 simple streetlights**.
+- **4,348 instanced trees**, mapped walls, embankments and **479 streetlamp meshes**, with a pool of at most 24 working point lights.
 - Terrain, collision, materials, C# player controls, flight and overhead cameras.
 - Editable source geometry and offline regeneration tools.
-- Updated texture/tree reviews: `Documentation/trees-materials-preview.png` and `facades-materials-preview.png`. These are independent renders, not Unity screenshots.
+- Updated reviews: `Documentation/market-day-review.png`, `market-night-review.png`, `campus-review.png`, `civilcity-review.png` and `bridge-road-review.png`. These are independent renders, not Unity screenshots.
+- Use **Turku → Inspect** to jump the Editor view to the updated landmarks. **N** previews the lamps at night; **F2** resumes the real clock.
 
 ## Accuracy and testing
 

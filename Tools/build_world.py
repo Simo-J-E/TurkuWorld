@@ -22,8 +22,11 @@ features=[];bykind=defaultdict(list)
 for f in data['features']:
     f={'id':f['properties']['id'],'tags':f['properties']['tags'],'kind':f['properties']['kind'],'g':shape(f['geometry'])}
     features.append(f);bykind[f['kind']].append(f)
+from city_details import MARKET,PARKING,PAVILIONS,BUILDING_TAGS,add_details
+for f in bykind['buildings']:
+    if f['id'] in BUILDING_TAGS:f['tags'].update(BUILDING_TAGS[f['id']])
 river=unary_union([f['g'] for f in bykind['water'] if f['tags'].get('water')=='river'])
-park=unary_union([f['g'] for f in bykind['parks'] if f['tags'].get('leisure')!='swimming_pool'])
+park=unary_union([f['g'] for f in bykind['parks'] if f['tags'].get('leisure')!='swimming_pool']).difference(MARKET).difference(PARKING)
 water=unary_union([f['g'] for f in bykind['water']])
 heights=np.array(elev['heights']).reshape(elev['nz'],elev['nx'])
 smoothed=gaussian_filter(heights,.6)
@@ -161,47 +164,53 @@ for f in bykind['bridge_areas']:
     if p.area<8:continue
     rect=np.array(p.minimum_rotated_rectangle.exterior.coords)[:4];lengths=[np.linalg.norm(rect[(i+1)%4]-rect[i]) for i in range(4)]
     short=int(np.argmin(lengths));a=(rect[short]+rect[(short+1)%4])/2;b=(rect[(short+2)%4]+rect[(short+3)%4])/2
-    axis=b-a;length=np.linalg.norm(axis);unit=axis/length
-    # Find road-bearing long direction from the bridge footprint.
-    overwater=p.intersects(river)
-    ha=max(4.0 if overwater else 3,height(*(a-unit*7)))+.15
-    hb=max(4.0 if overwater else 3,height(*(b+unit*7)))+.15
-    arch=1.0 if overwater else 1.5
-    def deck(x,z,a=a,axis=axis,L=length,ha=ha,hb=hb,arch=arch):
-        t=float(np.clip(np.dot(np.array([x,z])-a,axis)/(L*L),0,1));return ha+(hb-ha)*t+arch*math.sin(math.pi*t)
-    fdef={'polygon':p,'a':a,'b':b,'unit':unit,'length':length,'deck':deck,'id':f['id'],'name':f['tags'].get('name',idname(f)),'overwater':overwater}
-    bridge_defs.append(fdef);bridge_masks.append(p)
-    deck_colour='697278' if f['id'] in ['way/526219736','way/529165089','way/526095387','way/530667438'] else 'bbb6a5'
-    m=Mesh();surface(m,p,deck,color(deck_colour),spacing=2);sides(m,segmentize(p,2),lambda x,z:deck(x,z)-.8,deck,color('85867c'))
+    axis=b-a;length=np.linalg.norm(axis);unit=axis/length;normal=np.array([-unit[1],unit[0]])
+    halfwidth=lengths[short]/2;overwater=p.intersects(river);approach_length=18.0
+    # One continuous footprint and one height function, including both approaches.
+    # Actual polygon edges are retained; no disconnected rectangle at an inset deck end.
+    ha=max(height(*(a+normal*t-unit*2)) for t in np.linspace(-halfwidth,halfwidth,7))+.045
+    hb=max(height(*(b+normal*t+unit*2)) for t in np.linspace(-halfwidth,halfwidth,7))+.045
+    arch=.65 if overwater else .8
+    aa=a-unit*approach_length;bb=b+unit*approach_length
+    corridor=Polygon([aa-normal*halfwidth,aa+normal*halfwidth,bb+normal*halfwidth,bb-normal*halfwidth])
+    endzones=unary_union([Polygon([a+unit*3-normal*halfwidth,a+unit*3+normal*halfwidth,aa+normal*halfwidth,aa-normal*halfwidth]),Polygon([b-unit*3-normal*halfwidth,b-unit*3+normal*halfwidth,bb+normal*halfwidth,bb-normal*halfwidth])])
+    # The approach rectangles overlap the true deck footprint by 0.5m; union before triangulation.
+    full=p.union(endzones).intersection(boundary)
+    def deck(x,z,a=a,unit=unit,L=length,ha=ha,hb=hb,arch=arch):
+        t=float(np.dot(np.array([x,z])-a,unit))
+        if t<0:
+            blend=float(np.clip(-t/18,0,1));return ha*(1-blend)+(height(x,z)+.045)*blend
+        if t>L:
+            blend=float(np.clip((t-L)/18,0,1));return hb*(1-blend)+(height(x,z)+.045)*blend
+        u=t/L;return ha*(1-u)+hb*u+arch*math.sin(math.pi*u)
+    bd={'polygon':p,'full_polygon':full,'a':a,'b':b,'unit':unit,'length':length,'deck':deck,'id':f['id'],'name':f['tags'].get('name',idname(f)),'overwater':overwater}
+    bridge_defs.append(bd);bridge_masks.append(full)
+    m=Mesh()
+    # Interior subdivisions capture the arch, not only its boundary vertices.
+    x0,z0,x1,z1=full.bounds
+    for xx in np.arange(math.floor(x0/2)*2,x1,2):
+     for zz in np.arange(math.floor(z0/2)*2,z1,2):
+      surface(m,full.intersection(box(xx,zz,xx+2,zz+2)),deck,color('697278'))
+    sides(m,segmentize(full,2),lambda x,z:deck(x,z)-.55,deck,color('85867c'))
     colmesh=Mesh();colmesh.append(m)
-    # Continuous invisible railing collision, with visible posts and two narrow rails.
-    for ring in [p.exterior,*p.interiors]:
-      ps=list(ring.coords)
-      for aa,bb in zip(ps,ps[1:]):
-        v=np.array(bb)-aa;seglen=np.linalg.norm(v)
-        if seglen<.2 or abs(np.dot(v/seglen,unit))<.65:continue
-        line=LineString([aa,bb]);rail=line.buffer(.055,cap_style=2).intersection(boundary)
-        sides(m,rail,lambda x,z:deck(x,z)+1.03,lambda x,z:deck(x,z)+1.12,color('46535a'));surface(m,rail,lambda x,z:deck(x,z)+1.12,color('46535a'))
-        sides(m,rail,lambda x,z:deck(x,z)+.54,lambda x,z:deck(x,z)+.61,color('46535a'))
-        sides(colmesh,line.buffer(.12,cap_style=2).intersection(boundary),deck,lambda x,z:deck(x,z)+1.15,color('46535a'))
-        for dist in np.linspace(0,seglen,max(2,int(seglen/3)+1)):
-            q=line.interpolate(float(dist))
-            if XMIN+.07 <= q.x <= W-.07 and .07 <= q.y <= D-.07:
-                cylinder(m,q.x,deck(q.x,q.y),q.y,.065,1.12,color('46535a'))
+    # Long edges carry continuous rails; both walking entrances stay open.
+    for poly in polygons(full):
+     ps=list(poly.exterior.coords)
+     for ra,rb in zip(ps,ps[1:]):
+      v=np.array(rb)-ra;seglen=np.linalg.norm(v)
+      if seglen<.2 or abs(np.dot(v/seglen,unit))<.65:continue
+      line=LineString([ra,rb]);rail=line.buffer(.05,cap_style=2).intersection(boundary)
+      for h in [.57,1.1]:
+       sides(m,segmentize(rail,2),lambda x,z,h=h:deck(x,z)+h-.04,lambda x,z,h=h:deck(x,z)+h+.04,color('46535a'));surface(m,rail,lambda x,z,h=h:deck(x,z)+h+.04,color('46535a'),spacing=2)
+      sides(colmesh,segmentize(line.buffer(.1,cap_style=2).intersection(boundary),2),deck,lambda x,z:deck(x,z)+1.16,color('46535a'))
+      for dist in np.linspace(0,seglen,max(2,int(seglen/2.5)+1)):
+       q=line.interpolate(float(dist))
+       if boundary.buffer(-.08).contains(q):cylinder(m,q.x,deck(q.x,q.y),q.y,.055,1.14,color('46535a'))
     result=save_mesh(m,'Bridge_'+idname(f),categories['Bridges'],collider=False)
     if result:
-        cg=colmesh.save(f'Assets/Turku/Meshes/Collision_Bridge_{idname(f)}.asset','BridgeCollision');scene.mesh_collider(result[0],cg['guid']);stats['bridge_count']+=1
-    # Modest approach slabs join the deck to the surrounding ground; widths follow the source deck.
-    halfwidth=max(1.5,min(12,p.area/length/2));normal=np.array([-unit[1],unit[0]])
-    for end,direction,hend in [(a,-unit,ha),(b,unit,hb)]:
-        outer=end+direction*12;approach=Polygon([end-normal*halfwidth,end+normal*halfwidth,outer+normal*halfwidth,outer-normal*halfwidth]).intersection(boundary)
-        if approach.is_empty:continue
-        bridge_masks.append(approach)
-        def ramp(x,z,end=end,direction=direction,hend=hend):
-            t=float(np.clip(np.dot(np.array([x,z])-end,direction)/12,0,1));return max(hend*(1-t)+(height(x,z)+.045)*t,height(x,z)+.045)
-        rm=Mesh();ground.surface(rm,approach,color('697278'),surface,height_override=ramp)
-        save_mesh(rm,f'Approach_{idname(f)}_{len(bridge_tests)}',categories['Bridges'])
-        bridge_tests.append({'bridge':fdef['name'],'position':[float(end[0]),hend,float(end[1])],'outer':[float(outer[0]),ramp(*outer),float(outer[1])],'approach_width':halfwidth*2,'slope':abs(hend-ramp(*outer))/12})
+     cg=colmesh.save(f'Assets/Turku/Meshes/Collision_Bridge_{idname(f)}.asset','BridgeCollision');scene.mesh_collider(result[0],cg['guid']);stats['bridge_count']+=1
+    for end,outer in [(a,aa),(b,bb)]:
+     bridge_tests.append({'bridge':bd['name'],'source':f['id'],'position':[float(end[0]),deck(*end),float(end[1])],'outer':[float(outer[0]),deck(*outer),float(outer[1])],'approach_width':halfwidth*2,'approach_length':18,'slope':abs(deck(*end)-deck(*outer))/18})
 for f in bykind['water']:
     m=Mesh();g=f['g'];isriver=f['tags'].get('water')=='river'
     level=.35 if isriver else height(g.centroid.x,g.centroid.y)+.07
@@ -230,7 +239,10 @@ bridge_mask=unary_union(bridge_masks)
 exclusion=water.union(bridge_mask)
 # Inferred sidewalks only along vehicular routes; OSM widths and paving take priority.
 vehicular=unary_union([poly for f,width,poly in roads if f['tags']['highway'] in ['trunk','secondary','tertiary','residential','unclassified','living_street']])
-paved_areas=unary_union([f['g'] for f in bykind['paving']]+[vehicular.buffer(1.25).difference(roadunion)])
+paved_areas=unary_union([f['g'] for f in bykind['paving']]+[MARKET]+[vehicular.buffer(1.25).difference(roadunion)])
+road_classes['asphalt'].append(PARKING.difference(MARKET))
+# Mapped square owns its paving; subordinate footpath ribbons do not overlap it.
+for key in road_classes:road_classes[key]=[g.difference(MARKET) for g in road_classes[key]]
 road_layers=[];occupied=exclusion
 for cls,tint in [('asphalt','697278'),('paving','a9a79a'),('gravel','c1b698')]:
     g=unary_union(road_classes[cls]).difference(occupied)
@@ -252,9 +264,10 @@ print('Building visible ground with road cut-outs...',flush=True)
 # The supporting collision surface stays continuous. Visible ground is removed below
 # paved skins and bridge approaches, eliminating distant depth-buffer flicker too.
 walk_mask=unary_union([g for cls,g,tint in road_layers]+[bridge_mask]+[f['g'].difference(roadunion) for f in bykind['parks'] if f['tags'].get('leisure') in ['pitch','swimming_pool']])
+visible_cutout=walk_mask.buffer(-.07)
 for (cx,cz),collision in terrain_colliders.items():
     x0=max(XMIN,cx*CHUNK);z0=cz*CHUNK;x1=min(W,(cx+1)*CHUNK);z1=min(D,(cz+1)*CHUNK)
-    land=box(x0,z0,x1,z1).difference(water).difference(walk_mask);m=Mesh()
+    land=box(x0,z0,x1,z1).difference(water).difference(visible_cutout);m=Mesh()
     ground.surface(m,land.intersection(park),color('71845b'),surface)
     ground.surface(m,land.difference(park),color('b1b0a1'),surface)
     result=save_mesh(m,f'Terrain_{cx:02}_{cz:02}',chunk_parent('Terrain',x0,z0),collider=False,shadow=False)
@@ -270,7 +283,7 @@ building_polys=[];building_records=[];facade_records={};specs=[]
 palette=['ded8c4','cfb995','c6c5b9','bd8770','d8c89e','e4ddcb','b7c4c3','b4a79a']
 for f in bykind['buildings']:
     t=dict(f['tags']);g=f['g'];parent=f
-    if t.get('building')=='miniature':continue
+    if t.get('building')=='miniature' or f['id'] in PAVILIONS or t.get('location')=='underground' or (t.get('layer')=='-1' and t.get('building')=='parking'):continue
     if 'building:part' in t:
         possible=[parents[i] for i in parent_tree.query(g,predicate='intersects') if parents[i]['g'].intersection(g).area>g.area*.85]
         if possible:parent=min(possible,key=lambda p:p['g'].area)
@@ -281,7 +294,7 @@ for f in bykind['buildings']:
         samples=[height(x,z) for p in polygons(parent['g']) for x,z in segmentize(p.exterior,8).coords]
         base_cache[parent['id']]=(float(np.percentile(samples,80)),float(min(samples)))
     base,minimum=base_cache[parent['id']]
-    kind=t.get('building',parent['tags'].get('building','yes'))
+    kind='roof' if t.get('building:part')=='roof' else t.get('building',parent['tags'].get('building','yes'))
     levels=number(t,'building:levels',1 if g.area<140 or kind in ['house','shed','garages','garage','roof','carport'] else 4)
     roofshape=t.get('roof:shape','gabled' if levels<4 and g.area<600 else 'flat')
     rect=np.array(g.minimum_rotated_rectangle.exterior.coords)[:4];edges=np.roll(rect,-1,axis=0)-rect
@@ -301,7 +314,8 @@ for f in bykind['buildings']:
     if f['id']=='way/364975062':minH=55;roofshape='flat';rh=0 # upper belfry; inferred stacking datum
     if f['id']=='way/993455686':roofshape='flat';rh=0
     H=number(t,'height',max(2.8,levels*3.05+.6)+rh)
-    if kind in ['roof','carport']:minH=max(2.5,minH);H=max(minH+.3,H)
+    if kind in ['roof','carport']:
+        minH=max(2.8,minH);H=number(t,'height',minH+.35);roofshape='flat';rh=0
     H=max(minH+.05,H);rh=min(rh,H-minH);top=base+H-rh
     low=(minimum-.6 if minH==0 else base+minH)
     specs.append(dict(f=f,t=t,g=g,parent=parent,base=base,minimum=minimum,levels=levels,roofshape=roofshape,rh=rh,minH=minH,H=H,top=top,low=low,axis=axis,perp=perp,span=span,mid=mid))
@@ -336,7 +350,15 @@ for si,sp in enumerate(specs):
             ridge=LineString([center-axis*500,center+axis*500])
             try:pieces=split(p,ridge) if roofshape!='skillion' else p
             except Exception:pieces=p
-            surface(m,pieces,roofheight,roofcol);sides(m,p,top,roofheight,col)
+            surface(m,pieces,roofheight,roofcol)
+            # Split end walls at ridge intersections too: unsplit endpoints both at
+            # eave height collapse a gable triangle and leave a see-through hole.
+            sides(m,pieces,top,roofheight,col)
+    # Closed eaves and underside backstop follows footprint holes; courtyards stay open.
+    cap=Mesh();surface(cap,g,top-.015,roofcol);m.append(cap)
+    for k in range(0,len(cap.indices),3):
+        vv=[cap.vertices[j] for j in cap.indices[k:k+3]]
+        m.tri(vv[2][:3],vv[1][:3],vv[0][:3],roofcol)
     simple=g.simplify(.4,preserve_topology=True)
     if top>low+.001:sides(lod,simple,low,top,col)
     # Keep actual roof silhouette in the far mesh, but drop all facade details.
@@ -380,7 +402,7 @@ for si,sp in enumerate(specs):
   m_Enabled: 1
 ''')
     building_polys.append(g if minH<2.0 else Polygon())
-    building_records.append({'id':f['id'],'parent_id':sp['parent']['id'],'base':base,'height':H,'wall_top_m':top,'roof_height_m':rh,'min_height':minH,'height_basis':'OSM height tag, includes roof' if 'height' in t else 'OSM floor count x estimated 3.05m plus estimated roof' if 'building:levels' in t else 'estimated','roof_basis':'OSM tag, simplified shape' if 'roof:shape' in t else 'estimated','roof':roofshape,'area':g.area,'facade_openings':len(records)})
+    building_records.append({'id':f['id'],'parent_id':sp['parent']['id'],'base':base,'height':H,'wall_top_m':top,'roof_height_m':rh,'min_height':minH,'height_basis':'reference-informed estimate, not a measured height' if f['id'] in BUILDING_TAGS and 'height' in BUILDING_TAGS[f['id']] else 'OSM height tag, includes roof' if 'height' in t else 'OSM floor count x estimated 3.05m plus estimated roof' if 'building:levels' in t else 'estimated','roof_basis':'OSM tag, simplified shape' if 'roof:shape' in t else 'estimated','roof':roofshape,'area':g.area,'facade_openings':len(records)})
     stats['building_shells']+=1
     if stats['building_shells']%250==0:print('Buildings',stats['building_shells'],flush=True)
 write('Assets/Turku/Data/facade-placements.json',json.dumps({'schema':1,'units':'metres','notes':'Baked individual records. Most are estimated; reference-informed landmarks are identified. Copy a building list into facade-overrides.json to retain manual placement edits.','buildings':facade_records},separators=(',',':')))
@@ -446,19 +468,28 @@ scene.mono(tg,'Assets/Turku/Scripts/TreeInstances.cs',f'''  instances: {ref(guid
 for (cx,cz),m in trunkmeshes.items():
     rec=m.save(f'Assets/Turku/Meshes/TreeTrunks_{cx}_{cz}.asset','TreeTrunkCollision')
     go=scene.go(f'TrunkCollision_{cx}_{cz}',chunk_parent('Vegetation',cx*CHUNK,cz*CHUNK));scene.mesh_collider(go,rec['guid'])
+lamp_positions=[]
 for f in bykind['lamps']:
     x,z=f['g'].x,f['g'].y
     if x<XMIN+.5 or x>W-.5 or z<.5 or z>D-.5 or building_union.contains(f['g']) or river.contains(f['g']):continue
-    y=height(x,z);m=batched('Props',x,z);cylinder(m,x,y,z,.09,5.4,color('4f5958'));boxmesh(m,(x,y+5.4,z),(.48,.2,.48),color('dbd8bd'));stats['streetlights']+=1
+    y=height(x,z)
+    for bd in bridge_defs:
+        if bd['full_polygon'].contains(Point(x,z)):y=bd['deck'](x,z)
+    lamp_positions.append([x,y+5.32,z])
+    m=batched('Props',x,z);cylinder(m,x,y,z,.09,5.4,color('4f5958'));boxmesh(m,(x,y+5.4,z),(.48,.2,.48),color('dbd8bd'));stats['streetlights']+=1
 for f in bykind['parks']:
     t=f['tags']
     if t.get('leisure') in ['pitch','swimming_pool']:
         tint=color('748f5b' if t.get('leisure')=='pitch' else '548f9b')
         ground.surface(batched('Props',f['g'].centroid.x,f['g'].centroid.y),f['g'].difference(roadunion),tint,surface,lift=.02)
 
+write('Assets/Turku/Data/streetlights.csv','# x,y,z - luminous head metres\n'+''.join(','.join(f'{v:.4f}' for v in q)+'\n' for q in lamp_positions));meta('Assets/Turku/Data/streetlights.csv','TextScriptImporter')
+print('Building market square, parking and street details...',flush=True)
+add_details(globals())
+
 print('Saving chunk geometry and player scene...',flush=True)
 for (cat,cx,cz),m in chunkmeshes.items():
-    if cat=='Streets':close_surface_edges(m)
+    # No triangle-edge skirts: T-junction skirts caused dark diagonal paving seams.
     save_mesh(m,f'{cat}_{cx:02}_{cz:02}',chunk_parent(cat,cx*CHUNK,cz*CHUNK),shadow=cat!='Streets')
 # Invisible collision edge lies wholly inside the screenshot rectangle.
 for name,pos,size in [('West',(XMIN+.25,80,D/2),(.5,180,D)),('East',(W-.25,80,D/2),(.5,180,D)),('South',((W+XMIN)/2,80,.25),(W-XMIN,180,.5)),('North',((W+XMIN)/2,80,D-.25),(W-XMIN,180,.5))]:
@@ -500,8 +531,8 @@ scene.mono(player,'Assets/Turku/Scripts/ExplorerController.cs',f'''  viewCamera:
   worldDepth: {D}
   spawnPosition: {vec(spawnpos)}
 ''')
-sun=scene.go('Sun',rotation=(.3826834,-.3314136,.1913417,.8446232),static=False)
-scene.component(sun,108,'Light','''  m_Enabled: 1
+sun=scene.go('Sun and moon - astronomical light',rotation=(.3826834,-.3314136,.1913417,.8446232),static=False)
+sunid=scene.component(sun,108,'Light','''  m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
   m_Shape: 0
@@ -556,6 +587,20 @@ scene.component(sun,108,'Light','''  m_Enabled: 1
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+''')
+skygo=scene.go('Turku date time and streetlights',static=False)
+scene.mono(skygo,'Assets/Turku/Scripts/TurkuLighting.cs',f'''  celestialLight: {{fileID: {sunid}}}
+  playerCamera: {{fileID: {eyeid}}}
+  streetlightPositions: {ref(guid('Assets/Turku/Data/streetlights.csv'),4900000)}
+  skyMaterial: {ref(guid('Assets/Turku/Materials/TurkuSky.mat'),2100000)}
+  latitude: 60.4500
+  longitude: 22.2770
+  gridNorthAngle: 0.3369295
+  useSystemUtc: 1
+  utcDate: 2026-09-20T10:00:00Z
+  timeScale: 1
+  maximumStreetLights: 24
+  lampRange: 18
 ''')
 for p in (ROOT/'Assets').rglob('*.cs'):meta(p.relative_to(ROOT).as_posix(),'MonoImporter')
 for p in (ROOT/'Assets/Turku/Data').glob('*.json'):meta(p.relative_to(ROOT).as_posix(),'TextScriptImporter')

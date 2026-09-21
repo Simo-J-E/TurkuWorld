@@ -79,7 +79,7 @@ for p in (ROOT/'Assets/Turku/Meshes').glob('*.asset'):
     check(v.shape[1]*4==48,'Unexpected vertex stride '+p.name)
     if not p.name.startswith(('TreeTrunks_','Collision_')):
         surface=v[:,9]*32
-        check(np.allclose(surface,np.round(surface),atol=.001) and surface.min()>=0 and surface.max()<=26,'Invalid surface texture IDs: '+p.name)
+        check(np.allclose(surface,np.round(surface),atol=.001) and surface.min()>=0 and surface.max()<=29,'Invalid surface texture IDs: '+p.name)
     if p.name.startswith('Tree_LOD'):
         check(np.linalg.norm(v[:,[0,2]],axis=1).max()<3.2,'Tree crown exceeds original exclusion radius: '+p.name)
         triangles=v[idx,:3]

@@ -8,4 +8,6 @@ CBUFFER_START(UnityPerMaterial)
     float4 _MapMeansA;
     float4 _MapMeansB;
 CBUFFER_END
+float _TurkuNight;
+float4 _TurkuAmbient;
 #endif

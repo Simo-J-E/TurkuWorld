@@ -32,6 +32,7 @@ Shader "Turku/Vertex Surface"
             #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "TurkuSurfaceProperties.hlsl"
@@ -171,10 +172,20 @@ Shader "Turku/Vertex Surface"
                 Light light=GetMainLight(TransformWorldToShadowCoord(i.positionWS));
                 half diffuse=saturate(dot(normal,light.direction));
                 if(surface==18) diffuse=saturate((dot(normal,light.direction)+.35)/1.35);
-                half3 ambient=max(SampleSH(normal),half3(.22,.24,.27));
+                half3 ambient=max(_TurkuAmbient.rgb,half3(.015,.02,.03));
                 half3 lit=base*(ambient+light.color*diffuse*lerp(.3,1,light.shadowAttenuation));
                 half3 halfway=SafeNormalize(light.direction+GetWorldSpaceNormalizeViewDir(i.positionWS));
                 lit+=light.color*pow(saturate(dot(normal,halfway)),surface==16?64:32)*specularStrength*light.shadowAttenuation;
+                #if defined(_ADDITIONAL_LIGHTS)
+                    uint lightCount=GetAdditionalLightsCount();
+                    for (uint lightIndex=0;lightIndex<lightCount;lightIndex++)
+                    {
+                        Light extra=GetAdditionalLight(lightIndex,i.positionWS);
+                        half ndl=saturate(dot(normal,extra.direction));
+                        lit+=base*extra.color*ndl*extra.distanceAttenuation*extra.shadowAttenuation;
+                    }
+                #endif
+                if(surface==27) lit+=half3(1,.64,.24)*_TurkuNight*2.8;
                 return half4(unity_OrthoParams.w>.5 ? lit : MixFog(lit,i.fog),1);
             }
             ENDHLSL

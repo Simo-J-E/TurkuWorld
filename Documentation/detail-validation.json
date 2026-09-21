@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "Saved geometry and static configuration; NOT Unity import or Play Mode",
+  "checks": {
+    "approach_surface_samples": 1615,
+    "samples_outside_authorised_map_skipped": 65,
+    "max_endpoint_error_m": 3.4520429039730516e-06,
+    "roof_cap_triangles": 9055,
+    "sloping_roofs_with_vertical_closures": 941,
+    "market_stalls": 24,
+    "minimum_stall_aisle_m": 3,
+    "streetlights": 479,
+    "maximum_realtime_streetlights": 24,
+    "csharp_syntax_files": 6
+  },
+  "errors": []
+}

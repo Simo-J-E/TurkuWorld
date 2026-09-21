@@ -13,7 +13,7 @@ namespace TurkuWorld.Editor
     {
         const string Settings = "Assets/Turku/Settings/";
         const string WorldScene = "Assets/Turku/Scenes/TurkuWorld.unity";
-        const string FirstOpenMarker = "UserSettings/TurkuWorld-first-open-v4.txt";
+        const string FirstOpenMarker = "UserSettings/TurkuWorld-first-open-v5.txt";
         static double importReadySince;
 
         static ProjectSetup()
@@ -107,6 +107,21 @@ namespace TurkuWorld.Editor
             view.Frame(bounds, true);
             view.Focus();
             view.Repaint();
+        }
+
+        [MenuItem("Turku/Inspect/Kauppatori")]
+        static void FrameMarket() { FramePlace(new Vector3(215,15,880),160); }
+        [MenuItem("Turku/Inspect/AMK ICT-City and EduCity")]
+        static void FrameCampus() { FramePlace(new Vector3(1840,30,545),180); }
+        [MenuItem("Turku/Inspect/Wartsila CivilCity")]
+        static void FrameOffice() { FramePlace(new Vector3(1925,30,456),85); }
+        static void FramePlace(Vector3 center,float distance)
+        {
+            var view=SceneView.lastActiveSceneView;
+            if (!view) view=EditorWindow.GetWindow<SceneView>();
+            view.in2DMode=false; view.orthographic=false; view.sceneLighting=true;
+            view.LookAtDirect(center,Quaternion.Euler(35,30,0),distance);
+            view.Focus(); view.Repaint();
         }
 
         [MenuItem("Turku/Configure URP")]

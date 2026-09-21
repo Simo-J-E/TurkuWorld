@@ -12,7 +12,7 @@ def write(path,content):
     p=ROOT/path;p.parent.mkdir(parents=True,exist_ok=True)
     data=content.encode('utf-8') if isinstance(content,str) else content
     digest=hashlib.sha256(data).hexdigest()
-    if p.exists() and str(path) in OLD and hashlib.sha256(p.read_bytes()).hexdigest()!=OLD[str(path)]:
+    if p.exists() and str(path) in OLD and hashlib.sha256(p.read_bytes()).hexdigest() not in (OLD[str(path)],digest):
         # Preserve hand edits. Put the proposed regeneration alongside the modified file.
         (p.parent/(p.name+'.regenerated')).write_bytes(data)
         WRITTEN[str(path)]=OLD[str(path)]
@@ -50,6 +50,13 @@ class Mesh:
         name=Path(path).stem  # Native main-object name must match its asset filename.
         from surface_style import style_vertices
         v=style_vertices(np.array(self.vertices,dtype='<f4'),path);v[:,:3]-=np.array(origin,dtype=np.float32)
+        # Index reversals used for underside caps must reverse their normals as well.
+        tri=np.array(self.indices).reshape(-1,3)
+        n=np.cross(v[tri[:,1],:3]-v[tri[:,0],:3],v[tri[:,2],:3]-v[tri[:,0],:3])
+        inverted=(n*v[tri,3:6].mean(1)).sum(1)<-1e-7
+        if inverted.any():
+            unit=n[inverted]/np.linalg.norm(n[inverted],axis=1,keepdims=True)
+            for corner in range(3):v[tri[inverted,corner],3:6]=unit
         # Deduplicate the flat-normal vertices; facade UV seams remain intentionally separate.
         v,inv=np.unique(v,axis=0,return_inverse=True);idx=inv[np.array(self.indices)].astype('<u4')
         low=v[:,:3].min(0);high=v[:,:3].max(0);center=(low+high)/2;extent=(high-low)/2
@@ -254,7 +261,7 @@ class Scene:
     def camera(self,go,ortho=False,size=500,enabled=True):
         return self.component(go,20,'Camera',f'''  m_Enabled: {int(enabled)}
   serializedVersion: 2
-  m_ClearFlags: 2
+  m_ClearFlags: {2 if ortho else 1}
   m_BackGroundColor: {{r: 0.64, g: 0.75, b: 0.8, a: 1}}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2

@@ -1,0 +1,84 @@
+{
+  "scope": "Pinned upstream Python reference calculations; not execution of Unity C#",
+  "observer": [
+    60.45,
+    22.277,
+    20
+  ],
+  "true_north_unity_degrees": 0.3369295158,
+  "status": "PASS",
+  "fixtures": [
+    {
+      "utc": "2026-03-20T10:00:00Z",
+      "Sun": {
+        "azimuth": 169.01897079672656,
+        "altitude": 29.04735199327677
+      },
+      "Moon": {
+        "azimuth": 149.18637015679795,
+        "altitude": 35.4898344070578
+      },
+      "moon_lit_fraction": 0.024104695573259727
+    },
+    {
+      "utc": "2026-06-21T10:00:00Z",
+      "Sun": {
+        "azimuth": 167.6138224557756,
+        "altitude": 52.56432772222895
+      },
+      "Moon": {
+        "azimuth": 88.01842956203069,
+        "altitude": -0.7824003959990478
+      },
+      "moon_lit_fraction": 0.4483359764288595
+    },
+    {
+      "utc": "2026-06-21T22:00:00Z",
+      "Sun": {
+        "azimuth": 352.4414157822406,
+        "altitude": -5.237626575651532
+      },
+      "Moon": {
+        "azimuth": 262.54566627546444,
+        "altitude": 0.8583590861307329
+      },
+      "moon_lit_fraction": 0.5002894599426437
+    },
+    {
+      "utc": "2026-09-20T10:00:00Z",
+      "Sun": {
+        "azimuth": 172.93916874761535,
+        "altitude": 30.39744529387381
+      },
+      "Moon": {
+        "azimuth": 82.72228704450812,
+        "altitude": -35.03942343603005
+      },
+      "moon_lit_fraction": 0.6454910783465795
+    },
+    {
+      "utc": "2026-09-20T22:00:00Z",
+      "Sun": {
+        "azimuth": 353.11515909454295,
+        "altitude": -28.115209768187384
+      },
+      "Moon": {
+        "azimuth": 232.01146082633215,
+        "altitude": -8.557375619262118
+      },
+      "moon_lit_fraction": 0.6905051760327137
+    },
+    {
+      "utc": "2026-12-21T10:00:00Z",
+      "Sun": {
+        "azimuth": 173.3348527957698,
+        "altitude": 6.045285432549505
+      },
+      "Moon": {
+        "azimuth": 30.71478002525754,
+        "altitude": -2.238942438496352
+      },
+      "moon_lit_fraction": 0.898219672586769
+    }
+  ]
+}

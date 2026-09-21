@@ -135,10 +135,10 @@ namespace TurkuWorld
         {
             if (showHelp)
             {
-                GUI.Box(new Rect(16, 16, 560, 101), "TURKU / WALKABLE WORLD");
+                GUI.Box(new Rect(16, 16, 750, 101), "TURKU / WALKABLE WORLD");
                 GUI.Label(new Rect(30, 43, 535, 25), "WASD walk  |  Mouse look  |  Shift sprint  |  Space jump");
                 GUI.Label(new Rect(30, 66, 535, 25), "F fly / return  |  Q/E down/up  |  M overhead  |  R reset");
-                GUI.Label(new Rect(30, 89, 535, 25), "Esc release mouse  |  Click capture  |  F1 hide help");
+                GUI.Label(new Rect(30, 89, 725, 25), "N day/night  |  F2 real time  |  [ ] time speed  |  Esc mouse  |  F1 help");
             }
             GUI.Label(new Rect(18, Screen.height - 48, Screen.width - 36, 22), "1 unit = 1 metre  |  Elevation: EU-DEM / Copernicus, modified  |  Details partly estimated");
             if (GUI.Button(new Rect(18, Screen.height - 25, 390, 22), "Map © OpenStreetMap contributors · ODbL 1.0"))

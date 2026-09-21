@@ -50,3 +50,10 @@ Created using Plaster001, Bricks052, WoodSiding002, Asphalt012, PavingStones036,
 ## Version 0.2.0 visual references
 
 The original and wider Google Maps screenshots supplied by the user were used to establish the area. Exterior photographs on https://turunseurakunnat.fi/turun-tuomiokirkko/ were inspected for simplified cathedral detailing. These photographs are reference-only and are not redistributed. Live Google Maps and Street View inspection was unavailable. No photograph-derived city texture is included.
+
+
+## Version 0.3.0 additions
+
+Astronomy Engine, Copyright Don Cross, MIT licence, is included at `Assets/Turku/ThirdParty/AstronomyEngine`. Its complete licence is included there. Pinned upstream commit and URL are in `astronomy-source.json`. New detail meshes and shaders are authored for this project.
+
+`street-details-source.json` derives from OpenStreetMap and retains ODbL 1.0 attribution. Architectural photographs from Schauman & Nordgren, Turku AMK and Turun Teknologiakiinteistöt were visual references only; no photographs, Google tiles or Street View textures are redistributed. The eight previously credited ambientCG CC0 textures are reused. See `CITY_DETAILS_UPDATE.md` for reference links and approximation limits.
