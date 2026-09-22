@@ -6,7 +6,7 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
-**Version 0.3.0:** Kauppatori details, working streetlights, date-based sun/moon, bridge approach and roof-hole repairs, road markings, parking and revised campus/office facades. Everything is already placed in the scene. See [update notes](Documentation/CITY_DETAILS_UPDATE.md).
+**Version 0.3.1:** targeted visual repairs from the latest map review: proper Aura river boats, grounded bus stops, corrected zebra crossings, bridge approach ground fills, Kupittaanpuisto asphalt paths/traffic town/skating loop, simplified Marilyn/Vegas frontage, and removal of two nested building overlaps. Everything is already placed in the scene. See [0.3.1 repair notes](Documentation/TARGETED_REPAIRS_031.md).
 
 ## Start on GitHub
 
@@ -55,7 +55,6 @@ Falling into the river returns you to the start. Buildings have exteriors, not f
 - **4,348 instanced trees**, mapped walls, embankments and **479 streetlamp meshes**, with a pool of at most 24 working point lights.
 - Terrain, collision, materials, C# player controls, flight and overhead cameras.
 - Editable source geometry and offline regeneration tools.
-- Updated reviews: `Documentation/market-day-review.png`, `market-night-review.png`, `campus-review.png`, `civilcity-review.png` and `bridge-road-review.png`. These are independent renders, not Unity screenshots.
 - Use **Turku → Inspect** to jump the Editor view to the updated landmarks. **N** previews the lamps at night; **F2** resumes the real clock.
 
 ## Accuracy and testing

@@ -9,9 +9,9 @@
     "sloping_roofs_with_vertical_closures": 941,
     "market_stalls": 24,
     "minimum_stall_aisle_m": 3,
-    "streetlights": 479,
-    "maximum_realtime_streetlights": 24,
-    "csharp_syntax_files": 6
+    "streetlights": 689,
+    "maximum_realtime_streetlights": 48,
+    "csharp_syntax_files": "not run: optional tree-sitter package unavailable"
   },
   "errors": []
 }

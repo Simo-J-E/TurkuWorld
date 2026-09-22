@@ -40,7 +40,7 @@ The shader reads the surface class from vertex colour alpha (ID / 32). IDs and m
 
 The full saved scene is byte-identical to 0.1.2. All 3,530 non-tree mesh geometry/UV buffers, all existing asset GUID metadata, and the tree-position file were compared with the previous ZIP. The 134 asset-name mismatches are corrected. Texture hashes, assignment references and import settings were checked. Tree normals, winding and bounds passed checks. The map geometry, spawn-ground and bridge-surface checks passed.
 
-`trees-materials-preview.png` and `facades-materials-preview.png` were rendered using a separate OpenGL renderer with the delivered meshes and textures. Its lighting and shader approximation differ from Unity.
+The original archive referenced external preview PNGs through Git LFS. Those pointer-only preview files are omitted from this repaired ZIP; they are not required by Unity.
 
 **Not run here:** Unity import, URP shader compilation, package import, Play Mode, or target-PC performance. The user reported that the previous scene works; this update still needs its own Unity check.
 

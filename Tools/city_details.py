@@ -151,12 +151,161 @@ def add_details(api):
   r,w,p=min(near,key=lambda a:a[0]['g'].distance(q));l=min(A['lines'](r['g']),key=lambda l:l.distance(q));d=l.project(q);c=np.array(l.interpolate(d).coords[0]);a=np.array(l.interpolate(max(0,d-.6)).coords[0]);b=np.array(l.interpolate(min(l.length,d+.6)).coords[0]);u=b-a
   if np.linalg.norm(u)<.01:continue
   u/=np.linalg.norm(u);v=np.array([-u[1],u[0]])
-  for off in np.arange(-w/2+.45,w/2-.3,1.0):
-   mid=c+v*off;stripe=Polygon([mid+u*dx+v*dz for dx,dz in [(-1.7,-.24),(1.7,-.24),(1.7,.24),(-1.7,.24)]]).intersection(asphalt)
+  # Zebra bands run ACROSS the carriageway and repeat along travel direction.
+  # The previous version did the opposite, so crossings looked like lane markings.
+  for along in np.arange(-1.65,1.66,.75):
+   mid=c+u*along
+   stripe=Polygon([mid+u*dx+v*dz for dx,dz in [(-.24,-w/2+.18),(.24,-w/2+.18),(.24,w/2-.18),(-.24,w/2-.18)]]).intersection(asphalt)
    ground.surface(markings,stripe,col('e2e3d9',0),surface,lift=.055)
   record['crossings'].append(f['id'])
  emit(markings,'Street_lane_and_crossing_paint',A['categories']['Streets'],False)
  stats['market_stalls']=len(record['stalls']);stats['market_pavilions']=len(record['pavilions']);stats['marked_parking_bays']=park_count;stats['marked_crossings']=len(record['crossings'])
+
+ # --- Focused 0.3.1 fixes requested from the in-game review -----------------
+ # 1) Aura river boats: OSM maps these as building=ship polygons. They must sit
+ # at the waterline and read as hulls, not as little houses on the terrain.
+ boats=[]
+ for f in A['bykind']['buildings']:
+  if f['tags'].get('building')!='ship':continue
+  for p0 in polygons(f['g']):
+   p=Polygon(p0.exterior).simplify(.03);r=np.array(p.minimum_rotated_rectangle.exterior.coords)[:4]
+   edges=np.roll(r,-1,axis=0)-r;lens=np.linalg.norm(edges,axis=1);u=edges[int(np.argmax(lens))];u/=np.linalg.norm(u);v=np.array([-u[1],u[0]])
+   c=np.array(p.centroid.coords[0]);local=(r-c)@np.array([u,v]).T;L=max(local[:,0])-min(local[:,0]);B=max(local[:,1])-min(local[:,1])
+   # Tapered five-point hull, low cabin and open restaurant deck.
+   pts=[c+u*(-L*.48)+v*(-B*.45),c+u*(L*.25)+v*(-B*.47),c+u*(L*.49),c+u*(L*.25)+v*(B*.47),c+u*(-L*.48)+v*(B*.45)]
+   hull=Polygon(pts).intersection(p.buffer(.9));waterline=.35;deck=1.05;m=Mesh()
+   sides(m,hull,-.55,deck,col('4d5557',19));surface(m,hull,deck,col('8b7862',3))
+   cabin=Polygon([c+u*dx+v*dz for dx,dz in [(-L*.28,-B*.30),(L*.08,-B*.30),(L*.08,B*.30),(-L*.28,B*.30)]]).intersection(hull.buffer(-.25))
+   if not cabin.is_empty:
+    sides(m,cabin,deck,deck+2.25,col('d5d0c3',5));surface(m,cabin,deck+2.25,col('656b6a',19))
+    # Dark window band keeps the cabin visually low instead of house-like.
+    sides(m,cabin.buffer(.025),deck+.7,deck+1.65,col('40545c',21))
+   # Simple railing and mast. The bow remains open so the silhouette is boat-like.
+   rail=hull.boundary.buffer(.035,cap_style=2).intersection(hull.buffer(.06))
+   sides(m,rail,deck+.72,deck+.80,col('c8c8bd',19))
+   cylinder(m,c[0]-u[0]*L*.08,deck,c[1]-u[1]*L*.08,.07,3.3,col('5b6261',19),7)
+   emit(m,'Aura_boat_'+f['id'].replace('/','_'),A['categories']['Water'])
+   boats.append({'source':f['id'],'center':[float(c[0]),waterline,float(c[1])],'length_estimate_m':float(L),'beam_estimate_m':float(B)})
+ record['river_boats']=boats;stats['river_boats']=len(boats)
+
+ # 2) Grounded Föli bus stops. All posts and shelter supports start at the sampled
+ # walking surface (or a bridge deck), preventing the floating-stop problem.
+ def stop_y(x,z):
+  y=height(x,z)
+  for bd in A.get('bridge_defs',[]):
+   if bd['full_polygon'].contains(Point(x,z)):y=bd['deck'](x,z)
+  return y
+ def rotated_box(center,u,v,hl,hw):
+  return Polygon([center+u*dx+v*dz for dx,dz in [(-hl,-hw),(hl,-hw),(hl,hw),(-hl,hw)]])
+ stop_records=[]
+ road_lines=[]
+ for rf,w,rp in A['roads']:
+  for ll in A['lines'](rf['g']):road_lines.append(ll)
+ for f in SOURCE:
+  t=f['tags'];g=shape(f['geometry'])
+  if t.get('highway')!='bus_stop' or g.geom_type!='Point' or not bounds.buffer(-.15).contains(g):continue
+  q=np.array([g.x,g.y]);nearest=min(road_lines,key=lambda ll:ll.distance(g)) if road_lines else None
+  if nearest and nearest.length>.3:
+   d=nearest.project(g);aa=np.array(nearest.interpolate(max(0,d-.5)).coords[0]);bb=np.array(nearest.interpolate(min(nearest.length,d+.5)).coords[0]);u=bb-aa
+   if np.linalg.norm(u)<.01:u=np.array([1.,0.])
+   u/=np.linalg.norm(u)
+  else:u=np.array([1.,0.])
+  v=np.array([-u[1],u[0]]);y=stop_y(*q);m=Mesh()
+  cylinder(m,q[0],y,q[1],.045,2.45,col('4c5554',19),7)
+  # Föli-style bright yellow-green stop plate, kept simple and readable from distance.
+  boxmesh(m,(q[0],y+2.28,q[1]),(.48,.38,.08),col('d3db3e',5))
+  has_shelter=t.get('shelter')=='yes'
+  if has_shelter:
+   # Put the shelter just behind the stop point. Low slab walls are anchored at y.
+   sc=q+v*1.25;roof=rotated_box(sc,u,v,1.7,.72);slab(m,roof,y+2.25,y+2.38,col('5f696a',19))
+   back=LineString([sc-u*1.62+v*.62,sc+u*1.62+v*.62]).buffer(.035,cap_style=2);sides(m,back,y+.05,y+2.2,col('617a82',21))
+   for off in [-1.55,1.55]:
+    pp=sc+u*off+v*.58;cylinder(m,pp[0],y,pp[1],.055,2.28,col('535b5c',19),6)
+   if t.get('bench')=='yes':
+    seat=rotated_box(sc-v*.05,u,v,1.05,.22);slab(m,seat,y+.46,y+.57,col('8a735b',3))
+  emit(m,'Bus_stop_'+f['id'].replace('/','_'),A['categories']['Props'])
+  stop_records.append({'source':f['id'],'name':t.get('name'),'ground_y':float(y),'shelter':has_shelter})
+ record['bus_stops']=stop_records;stats['bus_stops']=len(stop_records)
+
+ # 3) Kupittaanpuisto traffic town. The source has the actual traffic-town outline,
+ # miniature houses and crossing nodes, but the tiny internal streets are not tagged
+ # as ordinary roads. Add a restrained asphalt loop/network instead of a blank lawn.
+ traffic_feature=next((f for f in A['bykind']['parks'] if f['id']=='way/524659900'),None)
+ traffic_record={}
+ if traffic_feature:
+  traffic=traffic_feature['g'];tm=Mesh();mini=[]
+  inner=traffic.buffer(-5.0)
+  lane=inner.boundary.buffer(1.22,cap_style=1,join_style=1).intersection(traffic) if not inner.is_empty else traffic.boundary.buffer(1.22)
+  crossing_pts=[shape(f['geometry']) for f in SOURCE if f['tags'].get('highway')=='crossing' and traffic.contains(shape(f['geometry']))]
+  # Connect each crossing to its two nearest neighbours; keep only short links so the
+  # result stays street-like rather than becoming a dense spider web.
+  links=[]
+  for i,q in enumerate(crossing_pts):
+   near=sorted(((q.distance(r),j,r) for j,r in enumerate(crossing_pts) if j!=i),key=lambda x:x[0])[:2]
+   for dist,j,r in near:
+    if dist<=19:
+     a,b=sorted((i,j));links.append((a,b))
+  for a,b in sorted(set(links)):
+   lane=lane.union(LineString([crossing_pts[a],crossing_pts[b]]).buffer(1.18,cap_style=1,join_style=1))
+  lane=lane.intersection(traffic)
+  ground.surface(tm,lane,col('5f6769',0),surface,lift=.052)
+  # Tiny wooden houses shown in the real traffic park are kept low and simple.
+  for bf in A['bykind']['buildings']:
+   if bf['tags'].get('building')!='miniature' or not bf['g'].intersects(traffic):continue
+   bp=bf['g'];yy=max(height(x,z) for p0 in polygons(bp) for x,z in p0.exterior.coords);sides(tm,bp,yy,yy+1.75,col('9b684c',3));surface(tm,bp,yy+1.75,col('404747',19));mini.append(bf['id'])
+  emit(tm,'Kupittaa_traffic_town',A['categories']['Props'])
+  traffic_record={'outline':'way/524659900','crossing_nodes':len(crossing_pts),'miniature_houses':mini}
+ record['kupittaa_traffic_town']=traffic_record
+
+ # 3b) Kupittaa skating loop. OSM's long narrow grass island way/1234891558 has a
+ # perimeter of about 494 m and sits beside the mapped skating-rink facilities, matching
+ # the city's roughly 500 m skating loop. Render a simple asphalt loop around that island.
+ skate_feature=next((f for f in A['bykind']['parks'] if f['id']=='way/1234891558'),None)
+ if skate_feature:
+  skate=skate_feature['g'].boundary.buffer(2.0,cap_style=1,join_style=1).intersection(bounds.buffer(-.3))
+  sm=Mesh();ground.surface(sm,skate,col('5b6264',0),surface,lift=.054)
+  emit(sm,'Kupittaa_skating_loop',A['categories']['Streets'],False)
+  record['kupittaa_skating_loop']={'source':'way/1234891558','centerline_estimate_m':float(skate_feature['g'].length),'surface':'asphalt'}
+  stats['kupittaa_skating_loop_m']=round(float(skate_feature['g'].length),1)
+
+ # 4) Marilyn/Vegas at Eerikinkatu 19 are in the Centrum block. Keep the mass simple,
+ # but make the street corner read as a real commercial/nightclub frontage: flat dark
+ # ground floor, glazing, two recessed-looking portals and canopies instead of a generic house.
+ centrum=next((f for f in A['bykind']['buildings'] if f['id']=='way/90088627'),None)
+ if centrum:
+  from shapely.geometry.polygon import orient
+  cm=Mesh();poly=max(polygons(centrum['g']),key=lambda p:p.area);pc=np.array(poly.centroid.coords[0]);base=max(height(x,z) for x,z in segmentize(poly.exterior,8).coords)
+  named=[rf['g'] for rf,w,rp in A['roads'] if rf['tags'].get('name') in ['Eerikinkatu','Kristiinankatu']]
+  street=unary_union(named) if named else LineString()
+  frontage=[]
+  ring=orient(poly,1).exterior;pts=list(ring.coords)
+  for aa,bb in zip(pts,pts[1:]):
+   a=np.array(aa);b=np.array(bb);L=np.linalg.norm(b-a)
+   if L<3:continue
+   mid=(a+b)/2
+   if street.is_empty or street.distance(Point(*mid))>15:continue
+   u=(b-a)/L;n=np.array([u[1],-u[0]]);a2=a+n*.10;b2=b+n*.10
+   cm.quad((a2[0],base+.05,a2[1]),(a2[0],base+4.05,a2[1]),(b2[0],base+4.05,b2[1]),(b2[0],base+.05,b2[1]),col('25292a',19))
+   # Continuous horizontal glazing band, matching the low modern frontage feel.
+   cm.quad((a2[0],base+1.0,a2[1]),(a2[0],base+2.85,a2[1]),(b2[0],base+2.85,b2[1]),(b2[0],base+1.0,b2[1]),col('33464f',21))
+   frontage.append((a,b,u,n,L))
+  # Address reference from Eerikinkatu 19; project to nearest authored street frontage.
+  target=np.array([-21.53,625.28])
+  if frontage:
+   a,b,u,n,L=min(frontage,key=lambda e:LineString([e[0],e[1]]).distance(Point(*target)))
+   line=LineString([a,b]);d=line.project(Point(*target));center=np.array(line.interpolate(d).coords[0])+n*.16
+   for idx,shift in enumerate([-2.4,2.4]):
+    cc=center+u*shift;w=2.6
+    left=cc-u*w/2;right=cc+u*w/2
+    cm.quad((left[0],base+.02,left[1]),(left[0],base+3.0,left[1]),(right[0],base+3.0,right[1]),(right[0],base+.02,right[1]),col('16191a',23))
+    # Small projecting canopy and a distinct sign panel for the two entrances.
+    y=base+3.15;p1=cc-u*1.6;p2=cc+u*1.6
+    cm.quad((p1[0],y,p1[1]),(p1[0]+n[0]*1.0,y,p1[1]+n[1]*1.0),(p2[0]+n[0]*1.0,y,p2[1]+n[1]*1.0),(p2[0],y,p2[1]),col('555b5c',19))
+    signcol=col('b5487b' if idx==0 else '7760a8',5)
+    cm.quad((left[0],base+3.22,left[1]),(left[0],base+3.72,left[1]),(right[0],base+3.72,right[1]),(right[0],base+3.22,right[1]),signcol)
+  emit(cm,'Marilyn_Vegas_Centrum_frontage',A['categories']['Props'])
+  record['marilyn_vegas']={'building':'way/90088627','address':'Eerikinkatu 19','basis':'simplified reference-informed street frontage'}
+
  # Solid map-cut fascia and visible guard at the exact playable boundary; no outside landmarks.
  m=Mesh();edge=LineString(bounds.exterior.coords)
  for l in A['lines'](edge):

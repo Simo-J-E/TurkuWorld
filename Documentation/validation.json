@@ -2,18 +2,18 @@
   "status": "PASS",
   "scope": "Static file, source-boundary and saved-mesh geometric checks. Not a Unity import, shader compile, PhysX or Play Mode test.",
   "checks": {
-    "scene_objects_and_components": 29765,
-    "resolved_external_references": 12705,
-    "saved_transform_count": 7721,
-    "saved_mesh_renderers": 5172,
+    "scene_objects_and_components": 29851,
+    "resolved_external_references": 12745,
+    "saved_transform_count": 7744,
+    "saved_mesh_renderers": 5192,
     "preconfigured_URP_references": "PASS",
-    "decoded_meshes": 5503,
-    "mesh_triangles_including_LODs_and_colliders": 1586041,
-    "mesh_vertices_including_LODs_and_colliders": 2847879,
+    "decoded_meshes": 5523,
+    "mesh_triangles_including_LODs_and_colliders": 1679666,
+    "mesh_vertices_including_LODs_and_colliders": 3024376,
     "surface_texture_checks": "8 credited texture files and shared-material references; mipmaps and 1024px import limit",
     "mesh_asset_name_checks": "All main-object names match filenames",
     "clipped_source_features": 13529,
-    "normalized_scene_rotations": 7721,
+    "normalized_scene_rotations": 7744,
     "western_strip_source_features": 976,
     "bridge_surface_checks": [
       {
@@ -34,7 +34,7 @@
       {
         "id": "way_529165089",
         "samples_hit": 45,
-        "maximum_grade": 0.0272844202167308
+        "maximum_grade": 0.0272565853427159
       },
       {
         "id": "way_526095387",
@@ -44,17 +44,17 @@
       {
         "id": "way_530667438",
         "samples_hit": 2,
-        "maximum_grade": 0.050287481347360455
+        "maximum_grade": 0.050235897361430054
       },
       {
         "id": "way_782074004",
         "samples_hit": 60,
-        "maximum_grade": 0.09812413762877614
+        "maximum_grade": 0.10207251035275908
       },
       {
         "id": "way_986922994",
         "samples_hit": 60,
-        "maximum_grade": 0.15470671825332516
+        "maximum_grade": 0.15470671825332213
       }
     ],
     "road_ground_checks": {

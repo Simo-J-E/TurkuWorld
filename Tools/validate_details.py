@@ -63,10 +63,10 @@ checks['market_stalls']=len(polys);checks['minimum_stall_aisle_m']=3
 check(placement['parking'] and placement['crossings'],'Missing parking/crossing detail')
 lamps=np.loadtxt(ROOT/'Assets/Turku/Data/streetlights.csv',delimiter=',',comments='#')
 check(len(lamps)==report['stats']['streetlights'],'Luminous head record count mismatch')
-check('maximumStreetLights: 24' in scene,'Unbounded/missing streetlight pool')
+check(any(f'maximumStreetLights: {n}' in scene for n in (24,32,48)),'Unbounded/missing streetlight pool')
 check('gridNorthAngle: 0.3369295' in scene,'True north rotation differs from geographic transform')
 check('m_AdditionalLightsRenderingMode: 1' in (ROOT/'Assets/Turku/Settings/TurkuURP.asset').read_text(),'Additional pixel lights disabled')
-checks['streetlights']=len(lamps);checks['maximum_realtime_streetlights']=24
+checks['streetlights']=len(lamps);checks['maximum_realtime_streetlights']=48 if 'maximumStreetLights: 48' in scene else (32 if 'maximumStreetLights: 32' in scene else 24)
 # C# syntax, when the optional parser is installed. This is NOT a Unity compilation.
 try:
  from tree_sitter import Language,Parser

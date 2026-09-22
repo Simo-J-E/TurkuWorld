@@ -232,7 +232,20 @@ roadunion=unary_union(roadpolys);passage_union=unary_union(passages)
 road_classes=defaultdict(list)
 for f,width,poly in roads:
     typ=f['tags']['highway'];surf=f['tags'].get('surface','')
-    cls='paving' if surf in ['sett','cobblestone','paving_stones','unhewn_cobblestone'] else 'gravel' if surf in ['gravel','fine_gravel','ground','dirt','compacted'] or typ=='path' else 'paving' if typ in ['footway','pedestrian','steps'] else 'asphalt'
+    # Respect the mapped surface first. Asphalt footways/cycleways in Kupittaanpuisto
+    # must stay asphalt instead of being forced into the generic paving material.
+    if surf in ['asphalt','concrete','concrete:plates']:
+        cls='asphalt'
+    elif surf in ['sett','cobblestone','paving_stones','unhewn_cobblestone','wood']:
+        cls='paving'
+    elif surf in ['gravel','fine_gravel','ground','dirt','compacted','sand','grass']:
+        cls='gravel'
+    elif typ in ['footway','pedestrian','steps']:
+        cls='paving'
+    elif typ=='path':
+        cls='gravel'
+    else:
+        cls='asphalt'
     road_classes[cls].append(poly);stats['road_segments']+=1
     if typ=='steps':stats['step_routes']+=1
 bridge_mask=unary_union(bridge_masks)
@@ -263,7 +276,11 @@ meta('Assets/Turku/Data/road-surfaces.geojson','DefaultImporter')
 print('Building visible ground with road cut-outs...',flush=True)
 # The supporting collision surface stays continuous. Visible ground is removed below
 # paved skins and bridge approaches, eliminating distant depth-buffer flicker too.
-walk_mask=unary_union([g for cls,g,tint in road_layers]+[bridge_mask]+[f['g'].difference(roadunion) for f in bykind['parks'] if f['tags'].get('leisure') in ['pitch','swimming_pool']])
+# Keep terrain underneath bridge approaches. Cutting the whole approach corridor
+# created visible holes into empty space beside/under bridges. Only the actual bridge
+# footprint participates in the terrain cut; land remains continuous under ramps.
+bridge_deck_mask=unary_union([bd['polygon'] for bd in bridge_defs])
+walk_mask=unary_union([g for cls,g,tint in road_layers]+[bridge_deck_mask]+[f['g'].difference(roadunion) for f in bykind['parks'] if f['tags'].get('leisure') in ['pitch','swimming_pool']])
 visible_cutout=walk_mask.buffer(-.07)
 for (cx,cz),collision in terrain_colliders.items():
     x0=max(XMIN,cx*CHUNK);z0=cz*CHUNK;x1=min(W,(cx+1)*CHUNK);z1=min(D,(cz+1)*CHUNK)
@@ -278,13 +295,42 @@ print('Building exterior shells and preserving passages...',flush=True)
 from facade_geometry import placements,mesh_from_records
 parents=[f for f in bykind['buildings'] if 'building:part' not in f['tags']]
 parent_tree=STRtree([f['g'] for f in parents]);base_cache={}
-parts_union=unary_union([f['g'] for f in bykind['buildings'] if 'building:part' in f['tags']])
+# Some OSM building sections are mapped as complete buildings even though they are
+# fully nested inside a larger footprint. Treat unnamed nested volumes as implicit
+# building parts so the large shell is cut away below them instead of rendering two
+# solid buildings through each other. Contained building=roof objects without an
+# explicit min-height are suppressed; otherwise they become a roof slab buried inside
+# the parent building.
+parent_by_id={f['id']:f for f in parents}
+nested_parent_by_id={};nested_roof_ids=set()
+for i,f in enumerate(parents):
+    t=f['tags'];g=f['g']
+    if t.get('name') or t.get('addr:housenumber') or t.get('addr:housename'):continue
+    candidates=[]
+    for j in parent_tree.query(g,predicate='intersects'):
+        if int(j)==i:continue
+        p=parents[int(j)]
+        if p['g'].area<=g.area*1.08:continue
+        if p['g'].intersection(g).area>=g.area*.985:candidates.append(p)
+    if not candidates:continue
+    parent=min(candidates,key=lambda x:x['g'].area)
+    if t.get('building')=='roof' and 'min_height' not in t:
+        nested_roof_ids.add(f['id'])
+    else:
+        nested_parent_by_id[f['id']]=parent['id']
+nested_union=unary_union([parent_by_id[i]['g'] for i in nested_parent_by_id]) if nested_parent_by_id else Polygon()
+parts_union=unary_union([f['g'] for f in bykind['buildings'] if 'building:part' in f['tags']]+([nested_union] if not nested_union.is_empty else []))
+stats['implicit_building_parts']=len(nested_parent_by_id);stats['suppressed_nested_roofs']=len(nested_roof_ids)
 building_polys=[];building_records=[];facade_records={};specs=[]
 palette=['ded8c4','cfb995','c6c5b9','bd8770','d8c89e','e4ddcb','b7c4c3','b4a79a']
 for f in bykind['buildings']:
     t=dict(f['tags']);g=f['g'];parent=f
-    if t.get('building')=='miniature' or f['id'] in PAVILIONS or t.get('location')=='underground' or (t.get('layer')=='-1' and t.get('building')=='parking'):continue
-    if 'building:part' in t:
+    # Ships are authored as boats at the river waterline in city_details.py, not as
+    # generic buildings on terrain. Miniature traffic-town houses are also authored there.
+    if t.get('building') in ['miniature','ship'] or f['id'] in PAVILIONS or f['id'] in nested_roof_ids or t.get('location')=='underground' or (t.get('layer')=='-1' and t.get('building')=='parking'):continue
+    if f['id'] in nested_parent_by_id:
+        parent=parent_by_id[nested_parent_by_id[f['id']]]
+    elif 'building:part' in t:
         possible=[parents[i] for i in parent_tree.query(g,predicate='intersects') if parents[i]['g'].intersection(g).area>g.area*.85]
         if possible:parent=min(possible,key=lambda p:p['g'].area)
     elif g.intersects(parts_union):g=g.difference(parts_union)

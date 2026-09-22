@@ -59,7 +59,7 @@ namespace TurkuWorld
         }
         void OnValidate()
         {
-            maximumStreetLights = Mathf.Clamp(maximumStreetLights,1,32);
+            maximumStreetLights = Mathf.Clamp(maximumStreetLights,1,48);
             latitude = Math.Max(-89.9,Math.Min(89.9,latitude));
             longitude = Math.Max(-180,Math.Min(180,longitude));
             nextSkyTick = nextLampTick = 0;
@@ -171,7 +171,7 @@ namespace TurkuWorld
                     go.transform.SetParent(transform,false); var lamp=go.AddComponent<Light>();
                     lamp.type=LightType.Point; lamp.shadows=LightShadows.None;
                     lamp.color=new Color(1,.79f,.48f); lamp.renderMode=LightRenderMode.ForcePixel;
-                    lamp.range=lampRange; lamp.enabled=false; lights[i]=lamp; assigned[i]=-1;
+                    lamp.range=lampRange; lamp.bounceIntensity=0; lamp.enabled=false; lights[i]=lamp; assigned[i]=-1;
                 }
             }
             Vector3 focus=playerCamera ? playerCamera.transform.position : transform.position;
@@ -195,9 +195,9 @@ namespace TurkuWorld
                 assigned[slot]=best; Light lamp=lights[slot];
                 lamp.enabled=best>=0 && night>.02f;
                 if (best<0) continue;
-                lamp.transform.position=positions[best]; lamp.range=lampRange;
+                lamp.transform.position=positions[best] + Vector3.down * 0.65f; lamp.range=lampRange;
                 // Fade the far pool edge; lamp heads elsewhere still glow without costly lights.
-                lamp.intensity=7f*night*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(70,120,Mathf.Sqrt(distance))));
+                lamp.intensity=16f*night*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(95,165,Mathf.Sqrt(distance))));
                 if (lamp.enabled) ActiveStreetLights++;
             }
         }
