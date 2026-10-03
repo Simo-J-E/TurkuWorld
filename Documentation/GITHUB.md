@@ -48,9 +48,26 @@ when the game has a target platform and a suitable Unity CI licence setup.
 
 The workflow commands were run locally before delivery; the workflow itself
 has not been run on GitHub and this package has not been published to an account.
-The local run passed: tracked files, asset/metadata pairing and GUIDs,
-13 ignore cases, 9 retained-file cases, and the saved-map geometry checks.
-The largest file is the scene at 11.34 MiB. Unity import and gameplay remain untested.
+The current local results are recorded in `VALIDATION.md` and the three validation JSON files. Unity import and gameplay remain untested here.
+
+## Fixing the texture failure in your existing repository
+
+The eight JPG files in the supplied GitHub ZIP were Git LFS pointer text, not images. Version 0.4.0 includes the actual licensed JPEG bytes. Its `.gitattributes` explicitly keeps these textures in ordinary Git, so GitHub's ZIP download is self-contained.
+
+Copy this update into your existing checkout, including `.gitattributes`, `.github`, `Assets`, `Tools` and `Documentation`. Keep your `.git` folder and your own `Assets/Game` work. Then run:
+
+```sh
+git add --renormalize .
+git add .
+python -m pip install -r Tools/requirements-ci.txt
+python Tools/check_repository.py
+python Tools/validate_project.py --output .artifacts/validation.json
+python Tools/validate_city_update.py --output .artifacts/city-update-validation.json
+python Tools/validate_details.py --output .artifacts/detail-validation.json
+git diff --cached --stat
+```
+
+Review and commit through your usual Git client, then push. Do not copy a Unity `Library` cache into the repository. The new checks reject LFS pointer images and invalid JPEGs; the texture hash check is still enforced.
 
 Version 0.1.1 also checks that the new Input System package is present, its backend is selected, and project C# files contain no legacy input calls.
 

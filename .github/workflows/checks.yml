@@ -41,12 +41,18 @@ jobs:
       - name: Validate saved map geometry
         run: python Tools/validate_project.py --output .artifacts/validation.json
 
+      - name: Validate city update and collision regressions
+        run: python Tools/validate_city_update.py --output .artifacts/city-update-validation.json
+
+      - name: Validate roof and bridge repairs
+        run: python Tools/validate_details.py --output .artifacts/detail-validation.json
+
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: map-validation
-          path: .artifacts/validation.json
+          path: .artifacts/*.json
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

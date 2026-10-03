@@ -61,7 +61,7 @@ def building_style(name):
 
 def style_vertices(vertices, path):
     name = Path(path).stem
-    if name.startswith(('Collision_', 'TreeTrunks_', 'Facade_', 'Detail_')):
+    if name.startswith(('Collision_', 'TreeTrunks_', 'Facade_', 'Detail_', 'Detail040_')):
         return vertices
     v = vertices.copy()
     ids = np.zeros(len(v), dtype=int)

@@ -1,3 +1,5 @@
+> Version 0.4.0: see `CITY_UPDATE_040.md` for the new source evidence and estimates. The original map boundary plus the authorised 200 m west extension is unchanged. Road sign pole positions, shopfront layouts and boat fittings are estimates. This is not a surveyed inventory of all signs in Turku.
+
 # Accuracy, estimates and missing data
 
 ## Boundary and scale

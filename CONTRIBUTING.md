@@ -16,6 +16,8 @@ git add .
 python -m pip install -r Tools/requirements-ci.txt
 python Tools/check_repository.py
 python Tools/validate_project.py --output .artifacts/validation.json
+python Tools/validate_city_update.py --output .artifacts/city-update-validation.json
+python Tools/validate_details.py --output .artifacts/detail-validation.json
 ```
 
 Run a Unity Play Mode check after gameplay or scene changes. CI validates the

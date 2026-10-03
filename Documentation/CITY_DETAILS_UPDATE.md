@@ -1,3 +1,5 @@
+> Historical update record. Current delivery: version 0.4.0; see `CITY_UPDATE_040.md` and `VALIDATION.md`.
+
 # 0.3.0: city details and geometry repairs
 
 Open `Assets/Turku/Scenes/TurkuWorld.unity`. The city, new market objects and all repairs are saved in that scene. There is no generation button to press.

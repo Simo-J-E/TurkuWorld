@@ -57,3 +57,11 @@ The original and wider Google Maps screenshots supplied by the user were used to
 Astronomy Engine, Copyright Don Cross, MIT licence, is included at `Assets/Turku/ThirdParty/AstronomyEngine`. Its complete licence is included there. Pinned upstream commit and URL are in `astronomy-source.json`. New detail meshes and shaders are authored for this project.
 
 `street-details-source.json` derives from OpenStreetMap and retains ODbL 1.0 attribution. Architectural photographs from Schauman & Nordgren, Turku AMK and Turun Teknologiakiinteistöt were visual references only; no photographs, Google tiles or Street View textures are redistributed. The eight previously credited ambientCG CC0 textures are reused. See `CITY_DETAILS_UPDATE.md` for reference links and approximation limits.
+
+## Version 0.4.0 evidence and materials
+
+Additional clipped OSM records were retrieved from the public map API on 1 October 2026. `Assets/Turku/Data/city-enrichment-source.json` and the derived road/placement records retain ODbL 1.0 attribution. The source includes more POIs than are instantiated: it is evidence, not a promise that every POI is modeled.
+
+The eight ambientCG maps were restored from their official tiling-preview color downloads in October 2026. These are CC0, including preview renders, under https://docs.ambientcg.com/license/. Exact download URLs and SHA-256 hashes are in `texture-sources.json`. They are genuine image bytes, not Git LFS placeholders.
+
+Google Maps / Street View was used for visual comparison of selected exteriors and street details. No Street View photographs, Google tiles, logos or Google 3D models are included. See `CITY_UPDATE_040.md` for the inspected views. New sign artwork, fictional shop lettering, boats, bicycles and hall geometry are original procedural models under the project's MIT code/asset licence. Similarity of invented shop names to unrelated real businesses elsewhere has not been trademark-cleared.

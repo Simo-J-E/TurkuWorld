@@ -1,3 +1,4 @@
-# Only the dependencies used by validate_project.py. No Unity licence needed.
+# Static repository, image and saved-mesh checks. No Unity licence needed.
 numpy==2.3.5
 shapely==2.1.2
+Pillow==11.3.0

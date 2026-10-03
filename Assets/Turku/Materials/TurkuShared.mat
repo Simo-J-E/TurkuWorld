@@ -62,6 +62,6 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindowColor: {r: 0.15, g: 0.23, b: 0.27, a: 1}
-    - _MapMeansA: {r: 0.5732698, g: 0.2007472, b: 0.1524961, a: 0.1129572}
-    - _MapMeansB: {r: 0.3655105, g: 0.1620000, b: 0.1165245, a: 0.0698637}
+    - _MapMeansA: {r: 0.6567090, g: 0.3170935, b: 0.0381110, a: 0.0578063}
+    - _MapMeansB: {r: 0.2920387, g: 0.0901442, b: 0.0677933, a: 0.2119615}
   m_BuildTextureStacks: []

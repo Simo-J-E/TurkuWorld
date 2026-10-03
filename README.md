@@ -6,7 +6,7 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
-**Version 0.3.1:** targeted visual repairs from the latest map review: proper Aura river boats, grounded bus stops, corrected zebra crossings, bridge approach ground fills, Kupittaanpuisto asphalt paths/traffic town/skating loop, simplified Marilyn/Vegas frontage, and removal of two nested building overlaps. Everything is already placed in the scene. See [0.3.1 repair notes](Documentation/TARGETED_REPAIRS_031.md).
+**Version 0.4.0:** saved road resurfacing and crossings, Finnish-style traffic signs, six distinct riverboats, fictional shopfronts, the mapped Kupittaa skating route and a rebuilt glass sports/bowling hall. The eight broken texture files are restored as real JPEGs and are committed through ordinary Git. Everything is already placed in `Assets/Turku/Scenes/TurkuWorld.unity`. See [0.4.0 changes and limits](Documentation/CITY_UPDATE_040.md).
 
 ## Start on GitHub
 
@@ -14,7 +14,7 @@ Extract the ZIP and publish the **contents of `TurkuWorld`** as the repository r
 
 [GitHub setup instructions](Documentation/GITHUB.md) · [Working on the game](CONTRIBUTING.md)
 
-CI checks repository files and saved map geometry on pushes and pull requests. It does not build or play-test Unity. Keep `.meta` files tracked, and commit `Packages/packages-lock.json` after Unity creates it on the first successful import.
+CI checks repository files, real image decoding and saved map geometry on pushes and pull requests. It does not build or play-test Unity. Keep `.meta` files tracked, and commit `Packages/packages-lock.json` after Unity creates it on the first successful import.
 
 ## Open and play
 
@@ -52,7 +52,7 @@ Falling into the river returns you to the start. Buildings have exteriors, not f
 - **1,613 building shells/parts**, with individual selectable objects and two geometry LODs. This is not a count of separate real-world buildings.
 - **4,314 street, path and stair segments**, plus mapped courtyards and passages.
 - **8 bridge structures or visible bridge portions**, including road/rail crossings as well as river bridges.
-- **4,348 instanced trees**, mapped walls, embankments and **479 streetlamp meshes**, with a pool of at most 24 working point lights.
+- Instanced trees, mapped walls, embankments and **689 streetlamp positions**, with a pool of at most **48** working point lights. Trees obstructing the corrected skating route are removed along with their collision trunks.
 - Terrain, collision, materials, C# player controls, flight and overhead cameras.
 - Editable source geometry and offline regeneration tools.
 - Use **Turku → Inspect** to jump the Editor view to the updated landmarks. **N** previews the lamps at night; **F2** resumes the real clock.

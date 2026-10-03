@@ -1,3 +1,13 @@
+## Editing version 0.4.0
+
+The scene is already populated. The new meshes are grouped under `TURKU_CITY_UPDATE_040`. Older superseded boat/marking/skating objects are disabled, retained for review. Ordinary base-map objects and other scene roots are preserved.
+
+To regenerate just this update, install `Tools/requirements.txt`, then run `python Tools/update_city_040.py` from the project folder. It reads the bundled OSM data, so no network download is required. The update removes its own previous scene objects and recreates them; it refuses to proceed if its saved scene subtree was manually changed. Modified mesh assets use the existing `.regenerated` protection. Resolve any proposals before committing. Copy a generated object to `ManualEdits` and disable its generated counterpart if you want to author it by hand; that change intentionally stops automatic regeneration until you choose how to preserve it.
+
+The hall and six boats have dedicated meshes. Signs, markings, bikes and shopfronts are combined into 128 m batches to limit renderers. To change an individual item, edit its source/generator placement and rebuild; these combined batches are not individually editable prefabs. New storefront names are in `Tools/shopfront_geometry_040.py`. The map and scene data stay in metres.
+
+The skating-tree adjustment preserves the original tree CSV in `Tools/sources/trees-before-040.csv`; it removes matching saved trunk collision triangles as well. Do not restore that CSV without checking the track for obstructions.
+
 # Editing and regeneration
 
 ## In Unity

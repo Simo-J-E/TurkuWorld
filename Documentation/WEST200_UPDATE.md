@@ -1,3 +1,5 @@
+> Historical update record. Current delivery: version 0.4.0; see `CITY_UPDATE_040.md` and `VALIDATION.md`.
+
 # Turku World 0.2.0: streets, facades and 200 m west
 
 Open the complete project ZIP in a **new folder** with Unity **6000.3.10f1**. The expanded city is already saved in `Assets/Turku/Scenes/TurkuWorld.unity`. No generation command is needed.

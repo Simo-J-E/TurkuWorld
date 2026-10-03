@@ -112,3 +112,12 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local validation / Python caches and generated proposals
+.artifacts/
+__pycache__/
+*.py[cod]
+*.regenerated
+.env
+.env.*
+!.env.example

@@ -35,6 +35,8 @@ for name in sorted(tracked):
         errors.append(f'File is too large for normal GitHub Git; use Git LFS: {name}')
     if PurePosixPath(name).parts[0].lower() in generated_roots:
         errors.append(f'Generated/local folder was committed: {name}')
+    if p.suffix.lower() in {'.jpg','.jpeg','.png'} and p.read_bytes()[:50].startswith(b'version https://git-lfs.github.com/spec/'):
+        errors.append(f'Unresolved Git LFS image pointer: {name}')
     if not name.startswith('Assets/'):
         continue
     if name.endswith('.meta'):

@@ -1,3 +1,5 @@
+> Historical update record. Current delivery: version 0.4.0; see `CITY_UPDATE_040.md` and `VALIDATION.md`.
+
 # Turku World 0.3.1 targeted repairs
 
 This update finishes the specific visual problems reported in the latest map review without regenerating the entire city.

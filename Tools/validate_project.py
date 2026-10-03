@@ -2,6 +2,7 @@
 import argparse,json,re,sys,math,hashlib
 from pathlib import Path
 import numpy as np
+from PIL import Image
 from shapely.geometry import shape,Point
 from shapely.ops import unary_union
 ROOT=Path(__file__).resolve().parents[1]
@@ -99,6 +100,11 @@ for source in texture_sources:
     check(p.exists(),'Missing texture '+source['file'])
     if not p.exists():continue
     check(hashlib.sha256(p.read_bytes()).hexdigest()==source['sha256'],'Texture differs from credited source: '+source['file'])
+    check(not p.read_bytes().startswith(b'version https://git-lfs.github.com/spec/'),'Texture is a Git LFS pointer instead of image bytes: '+source['file'])
+    try:
+        with Image.open(p) as im: im.verify()
+        with Image.open(p) as im: check(min(im.size)>=512,'Texture too small: '+source['file'])
+    except Exception as e: check(False,'Texture cannot decode: '+source['file']+': '+str(e))
     metadata=Path(str(p)+'.meta').read_text()
     g=re.search(r'^guid: ([0-9a-f]{32})',metadata,re.M)[1]
     check(g in material,'Texture is not assigned to shared material: '+source['file'])
