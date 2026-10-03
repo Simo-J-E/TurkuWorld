@@ -9,7 +9,8 @@ namespace TurkuWorld
         public Camera viewCamera;
         public Camera overheadCamera;
         public float walkSpeed = 4.5f;
-        public float sprintSpeed = 8f;
+        [Tooltip("Hold either Shift key for fast city exploration, in metres per second.")]
+        public float sprintSpeed = 35f;
         public float flySpeed = 35f;
         public float mouseSensitivity = 2f;
         public float worldWidth = 2000f;
@@ -70,21 +71,42 @@ namespace TurkuWorld
             viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
             float x = (keyboard?.dKey.isPressed == true ? 1 : 0) - (keyboard?.aKey.isPressed == true ? 1 : 0);
             float z = (keyboard?.wKey.isPressed == true ? 1 : 0) - (keyboard?.sKey.isPressed == true ? 1 : 0);
-            bool sprint = keyboard?.leftShiftKey.isPressed == true;
+            bool sprint = keyboard?.leftShiftKey.isPressed == true || keyboard?.rightShiftKey.isPressed == true;
+            // Limit catch-up displacement after editor stalls and window focus changes.
+            float dt = Mathf.Min(Time.deltaTime, .05f);
             if (flying)
             {
                 Vector3 move = viewCamera.transform.right * x + viewCamera.transform.forward * z;
                 move += Vector3.up * ((keyboard?.eKey.isPressed == true ? 1 : 0) - (keyboard?.qKey.isPressed == true ? 1 : 0));
-                transform.position += Vector3.ClampMagnitude(move, 1) * flySpeed * (sprint ? 3f : 1f) * Time.deltaTime;
+                transform.position += Vector3.ClampMagnitude(move, 1) * flySpeed * (sprint ? 3f : 1f) * dt;
             }
             else
             {
                 if (body.isGrounded && verticalVelocity.y < 0) verticalVelocity.y = -2f;
                 if (body.isGrounded && keyboard?.spaceKey.wasPressedThisFrame == true) verticalVelocity.y = Mathf.Sqrt(2f * 20f * 1.15f);
-                verticalVelocity.y = Mathf.Max(verticalVelocity.y - 20f * Time.deltaTime, -45f);
+                verticalVelocity.y = Mathf.Max(verticalVelocity.y - 20f * dt, -45f);
                 Vector3 move = Vector3.ClampMagnitude(transform.right * x + transform.forward * z, 1);
-                body.Move((move * (sprint ? sprintSpeed : walkSpeed) + verticalVelocity) * Time.deltaTime);
+                MoveWithCollisionSteps((move * (sprint ? sprintSpeed : walkSpeed) + verticalVelocity) * dt);
                 if (transform.position.y < -.65f) Respawn();
+            }
+        }
+
+        void MoveWithCollisionSteps(Vector3 displacement)
+        {
+            // Keep each capsule sweep shorter than its radius, even at super speed.
+            float maxStep = Mathf.Max(.05f, Mathf.Min(.25f, body.radius * .75f));
+            int count = Mathf.Max(1, Mathf.CeilToInt(displacement.magnitude / maxStep));
+            Vector3 step = displacement / count;
+            for (int i = 0; i < count; i++)
+            {
+                CollisionFlags flags = body.Move(step);
+                if ((flags & CollisionFlags.Above) != 0 && step.y > 0)
+                {
+                    verticalVelocity.y = 0;
+                    step.y = 0;
+                }
+                if ((flags & CollisionFlags.Below) != 0 && step.y < 0)
+                    verticalVelocity.y = -2f;
             }
         }
 
@@ -136,7 +158,7 @@ namespace TurkuWorld
             if (showHelp)
             {
                 GUI.Box(new Rect(16, 16, 750, 101), "TURKU / WALKABLE WORLD");
-                GUI.Label(new Rect(30, 43, 535, 25), "WASD walk  |  Mouse look  |  Shift sprint  |  Space jump");
+                GUI.Label(new Rect(30, 43, 700, 25), "WASD walk  |  Mouse look  |  Shift super speed (35 m/s)  |  Space jump");
                 GUI.Label(new Rect(30, 66, 535, 25), "F fly / return  |  Q/E down/up  |  M overhead  |  R reset");
                 GUI.Label(new Rect(30, 89, 725, 25), "N day/night  |  F2 real time  |  [ ] time speed  |  Esc mouse  |  F1 help");
             }

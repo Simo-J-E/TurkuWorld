@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "scope": "Temporary copies; delivered scene unchanged",
+  "update_041_fragment_manual_edit_refused": true,
+  "hand_edited_asset_preserved": true,
+  "separate_regenerated_proposal_written": true,
+  "scene_sha256_unchanged": "4f72700ef4df4787442861530e81c18d6f6cfabfd84c7f9b7fa61851268175b2"
+}

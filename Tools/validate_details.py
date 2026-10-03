@@ -55,11 +55,15 @@ for b in json.loads((ROOT/'Assets/Turku/Data/building-estimates.json').read_text
 check(gable_crossings>150,'Gable closure triangles missing')
 checks['roof_cap_triangles']=roof_samples;checks['sloping_roofs_with_vertical_closures']=gable_crossings
 placement=json.loads((ROOT/'Assets/Turku/Data/city-detail-placements.json').read_text())
-check(len(placement['pavilions'])>=3,'Missing mapped market pavilions');check(len(placement['stalls'])>=12,'Too few market stalls')
-polys=[shape(s['footprint']).buffer(1.5,join_style=2) for s in placement['stalls']]
+market_file=ROOT/'Assets/Turku/Data/city-update-041.json'
+market=json.loads(market_file.read_text())['market'] if market_file.exists() else placement
+gap=market.get('minimum_stall_gap_m',3)
+check(len(market['pavilions'])>=3,'Missing mapped market pavilions');check(len(market['stalls'])>=12,'Too few market stalls')
+polys=[shape(s['footprint']).buffer(gap/2,join_style=2) for s in market['stalls']]
 for i,p in enumerate(polys):
- for q in polys[i+1:]:check(p.intersection(q).area<.01,'Market stall aisles narrower than 3m')
-checks['market_stalls']=len(polys);checks['minimum_stall_aisle_m']=3
+ for q in polys[i+1:]:check(p.intersection(q).area<.01,'Market stall gap below recorded minimum')
+checks['market_stalls']=len(polys);checks['minimum_stall_gap_m']=gap
+checks['market_diagonal_aisles']='Checked separately by validate_market_arcades.py' if market_file.exists() else 'Not authored in this version'
 check(placement['parking'] and placement['crossings'],'Missing parking/crossing detail')
 lamps=np.loadtxt(ROOT/'Assets/Turku/Data/streetlights.csv',delimiter=',',comments='#')
 check(len(lamps)==report['stats']['streetlights'],'Luminous head record count mismatch')

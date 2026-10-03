@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "Saved meshes and static configuration; not Unity, URP, PhysX or Play Mode",
+  "checks": {
+    "market_stands": 31,
+    "cafe_tables": 33,
+    "minimum_stall_gap_m": 1.103200146371961,
+    "diagonal_aisles_clear_of_stalls": true,
+    "centrium_roof_samples": 176,
+    "clear_arcade_samples": 48,
+    "columns_with_saved_caps": 519,
+    "centrium_storefront_m": 85.93733278100774,
+    "player_configuration": "35 m/s, both Shift keys, <=0.25 m movement steps; runtime NOT tested",
+    "closed_soffit_samples": 1896,
+    "estimated_columns_clear_of_mapped_paths": 497
+  },
+  "errors": [],
+  "not_run": [
+    "Unity import and C# compilation",
+    "Unity Play Mode movement/collision",
+    "Target hardware FPS"
+  ]
+}

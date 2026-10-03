@@ -81743,19 +81743,6 @@
       "basis": "Mapped business location; estimated street-facing facade, fictional brand and display layout"
     },
     {
-      "source": "node/8796031305",
-      "building": "way/1112703064",
-      "fictional_name": "RANTA MARKET",
-      "category": "supermarket",
-      "position": [
-        15.282877528006452,
-        6.366887451817874,
-        674.6615087438386
-      ],
-      "length_m": 25,
-      "basis": "Mapped business location; estimated street-facing facade, fictional brand and display layout"
-    },
-    {
       "source": "way/315833855",
       "building": "way/1097270934",
       "fictional_name": "KULMIO",
@@ -85197,7 +85184,7 @@
           1040.3466796875
         ]
       ],
-      "sha256": "3b166eff33cd62712dc38d237fd3fed23f6a081448db8179f2724e56787d1255"
+      "sha256": "82396cda5ae5542c0c9bbb6ea67a6883e82915b8df81335ace915e462c1cd91b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_surface_-2_0.asset",
@@ -91297,7 +91284,7 @@
           637.7570190429688
         ]
       ],
-      "sha256": "c0b3ec8a82c032e8349e33e9aec908fca217add2cab8d1585eb9d670b68c9071"
+      "sha256": "c145e4a9a8a9ad27a37ac2e88268769b67e72095e66d512f196f5f96fa267e23"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_markings_1_4.asset",
@@ -91737,7 +91724,7 @@
           509.2196350097656
         ]
       ],
-      "sha256": "ac577bd571bb1ee1e9aab797779be26cfd1f39ee5f8680f849d67f16e61d058f"
+      "sha256": "bced08a473a1f8ea96c9e08e33cca56c5e565cb8a1eabe8d5095cff9a6d1523f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_signs_3_3.asset",
@@ -93817,7 +93804,7 @@
           1025.7564697265625
         ]
       ],
-      "sha256": "f4f8e25ebf8a059cd6f267b46ef8fc1c79330931bf4ba4d6c0631d6bc6f6c393"
+      "sha256": "0679a1d9c278035ad2789ff3958804039062bb274fb9c1f023d170f7de75cd0c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_signs_4_7.asset",
@@ -93977,7 +93964,7 @@
           974.357666015625
         ]
       ],
-      "sha256": "33f21c254877f9e36d6df0a57366c5f663b11835810af64aee732cb90001dd3f"
+      "sha256": "9e967366918df3727ee77578f5e6b651633d76b784e7a461f6913edec4d24dff"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_markings_3_7.asset",
@@ -94837,7 +94824,7 @@
           817.556884765625
         ]
       ],
-      "sha256": "61244c311792f252ffe70b6b00d7db44a491ece8b1dc2ca4d2b2ec86b2e6cb35"
+      "sha256": "19afc21747aa3a9138cf6c350748231918781c3ff37ef7eca79ea9f78a569a99"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_signs_13_6.asset",
@@ -94937,7 +94924,7 @@
           770.0897827148438
         ]
       ],
-      "sha256": "18cc9ba9b58209318fecacc5cd8e8c11eb0ec9ebd249da2ab29b5d9ae1206c9d"
+      "sha256": "f258d0d67128aab74d8f41fb89e4c597c94f2151bb239e3197bbb235b6e94104"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_markings_14_7.asset",
@@ -95017,7 +95004,7 @@
           893.899169921875
         ]
       ],
-      "sha256": "2f04842d55c60cb79dd4d7f8ba68ac56a2eefc578e3843e6eb9be13724ca6c9d"
+      "sha256": "59a0b77bf7345d1a7d0f53f674765672b5aea69e86adbeaf5fda8bf8ee55b9d5"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Road_signs_14_6.asset",
@@ -97660,26 +97647,6 @@
       "sha256": "cc09e31573bd55a3bf2a084990edc62c1e8d2651a0f6b3b61e679c662aeb71ff"
     },
     {
-      "path": "Assets/Turku/Meshes/Detail040_Shopfronts_0_5.asset",
-      "collision": false,
-      "guid": "d8510db65b275f6539830a41f2f2db9a",
-      "triangles": 2220,
-      "vertices": 4412,
-      "bounds": [
-        [
-          8.179465293884277,
-          5.179640769958496,
-          664.3760375976562
-        ],
-        [
-          128.556640625,
-          10.291887283325195,
-          685.009521484375
-        ]
-      ],
-      "sha256": "dbb39013a83c73eb3029137d2d9e9af682250afc7e319d4e8a5c50565b599637"
-    },
-    {
       "path": "Assets/Turku/Meshes/Detail040_Shopfronts_1_5.asset",
       "collision": false,
       "guid": "b49ed61ca85aedc7b1c9c04a1cc2afc2",
@@ -97998,6 +97965,26 @@
         ]
       ],
       "sha256": "ceb27ca3aced123bbc158959d1d6d53e0497c6d4e1dff42fd69713fabd6b445d"
+    },
+    {
+      "path": "Assets/Turku/Meshes/Detail040_Shopfronts_0_5.asset",
+      "collision": false,
+      "guid": "d8510db65b275f6539830a41f2f2db9a",
+      "triangles": 1344,
+      "vertices": 2680,
+      "bounds": [
+        [
+          61.1470832824707,
+          5.179640769958496,
+          674.9072875976562
+        ],
+        [
+          128.556640625,
+          9.52670669555664,
+          683.619384765625
+        ]
+      ],
+      "sha256": "52f499e633f8ba85d50502ed3ab731bed01ddc817d7765b29ff72ab325e258a1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail040_Shopfronts_9_4.asset",
@@ -103572,7 +103559,7 @@
     60918,
     60919
   ],
-  "fragment_sha256": "bdab4d701f3e6afdc443eff4a95c3135fde92a5784cba6d8f3862dd3788f8877",
+  "fragment_sha256": "9b28093af4d93c7938d05e584b98dc4ba1a0dcaa4705731498ae21e99c24c7b6",
   "root_transform": 57851,
   "disabled_objects": [
     "Aura_river_boats",

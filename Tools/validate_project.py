@@ -200,7 +200,17 @@ for b in json.loads((ROOT/'Assets/Turku/Data/building-estimates.json').read_text
 stats['roof_height_bounds']='Total heights include roof; checked against saved meshes'
 
 check('m_SlopeLimit: 48' in scene and 'm_Height: 1.8' in scene,'Player proportions/configuration missing')
-check(scene.count('LODGroup:')==report['stats']['building_shells'],'Building LOD count mismatch')
+object_names={i:re.search(r'^  m_Name: (.+)$',b,re.M)[1].strip('"') for i,b in re.findall(r'^--- !u!1 &(\d+)\n(.*?)(?=^--- !u!|\Z)',scene,re.M|re.S)}
+building_lods=0;detail_lods=0
+for body in re.findall(r'^--- !u!205 &\d+\n(.*?)(?=^--- !u!|\Z)',scene,re.M|re.S):
+    owner=re.search(r'm_GameObject: \{fileID: (\d+)\}',body)[1]
+    if object_names.get(owner,'').startswith('Building_'):building_lods+=1
+    else:detail_lods+=1
+    levels=[float(v) for v in re.findall(r'screenRelativeHeight: ([0-9.]+)',body)]
+    check(bool(levels) and all(0<v<=1 for v in levels),'Invalid LOD thresholds on '+object_names.get(owner,owner))
+    check(bool(re.search(r'renderer: \{fileID: [1-9]\d*\}',body)),'LOD group has no renderer')
+check(building_lods==report['stats']['building_shells'],'Building LOD count mismatch')
+stats['building_lod_groups']=building_lods;stats['additional_detail_lod_groups']=detail_lods
 check('m_IsTrigger: 0' in scene and scene.count('MeshCollider:')>1000,'Expected collision not present')
 check(json.loads((ROOT/'Packages/manifest.json').read_text())['dependencies']['com.unity.render-pipelines.universal']=='17.3.0','URP version mismatch')
 check(json.loads((ROOT/'Packages/manifest.json').read_text())['dependencies'].get('com.unity.inputsystem')=='1.17.0','Input System package missing or changed')

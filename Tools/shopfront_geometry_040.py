@@ -13,6 +13,8 @@ def storefronts(P,streets):
  fs=[f for f in SOURCE if f['tags'].get('shop') in KINDS and f['tags'].get('level','0') in ['0','0;1']]
  fs.sort(key=lambda f:(f['tags'].get('shop') not in ['department_store','supermarket','mall'],f['id']))
  for f in fs:
+  # Centrum has a surveyed wraparound frontage in update_city_041.py.
+  if f['id']=='node/8796031305':continue
   t=f['tags'];q=f['g'].representative_point();large=t['shop'] in ['department_store','supermarket','mall'];radius=20 if large else 9
   candidates=bt.query(q.buffer(radius),predicate='intersects');buildings=[BUILDINGS[i] for i in candidates if BUILDINGS[i]['g'].area>80 and BUILDINGS[i]['tags'].get('building') not in ['roof','shed','garage']]
   if not buildings:continue

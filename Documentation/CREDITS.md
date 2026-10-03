@@ -1,5 +1,16 @@
 # Credits and data rights
 
+## Version 0.4.1 visual references
+
+Turku city's 2025 Kauppatori trading diagram and Arco's pavilion exterior
+photographs were used to understand the market arrangement and architecture.
+Google Street View at Eerikinkatu / Kristiinankatu, July 2026 imagery, was inspected
+for the Centrum colonnade and glazing. Reference URLs, observation dates and
+estimation limits are recorded in `UPDATE_041.md`. These source images and Google
+imagery are not redistributed. Original simplified geometry and fictional signs
+use the project MIT licence; OSM-derived geometry/data remains subject to the
+ODbL attribution and database terms below.
+
 ## Geographic data
 
 **© OpenStreetMap contributors.** Data retrieved on 14 September 2026 through the public OSM map API. Licensed under the **Open Data Commons Open Database License 1.0 (ODbL)**.

@@ -47,6 +47,9 @@ jobs:
       - name: Validate roof and bridge repairs
         run: python Tools/validate_details.py --output .artifacts/detail-validation.json
 
+      - name: Validate market, arcades and player setup
+        run: python Tools/validate_market_arcades.py --output .artifacts/market-arcade-validation.json
+
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

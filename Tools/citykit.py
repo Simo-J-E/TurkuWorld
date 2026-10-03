@@ -90,8 +90,9 @@ def mesh_arrays(p):
  s=p.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),dtype='<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),dtype='<u4').reshape(-1,3);return v,idx
 
 class Patch:
- def __init__(self):
-  self.scene_path=ROOT/'Assets/Turku/Scenes/TurkuWorld.unity';self.text=self.scene_path.read_text();self.record_path=DATA/'city-update-040.json'
+ def __init__(self,tag='040',version='0.4.0',date='2026-10-02'):
+  self.tag=tag
+  self.scene_path=ROOT/'Assets/Turku/Scenes/TurkuWorld.unity';self.text=self.scene_path.read_text();self.record_path=DATA/f'city-update-{tag}.json'
   self.old_record=json.loads(self.record_path.read_text()) if self.record_path.exists() else {}
   self.docs={int(id):(typ,body) for typ,id,body in re.findall(r'^--- !u!(\d+) &(\d+)\n(.*?)(?=^--- !u!|\Z)',self.text,re.M|re.S)}
   if self.old_record:
@@ -101,16 +102,32 @@ class Patch:
    for id,(typ,body) in list(self.docs.items()):
     if typ=='1660057539':self.docs[id]=(typ,body.replace(f"  - {{fileID: {self.old_record['root_transform']}}}\n",''))
   self.scene=Scene();self.scene.nextid=max(i for i in self.docs if i<2_000_000_000)+1000
-  self.root=self.scene.go('TURKU_CITY_UPDATE_040');self.groups={};self.records=[];self.disabled=set()
-  self.batches={};self.batch_collisions={};self.report={'version':'0.4.0','date':'2026-10-02'}
+  self.root=self.scene.go(f'TURKU_CITY_UPDATE_{tag}');self.groups={};self.records=[];self.disabled=set()
+  self.batches={};self.batch_collisions={};self.report={'version':version,'date':date}
  def group(self,name):
   if name not in self.groups:self.groups[name]=self.scene.go(name,self.root)
   return self.groups[name]
- def emit(self,m,name,group='Details',collision=False,shadow=True):
+ def emit(self,m,name,group='Details',collision=False,shadow=True,detail_distance=None):
   if not m.vertices:return
   # Geometry builders clip to BOUND; the saved-mesh validator enforces it.
-  path=f'Assets/Turku/Meshes/Detail040_{name}.asset';rec=m.save(path,name)
-  obj=self.scene.go(name,self.group(group));self.scene.renderer(obj,rec['guid'],guid('Assets/Turku/Materials/TurkuShared.mat'),collision,shadow)
+  path=f'Assets/Turku/Meshes/Detail{self.tag}_{name}.asset';rec=m.save(path,name)
+  obj=self.scene.go(name,self.group(group));rid=self.scene.renderer(obj,rec['guid'],guid('Assets/Turku/Materials/TurkuShared.mat'),collision,shadow)
+  if detail_distance:
+   from unity_serialization import vec
+   lo,hi=np.array(rec['bounds']);center=(lo+hi)/2;size=float(max(hi-lo))
+   self.scene.component(obj,205,'LODGroup',f'''  serializedVersion: 2
+  m_LocalReferencePoint: {vec(center)}
+  m_Size: {size:.6f}
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: {min(.8,max(.003,size/(detail_distance*1.2))):.6f}
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {{fileID: {rid}}}
+  m_Enabled: 1
+''')
   self.records.append(dict(path=path,collision=collision,**rec));return obj
  def batch(self,group,x,z,collision=False):
   k=(group,int(x//128),int(z//128));self.batch_collisions[k]=collision
@@ -126,7 +143,7 @@ class Patch:
    try:n=json.loads(name[1])
    except ValueError:n=name[1]
    if n in self.disabled:self.docs[id]=(typ,body.replace('  m_IsActive: 1','  m_IsActive: 0',1))
-  fragment='Assets/Turku/Scenes/_City040.unity';self.scene.save(fragment);p=ROOT/fragment;ft=p.read_text();start=ft.index('--- !u!1 &');end=ft.index('--- !u!1660057539');frag=ft[start:end];p.unlink();Path(str(p)+'.meta').unlink()
+  fragment=f'Assets/Turku/Scenes/_City{self.tag}.unity';self.scene.save(fragment);p=ROOT/fragment;ft=p.read_text();start=ft.index('--- !u!1 &');end=ft.index('--- !u!1660057539');frag=ft[start:end];p.unlink();Path(str(p)+'.meta').unlink()
   new_ids=[int(i) for i in re.findall(r'^--- !u!\d+ &(\d+)',frag,re.M)]
   text='%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n'
   for id,(typ,body) in self.docs.items():

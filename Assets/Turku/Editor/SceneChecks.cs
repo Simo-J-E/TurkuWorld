@@ -18,6 +18,13 @@ namespace TurkuWorld.Editor
             if (!player) { results.Add("FAIL: player missing in loaded scene"); errors++; }
             else
             {
+                var capsule=player.GetComponent<CharacterController>();
+                if (!player.enabled || !capsule || !capsule.enabled || !player.viewCamera || !player.viewCamera.enabled)
+                { results.Add("FAIL: walking controller, capsule or player camera is disabled/missing"); errors++; }
+                else results.Add("PASS: walking controller, CharacterController and player camera enabled");
+                if (player.sprintSpeed < 20f)
+                { results.Add("FAIL: Shift super speed is not configured in this scene"); errors++; }
+                else results.Add("PASS: saved Shift speed: "+player.sprintSpeed+" m/s");
                 Vector3 from=player.spawnPosition+Vector3.up*6;
                 if (Physics.Raycast(from,Vector3.down,out RaycastHit hit,10))
                     results.Add("PASS: PhysX ground ray below player spawn: "+hit.collider.name);

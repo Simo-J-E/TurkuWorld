@@ -111,6 +111,8 @@ namespace TurkuWorld.Editor
 
         [MenuItem("Turku/Inspect/Kauppatori")]
         static void FrameMarket() { FramePlace(new Vector3(215,15,880),160); }
+        [MenuItem("Turku/Inspect/Centrum covered corner")]
+        static void FrameCentrum() { FramePlace(new Vector3(20,11,661),65); }
         [MenuItem("Turku/Inspect/AMK ICT-City and EduCity")]
         static void FrameCampus() { FramePlace(new Vector3(1840,30,545),180); }
         [MenuItem("Turku/Inspect/Wartsila CivilCity")]

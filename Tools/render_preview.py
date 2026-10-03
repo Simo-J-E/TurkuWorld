@@ -72,7 +72,14 @@ def render(name,eye,target,radius=280,ortho=None):
  im=Image.frombytes('RGB',(w,h),fbo.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM);ImageDraw.Draw(im).text((15,15),'SAVED GEOMETRY REVIEW - independent OpenGL render, not Unity / URP',fill='black');im.save(OUT/(name+'.png'));fbo.release();print(name,n,flush=True)
 
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','all'],default='all');args=parser.parse_args()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','all'],default='all');args=parser.parse_args()
+if args.only=='041':
+ render('market041',[275,125,760],[213,9,880],230)
+ render('market-street041',[236,11,861],[218,10,903],200)
+ render('centrum041',[58,9,635],[8,11,668],180)
+ render('arcade041',[30,8.0,651],[0,8.6,638],180)
+ render('overhead041',[898,2400,523],[898,0,524],2400,ortho=1160)
+ sys.exit(0)
 if args.only=='bridges':
  render('bridge040',[412,24,483],[381,8,512],210)
  sys.exit(0)

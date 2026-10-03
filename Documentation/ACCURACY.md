@@ -53,3 +53,12 @@ Roof heights are included in tagged total height. Roof directions use the mapped
 ## 0.3.0 detail update
 
 Additional source records and authored details are documented in `CITY_DETAILS_UPDATE.md`. Street paint, bay positions, stall positions and pavilion heights are estimates. AMK and CivilCity facades are reference-informed simplifications, not individually measured windows. The date-based sun and moon use an astronomical ephemeris and a true-north angle of 0.3369295 degrees from Unity +Z, derived from the existing EPSG:3067 map registration. Atmospheric brightness and lamp photometry are artistic approximations. Boundary fascia/parapets are gameplay additions confined to the same crop.
+# Version 0.4.1 additions
+
+The market trading diagram is schematic and has been registered to the three
+mapped pavilion centres. Stand positions, attendance, sizes and cafe furniture
+are representative estimates. The Centrum corner uses observed July 2026 Street
+View form but estimated vertical dimensions and pier spacing. Other new arcade
+pillars are inferred from mapped low elevated building parts and have not been
+individually checked against street photographs. See `UPDATE_041.md` and
+`Assets/Turku/Data/city-update-041.json` for the precise source/estimate split.

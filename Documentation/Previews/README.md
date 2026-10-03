@@ -1,12 +1,21 @@
-# Saved geometry previews — version 0.4.0
+# Saved geometry previews
 
-These views were decoded from the delivered native meshes and active scene hierarchy, then rendered with independent OpenGL code. They are **not Unity or URP screenshots**. Materials and lighting are approximations; these images do not verify Unity shaders, shadows, physics, LOD transitions or FPS.
+These are independent OpenGL renders decoded from the delivered native meshes
+and active scene hierarchy. They are **not Unity or URP screenshots**. Materials
+and lighting are approximated. They do not verify shaders, physics, shadows,
+LOD transitions or frame rate.
 
-- `overhead040.png`: complete authorized map rectangle and 200 m west extension.
-- `bridge040.png`: Auransilta and connected road surfaces.
-- `boats040.png`: updated Donna and Svarte Rudolf geometry.
-- `hall040.png`: rebuilt Kupittaa sports/bowling hall.
-- `rink040.png`: mapped skating loop and surrounding park.
-- `shops040.png`: example fictional department-store frontage.
+## Current 0.4.1 views
 
-Optional reproduction: install `Tools/requirements-preview.txt`, then run `python Tools/render_preview.py`; for the bridge view add `--only bridges`. An EGL-capable OpenGL environment is required. Output goes to `.artifacts/previews`. No Python is needed to open the Unity project.
+- market041.png: market outline, pavilion positions and trading arrangement.
+- market-street041.png: stands, furniture and timber pavilion facade.
+- centrum041.png: rebuilt Centrum exterior and supported corner.
+- arcade041.png: recessed shopfront and covered walkway.
+- overhead041.png: full authorized area with the existing 200 m west extension.
+
+The six files ending in 040 are historical views of the previous release.
+
+Install Tools/requirements-preview.txt and run
+`python Tools/render_preview.py --only 041` to reproduce the current views.
+Output goes to .artifacts/previews. An EGL-capable OpenGL environment is required.
+No Python is needed to open the Unity project.

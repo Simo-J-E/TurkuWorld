@@ -570,7 +570,7 @@ overheadid=scene.camera(overhead,True,max(D*.53,(W-XMIN)/3.555*1.06),False)
 scene.mono(player,'Assets/Turku/Scripts/ExplorerController.cs',f'''  viewCamera: {{fileID: {eyeid}}}
   overheadCamera: {{fileID: {overheadid}}}
   walkSpeed: 4.5
-  sprintSpeed: 8
+  sprintSpeed: 35
   flySpeed: 35
   mouseSensitivity: 2
   worldWidth: {W-XMIN}

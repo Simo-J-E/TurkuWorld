@@ -16,8 +16,8 @@
     "crossings": 375,
     "new_road_terrain_samples": 5594,
     "road_clearance_m": [
-      0.08098941535263293,
-      0.08100960578303784
+      0.08098866086220369,
+      0.08101395047559379
     ],
     "ground_collision_seams_repaired": {
       "patch_count": 19,
@@ -30,7 +30,7 @@
     "removed_obstructing_trees": 1,
     "distinct_boat_meshes_with_collision": 6,
     "hall_roof_coverage_samples": 1256,
-    "fictionally_named_shopfronts": 164,
+    "fictionally_named_shopfronts": 163,
     "pavement_terraces": 9,
     "parked_bicycles": 626
   },

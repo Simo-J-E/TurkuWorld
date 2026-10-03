@@ -6,7 +6,7 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
-**Version 0.4.0:** saved road resurfacing and crossings, Finnish-style traffic signs, six distinct riverboats, fictional shopfronts, the mapped Kupittaa skating route and a rebuilt glass sports/bowling hall. The eight broken texture files are restored as real JPEGs and are committed through ordinary Git. Everything is already placed in `Assets/Turku/Scenes/TurkuWorld.unity`. See [0.4.0 changes and limits](Documentation/CITY_UPDATE_040.md).
+**Version 0.4.1:** rebuilt Kauppatori trading layout and pavilions, a larger glazed Centrum corner with a covered column walkway, extra supports and closed undersides for mapped low overhangs, and **35 m/s super speed with either Shift key**. Everything is already placed in `Assets/Turku/Scenes/TurkuWorld.unity`. See [0.4.1 changes and limits](Documentation/UPDATE_041.md). The earlier road, bridge, boat, texture and Kupittaa repairs are included.
 
 ## Start on GitHub
 
@@ -31,7 +31,7 @@ If Unity still shows an empty scene, open that `.unity` file from the Project wi
 | Control | Action |
 |---|---|
 | WASD + mouse | Walk and look |
-| Left Shift | Sprint; faster movement while flying |
+| Either Shift | Super speed: 35 m/s walking; 105 m/s flying |
 | Space | Jump |
 | F | Free flight; press again to return to the last walking position |
 | Q / E | Fly down / up |
