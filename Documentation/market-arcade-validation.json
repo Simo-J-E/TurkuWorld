@@ -8,11 +8,11 @@
     "diagonal_aisles_clear_of_stalls": true,
     "centrium_roof_samples": 176,
     "clear_arcade_samples": 48,
-    "columns_with_saved_caps": 519,
+    "columns_with_saved_caps": 459,
     "centrium_storefront_m": 85.93733278100774,
     "player_configuration": "35 m/s, both Shift keys, <=0.25 m movement steps; runtime NOT tested",
-    "closed_soffit_samples": 1896,
-    "estimated_columns_clear_of_mapped_paths": 497
+    "closed_soffit_samples": 1849,
+    "estimated_columns_clear_of_mapped_paths": 437
   },
   "errors": [],
   "not_run": [

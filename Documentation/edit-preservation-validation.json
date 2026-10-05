@@ -1,11 +1,8 @@
 {
   "status": "PASS",
-  "date": "2026-10-02",
-  "scope": "Manual edit protections tested on temporary copies",
-  "checks": {
-    "modified_scene_subtree_rejected": true,
-    "hand_edited_asset_preserved": true,
-    "proposal_saved_separately": true,
-    "delivered_scene_unchanged_by_test": true
-  }
+  "scope": "Temporary isolated copies; delivered scene unchanged",
+  "edited_landmark_scene_refused": true,
+  "edited_asset_preserved": true,
+  "proposal_written_separately": true,
+  "delivered_scene_sha256": "2597ded810e85886973b9f6977fa152ed2b23512818b719b9cfda0dd0cac0a98"
 }

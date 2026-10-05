@@ -72,7 +72,17 @@ def render(name,eye,target,radius=280,ortho=None):
  im=Image.frombytes('RGB',(w,h),fbo.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM);ImageDraw.Draw(im).text((15,15),'SAVED GEOMETRY REVIEW - independent OpenGL render, not Unity / URP',fill='black');im.save(OUT/(name+'.png'));fbo.release();print(name,n,flush=True)
 
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','all'],default='all');args=parser.parse_args()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','city','all'],default='all');args=parser.parse_args()
+if args.only=='city':
+ render('library',[565,29,859],[491,11,767],180)
+ render('library-street',[411,5,700],[437,10,724],180)
+ render('wiklund',[261,19,850],[332,21,881],230)
+ render('market',[170,87,1009],[224,10,888],260)
+ render('station',[1928,56,806],[1878,27,724],210)
+ render('station-platform',[1886,24,700],[1872,29,738],120)
+ render('fuel-station',[1150,23,167],[1166,22,187],130)
+ render('city-overhead',[898,2400,523],[898,0,524],2400,ortho=1160)
+ sys.exit(0)
 if args.only=='041':
  render('market041',[275,125,760],[213,9,880],230)
  render('market-street041',[236,11,861],[218,10,903],200)

@@ -70,4 +70,14 @@ Roads and visible terrain are rebuilt together. `Collision_Terrain_*` stores the
 
 All detail meshes are saved under `Assets/Turku/Meshes/Detail_*` and placed in the scene. Edit their objects directly or add replacements under `ManualEdits`. Source building OSM IDs remain in object names.
 
-The `Turku date time and streetlights` scene object exposes UTC date, actual-clock mode, time speed and a 1–32 active-light limit (default 24). `streetlights.csv` lists luminous head positions. No city meshes are created at runtime. The light pool alone is transient and cleans itself up on disable. Sun/moon calculations run offline; no API key or live network request is required.
+The `Turku date time and streetlights` scene object exposes UTC date, actual-clock mode, time speed and a 1–48 active-light limit (new component default 24). `streetlights.csv` lists luminous head positions. No city meshes are created at runtime. The light pool alone is transient and cleans itself up on disable. Sun/moon calculations run offline; no API key or live network request is required.
+
+## Current landmark layer
+
+Library, Wiklund, Kupittaa station, St1, real shop lettering and shrubs live under
+`Turku - landmarks and streetscape`. `Tools/update_city_042.py` regenerates this
+layer after the previous generators. It protects its scene fragment and mesh
+hashes; it also refuses to overwrite changed tree data or trunk colliders.
+See LANDMARKS.md for source evidence and exact modelling limits. The record in
+`city-update-042.json` includes every placed/omitted mapped business and all
+landmark dimensions. Rebuilds do not automatically merge hand-edited geometry.

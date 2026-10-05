@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Saved scene/mesh and source-data checks; not Unity, PhysX or URP execution",
+  "checks": {
+    "active_saved_meshes": 210,
+    "triangles": 1958399,
+    "landmark_roof_samples": 1715,
+    "historic_library_side_parts": 2,
+    "rail_retaining_wall_rays": 132,
+    "saved_stair_tread_samples": 440,
+    "open_platform_entrances": 2,
+    "clipped_ground_chunks": 4,
+    "real_exterior_storefronts": 443,
+    "store_coverage": {
+      "interior or upper floor; exterior position not verified": 53,
+      "placed exterior": 443,
+      "custom landmark facade or directory": 5,
+      "no verified outdoor frontage candidate": 62,
+      "no reliable exterior building association": 14,
+      "frontage occupied or insufficient street-facing space": 17
+    },
+    "planted_market_beds": 8,
+    "bushes": 5898,
+    "safe_bank_samples": 3347,
+    "maximum_bank_height_error_m": 5.025982856848854e-05,
+    "input_and_recovery": "Static wiring only; hold jump, nearest clear bank; Unity Play Mode not run",
+    "obstructing_trees_and_trunks_removed": 0
+  },
+  "errors": [],
+  "not_run": [
+    "Unity Editor import and C# compilation",
+    "URP shader compilation",
+    "Interactive walking, stairs, repeat jump or water teleport",
+    "Exact facade/logo/Street View survey of every business",
+    "Target-hardware FPS"
+  ]
+}

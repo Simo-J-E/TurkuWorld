@@ -76,3 +76,19 @@ Additional clipped OSM records were retrieved from the public map API on 1 Octob
 The eight ambientCG maps were restored from their official tiling-preview color downloads in October 2026. These are CC0, including preview renders, under https://docs.ambientcg.com/license/. Exact download URLs and SHA-256 hashes are in `texture-sources.json`. They are genuine image bytes, not Git LFS placeholders.
 
 Google Maps / Street View was used for visual comparison of selected exteriors and street details. No Street View photographs, Google tiles, logos or Google 3D models are included. See `CITY_UPDATE_040.md` for the inspected views. New sign artwork, fictional shop lettering, boats, bicycles and hall geometry are original procedural models under the project's MIT code/asset licence. Similarity of invented shop names to unrelated real businesses elsewhere has not been trademark-cleared.
+
+## Current landmarks and business lettering
+
+The saved scene now disables the historical fictional shop batches. Real mapped
+business names are rendered with original outline lettering using DejaVu Sans
+Bold. `Tools/Fonts/DejaVuSans-Bold.ttf` and its complete notice in
+`Tools/Fonts/LICENSE.txt` are included under the Bitstream/DejaVu font terms.
+The typography is not an exact reproduction of each brand's logo. Business
+names and brand references do not imply sponsorship or transfer trademark
+rights. The original project licence does not grant rights in those marks.
+
+Library (JKMM), station (VR), Wiklund (Sokos Hotels), market (City of Turku) and
+St1 pages informed original exterior geometry. The photographs and market
+diagrams are not bundled. URLs and approximation limits are listed in
+LANDMARKS.md. No usable data was obtained from the municipal Kunta3D viewer.
+The same eight ambientCG files remain byte-identical to their credited sources.

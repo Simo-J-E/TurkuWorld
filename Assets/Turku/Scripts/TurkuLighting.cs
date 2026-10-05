@@ -23,7 +23,7 @@ namespace TurkuWorld
         public bool useSystemUtc = true;
         public string utcDate = "2026-09-20T10:00:00Z";
         [Range(0,3600)] public float timeScale = 1;
-        [Range(1,32)] public int maximumStreetLights = 24;
+        [Range(1,48)] public int maximumStreetLights = 24;
         [Range(8,30)] public float lampRange = 18;
         public DateTime CurrentUtc { get; private set; }
         public float SunAltitude { get; private set; }

@@ -17,6 +17,7 @@ namespace TurkuWorld
         public float worldDepth = 1100f;
         public Vector3 spawnPosition;
         CharacterController body;
+        ShoreRecovery shoreRecovery;
         Vector3 verticalVelocity;
         Vector3 savedPosition;
         float pitch;
@@ -27,6 +28,7 @@ namespace TurkuWorld
         void Awake()
         {
             body = GetComponent<CharacterController>();
+            shoreRecovery = FindFirstObjectByType<ShoreRecovery>();
             if (!viewCamera) viewCamera = GetComponentInChildren<Camera>();
             if (spawnPosition == Vector3.zero) spawnPosition = transform.position;
             savedPosition = transform.position;
@@ -83,11 +85,14 @@ namespace TurkuWorld
             else
             {
                 if (body.isGrounded && verticalVelocity.y < 0) verticalVelocity.y = -2f;
-                if (body.isGrounded && keyboard?.spaceKey.wasPressedThisFrame == true) verticalVelocity.y = Mathf.Sqrt(2f * 20f * 1.15f);
+                if (body.isGrounded && verticalVelocity.y <= 0f && keyboard?.spaceKey.isPressed == true)
+                    verticalVelocity.y = Mathf.Sqrt(2f * 20f * 1.15f);
                 verticalVelocity.y = Mathf.Max(verticalVelocity.y - 20f * dt, -45f);
                 Vector3 move = Vector3.ClampMagnitude(transform.right * x + transform.forward * z, 1);
                 MoveWithCollisionSteps((move * (sprint ? sprintSpeed : walkSpeed) + verticalVelocity) * dt);
-                if (transform.position.y < -.65f) Respawn();
+                if (shoreRecovery && shoreRecovery.TryFindLanding(transform.position, body, out Vector3 shore))
+                    Teleport(shore);
+                else if (transform.position.y < -8f) Respawn();
             }
         }
 
@@ -139,10 +144,15 @@ namespace TurkuWorld
 
         void Respawn()
         {
+            Teleport(spawnPosition);
+        }
+
+        public void Teleport(Vector3 destination)
+        {
             body.enabled = false;
             flying = false;
-            transform.position = spawnPosition;
-            savedPosition = spawnPosition;
+            transform.position = destination;
+            savedPosition = destination;
             verticalVelocity = Vector3.zero;
             body.enabled = true;
         }
@@ -157,8 +167,8 @@ namespace TurkuWorld
         {
             if (showHelp)
             {
-                GUI.Box(new Rect(16, 16, 750, 101), "TURKU / WALKABLE WORLD");
-                GUI.Label(new Rect(30, 43, 700, 25), "WASD walk  |  Mouse look  |  Shift super speed (35 m/s)  |  Space jump");
+                GUI.Box(new Rect(16, 16, 750, 101), "TURKU");
+                GUI.Label(new Rect(30, 43, 700, 25), "WASD walk  |  Mouse look  |  Shift super speed  |  Hold Space to jump");
                 GUI.Label(new Rect(30, 66, 535, 25), "F fly / return  |  Q/E down/up  |  M overhead  |  R reset");
                 GUI.Label(new Rect(30, 89, 725, 25), "N day/night  |  F2 real time  |  [ ] time speed  |  Esc mouse  |  F1 help");
             }

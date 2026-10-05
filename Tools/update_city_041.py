@@ -174,7 +174,7 @@ def centrum(P):
     low=height(*q)+.08;foot=prism(solid,q,u,.46,.52,low-.06,soffit+.01,col('777c78',19));prism(trim,q,u,.53,.59,low,low+.15,col('5d6564',19))
     columns.append(dict(xz=q.tolist(),bottom_y=low-.06,top_y=soffit+.01,footprint=mapping(foot),source='Street View observed colonnade; estimated spacing and section'))
   if corner_near and L>12:
-   label=c+n*.10;lettering(trim,'KESKUS',[label[0],top+.65,label[1]],u,11.2,1.10,col('b75858',19))
+   label=c+n*.10;lettering(trim,'CENTRUM',[label[0],top+.65,label[1]],u,11.2,1.10,col('b75858',19))
  # Author the broad shopfront directly on the recessed wall, not an assumed setback
  # from the overhang. Its setback varies at the chamfer and along the mapped facade.
  for poly in polygons(core):
@@ -193,14 +193,14 @@ def centrum(P):
      panel(trim,[display[0],bottom+.75,display[1]],u,.55,.65,col(['84927e','bea483','9a6659'][int(d)%3],19))
    panel(trim,[c[0]+n[0]*.045,glass_top+.34,c[1]+n[1]*.045],u,L,.65,col('252f33',19))
    if L>9:
-    cc=c+n*.06;lettering(trim,'RANTA MARKET',[cc[0],glass_top+.34,cc[1]],u,min(L-1,14),.47,WHITE)
+    cc=c+n*.06;lettering(trim,'K-SUPERMARKET',[cc[0],glass_top+.34,cc[1]],u,min(L-1,14),.47,WHITE)
     for dx in [-.56,.56]:
      q=c+u*dx+n*.04;panel(trim,[q[0],bottom+1.34,q[1]],u,1.05,2.65,col('37505c',21));beam(trim,[q[0]+n[0]*.05,bottom+1,q[1]+n[1]*.05],[q[0]+n[0]*.05,bottom+1.48,q[1]+n[1]*.05],.018,WHITE)
    for d in np.arange(.4,L-.4,.8):
     q=a+u*d+n*.086;panel(trim,[q[0],bottom+.4,q[1]],u,.58,.14,col('ced2c5',19))
    frontages.append(dict(a=a.tolist(),b=b.tolist(),length_m=L))
  P.emit(solid,'Centrum_shell_and_columns','Centrum architecture',True);P.emit(trim,'Centrum_shopfront_and_cladding','Centrum architecture',detail_distance=280)
- P.report['centrum']=dict(replaced_parts=CENTRUM,upper_outline=mapping(outer),retail_core=mapping(core),base_y=base,soffit_y=soffit,roof_y=top,columns=columns,frontages=frontages,fictional_store_name='RANTA MARKET',basis='OSM footprint + Google Street View July 2026; facade heights, pier positions and cladding divisions estimated')
+ P.report['centrum']=dict(replaced_parts=CENTRUM,upper_outline=mapping(outer),retail_core=mapping(core),base_y=base,soffit_y=soffit,roof_y=top,columns=columns,frontages=frontages,store_name='K-Supermarket Centrum',basis='OSM footprint + Google Street View July 2026; facade heights, pier positions and cladding divisions estimated')
  print('Centrum:',len(columns),'columns,',round(sum(f['length_m'] for f in frontages),1),'m storefront',flush=True)
 
 def supports(P):
@@ -215,7 +215,7 @@ def supports(P):
  walking=[l for f in FEATURES if f['kind']=='roads' and f['tags'].get('highway') in ['footway','pedestrian','path','steps','cycleway'] for l in lines(f['g'])]
  walking_tree=STRtree(walking)
  for id,b in SPEC.items():
-  if id in CENTRUM or id not in BYID or not 2.6<=b['min_height']<=4.4:continue
+  if id in CENTRUM or id in ['way/526090187','way/526090188','way/685818259'] or id not in BYID or not 2.6<=b['min_height']<=4.4:continue
   f=BYID[id];t=f['tags'];g=f['g'];low=b['base']+b['min_height']
   if t.get('building:part') in ['balcony','roof'] or t.get('building:material')=='glass' or g.area<8:continue
   audited.append(id);blocked=unary_union([p for s,p in groundparts if s['parent_id']==b['parent_id'] and s['id']!=id and p.intersects(g.buffer(.5))])

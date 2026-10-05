@@ -105,8 +105,11 @@ for x in np.arange(x0,x1,2):
   if hp.buffer(-.1).contains(Point(x,z)):check(bool(hall.hits((x,z))),'Hole in saved bowling-hall roof');roof_samples+=1
 checks['hall_roof_coverage_samples']=roof_samples
 source={f['id']:f['tags'] for f in json.loads((DATA/'city-enrichment-source.json').read_text())['features']}
-for store in r['shopfronts']:check(store['fictional_name'].casefold()!=source[store['source']].get('name','').casefold(),'Real commercial name used as new shop sign')
-checks['fictionally_named_shopfronts']=len(r['shopfronts']);checks['pavement_terraces']=r['pavement_terraces'];checks['parked_bicycles']=sum(x['count'] for x in r['parked_bicycles'])
+for name,on in go.values():
+ if re.fullmatch(r'Shopfronts_-?\d+_\d+',name):check(not on,'Old fictional storefront still enabled: '+name)
+real=json.loads((DATA/'city-update-042.json').read_text())['shops']
+for store in real['exteriors']:check(store['name']==source[store['source']].get('name'),'Store sign differs from mapped real name: '+store['source'])
+checks['real_named_shopfronts']=len(real['exteriors']);checks['pavement_terraces']=r['pavement_terraces'];checks['parked_bicycles']=sum(x['count'] for x in r['parked_bicycles'])
 check(not list(ROOT.rglob('*.regenerated')),'Unresolved generated proposals require manual review')
 report={'status':'FAIL' if errors else 'PASS','scope':'Static saved-scene/mesh regression checks; not Unity execution','checks':checks,'errors':errors,'not_run':['Unity import and C# compilation','URP rendering','Interactive player/bridge traversal','Target-hardware FPS','Exhaustive Street View survey of every sign/store']}
 args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2));sys.exit(bool(errors))

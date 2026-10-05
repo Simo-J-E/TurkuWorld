@@ -1,11 +1,24 @@
-TURKU WORLD 0.3.1
+TURKU WORLD
 
-OPENING THE PROJECT
-1. Extract the ZIP.
-2. Open the TurkuWorld-main folder in Unity 6000.3.10f1.
-3. Open Assets/Turku/Scenes/TurkuWorld.unity if it is not already open.
-4. Allow package/asset import to finish, then press Play.
+1. Extract TurkuWorld.zip to a new folder.
+2. Open the TurkuWorld folder with Unity 6000.3.10f1 in Unity Hub,
+   or double-click OPEN_TURKU.cmd on Windows / OPEN_TURKU.command on macOS.
+3. Allow packages and assets to import.
+4. Open Assets/Turku/Scenes/TurkuWorld.unity if it is not already open.
+5. Press Play and click the Game view.
 
-The 0.3.1 scene already includes the targeted river boat, bus stop, crossing, bridge, Kupittaanpuisto and Marilyn/Vegas repairs. No Python generation step is required.
+The complete map, buildings, river, bridges, roads and landmarks are saved
+in the scene. No Python generation or manual placement is needed.
 
-See Documentation/TARGETED_REPAIRS_031.md for the repair list and testing limits.
+WASD + mouse: explore. Shift: super speed. Hold Space: repeated jumping.
+F: fly/return. Q/E: fly down/up. M: overhead. R: reset. Esc: release mouse.
+Entering the river selects the nearest usable sampled bank.
+N: inspect day/night. F2: real date/time. F1: hide/show control help.
+
+Use Turku > Inspect to visit the library, Wiklund, market or Kupittaa station.
+Use Turku > Run loaded-scene checks after import.
+
+README.md has setup and GitHub instructions. LANDMARKS.md in Documentation
+lists sourced and estimated details. VALIDATION.md states checks actually run.
+Unity import, shader compilation and Play Mode were not run in the production
+environment. This is a simplified exterior world, not an exact city survey.

@@ -81,6 +81,7 @@ Shader "Turku/Vertex Surface"
                     base=SRGBToLinear(base);
                 #endif
                 base*=_BaseColor.rgb;
+                half initialLuminance=max(dot(base,half3(.2126,.7152,.0722)),.008);
                 int surface=(int)round(i.color.a*32);
                 float3 normal=normalize(i.normalWS);
                 float3 an=abs(normal);
@@ -169,6 +170,25 @@ Shader "Turku/Vertex Surface"
                 else if(surface==23)
                     base*=Detail(SAMPLE_TEXTURE2D(_WoodMap,sampler_PlasterMap,uv).rgb,_MapMeansA.z,detailFade*.35);
                 else if(surface==6) specularStrength=.2;
+                // Metre-scaled surface relief reconstructed from the existing CC0
+                // colour samples. No extra textures, transparency or per-object materials.
+                if(surface>=1 && surface<=18 && surface!=6 && surface!=16 && surface!=18)
+                {
+                    float depth=surface==14?.026:(surface==11?.006:.012);
+                    float relief=log(max(dot(base,half3(.2126,.7152,.0722)),.008)/initialLuminance)*depth;
+                    float3 dx=ddx(i.positionWS), dy=ddy(i.positionWS);
+                    float3 rx=cross(dy,normal), ry=cross(normal,dx);
+                    float det=dot(dx,rx);
+                    float3 gradient=(ddx(relief)*rx+ddy(relief)*ry)*(det>=0?1:-1)/max(abs(det),.00001);
+                    gradient*=min(1,.35/max(length(gradient),.0001));
+                    normal=normalize(normal-gradient*detailFade);
+                }
+                if(surface==14 || surface==11 || surface==13)
+                {
+                    // Broad variation stays visible beyond the microtexture range.
+                    float patch=sin(dot(i.positionWS.xz,float2(.073,.041)))*sin(dot(i.positionWS.xz,float2(-.039,.089)));
+                    base*=1+patch*(surface==14?.09:.035);
+                }
                 Light light=GetMainLight(TransformWorldToShadowCoord(i.positionWS));
                 half diffuse=saturate(dot(normal,light.direction));
                 if(surface==18) diffuse=saturate((dot(normal,light.direction)+.35)/1.35);
@@ -186,6 +206,7 @@ Shader "Turku/Vertex Surface"
                     }
                 #endif
                 if(surface==27) lit+=half3(1,.64,.24)*_TurkuNight*2.8;
+                if(surface==28) lit+=base*(.65+_TurkuNight*1.2);
                 return half4(unity_OrthoParams.w>.5 ? lit : MixFog(lit,i.fog),1);
             }
             ENDHLSL

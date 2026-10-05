@@ -14,6 +14,7 @@ namespace TurkuWorld.Editor
             var results=new List<string>(); int errors=0;
             var player=Object.FindFirstObjectByType<ExplorerController>();
             var lighting=Object.FindFirstObjectByType<TurkuLighting>();
+            var shore=Object.FindFirstObjectByType<ShoreRecovery>();
             Physics.SyncTransforms();
             if (!player) { results.Add("FAIL: player missing in loaded scene"); errors++; }
             else
@@ -33,6 +34,9 @@ namespace TurkuWorld.Editor
             if (!lighting || !lighting.streetlightPositions || !lighting.celestialLight || !lighting.skyMaterial)
             { results.Add("FAIL: lighting references missing"); errors++; }
             else results.Add("PASS: lighting, lamp data and sky references assigned");
+            if (!shore || !shore.shoreData)
+            { results.Add("FAIL: shore recovery and bank samples missing"); errors++; }
+            else results.Add("PASS: shore recovery component and offline bank data assigned");
             foreach (string path in new[]{"Assets/Turku/Materials/TurkuSurface.shader","Assets/Turku/Materials/TurkuSky.shader"})
             {
                 Shader shader=AssetDatabase.LoadAssetAtPath<Shader>(path);

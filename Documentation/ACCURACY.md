@@ -1,4 +1,4 @@
-> Version 0.4.0: see `CITY_UPDATE_040.md` for the new source evidence and estimates. The original map boundary plus the authorised 200 m west extension is unchanged. Road sign pole positions, shopfront layouts and boat fittings are estimates. This is not a surveyed inventory of all signs in Turku.
+> See LANDMARKS.md for the current source evidence and estimates. The original map boundary plus the authorised 200 m west extension is unchanged. Road sign pole positions, shopfront layouts and boat fittings are estimates. This is not a surveyed inventory of every sign or store in Turku.
 
 # Accuracy, estimates and missing data
 
@@ -32,12 +32,16 @@ The screenshot contains perspective-displaced roofs, foliage and labels. It is n
 | Bridges | Mapped footprints, raised solid decks, continuous railing collision and 12 m approach slabs. Deck curvature, clearances, railing dimensions and approach grades are estimated. |
 | Trees | Mapped positions, filtered out of building interiors, road corridors, the river and image-edge overhangs. Tree height uses a tag where available, otherwise an estimate. Shared low-poly canopy shapes; unmapped trees and shrubs can be missing. |
 | Walls and fences | Mapped lines with estimated heights and simple solid geometry. Crossings with mapped paths/roads are opened for exploration. No gate mechanics. |
-| Streetlights and other props | Mapped lamp positions with an estimated shared design. The lamps are decorative and do not each add a realtime light. Limited generic waterfront and park detail. |
+| Streetlights and other props | Mapped lamp positions with an estimated shared design. At night the nearest lamps use a pool of up to 48 real point lights; distant heads use emissive material. Waterfront and park detail is simplified. |
 | Date differences | Current retrieved map data may differ from the screenshot's unknown imagery date. Individual buildings, removed objects, construction and altered paths were not exhaustively reconciled. |
 
 ## Source access
 
-Google Maps lookups did not produce a usable live map in this environment. Your screenshot was used for visual identification, alignment and the boundary. Google 3D models, tiles, aerial textures and Street View imagery were not downloaded into the project.
+The original build used your screenshot for visual identification, alignment
+and the boundary. Later work inspected selected Google Maps/Street View and
+official exterior photographs, as recorded in LANDMARKS.md and the historical
+update notes. No Google 3D models, tiles, aerial textures or Street View imagery
+are distributed in the project.
 
 Turku's open-data catalogue was reachable, but requests for its detailed feature layers were blocked. No city LiDAR, CityGML buildings or high-resolution terrain could be retrieved. OpenStreetMap and EU-DEM were used instead. The delivered model therefore does not claim the accuracy of Turku's official 3D city model.
 
@@ -62,3 +66,13 @@ View form but estimated vertical dimensions and pier spacing. Other new arcade
 pillars are inferred from mapped low elevated building parts and have not been
 individually checked against street photographs. See `UPDATE_041.md` and
 `Assets/Turku/Data/city-update-041.json` for the precise source/estimate split.
+
+## Current landmark and shop estimates
+
+LANDMARKS.md describes the library, Wiklund, Kupittaa, market, fuel station and
+planting pass. The archived OSM data supplies real shop names and associated
+locations, but exact logos, elevations, window positions and storefront widths
+have not been surveyed. Omitted businesses are recorded explicitly. The
+estimated station cutting lowers ground by up to 5.8 m; this is a local
+modelling adjustment, not new elevation data. The municipal Kunta3D page
+remained blank during inspection, so no geometry was extracted from it.

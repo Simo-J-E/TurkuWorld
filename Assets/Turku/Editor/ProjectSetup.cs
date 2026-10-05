@@ -117,6 +117,14 @@ namespace TurkuWorld.Editor
         static void FrameCampus() { FramePlace(new Vector3(1840,30,545),180); }
         [MenuItem("Turku/Inspect/Wartsila CivilCity")]
         static void FrameOffice() { FramePlace(new Vector3(1925,30,456),85); }
+        [MenuItem("Turku/Inspect/Library")]
+        static void FrameLibrary() { FramePlace(new Vector3(486,12,752),95); }
+        [MenuItem("Turku/Inspect/Wiklund")]
+        static void FrameWiklund() { FramePlace(new Vector3(336,22,900),85); }
+        [MenuItem("Turku/Inspect/Kupittaa station")]
+        static void FrameStation() { FramePlace(new Vector3(1876,29,735),85); }
+        [MenuItem("Turku/Inspect/St1 Kupittaankatu")]
+        static void FrameFuel() { FramePlace(new Vector3(1166,22,186),35); }
         static void FramePlace(Vector3 center,float distance)
         {
             var view=SceneView.lastActiveSceneView;

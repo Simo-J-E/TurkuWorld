@@ -6,7 +6,7 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
-**Version 0.4.1:** rebuilt Kauppatori trading layout and pavilions, a larger glazed Centrum corner with a covered column walkway, extra supports and closed undersides for mapped low overhangs, and **35 m/s super speed with either Shift key**. Everything is already placed in `Assets/Turku/Scenes/TurkuWorld.unity`. See [0.4.1 changes and limits](Documentation/UPDATE_041.md). The earlier road, bridge, boat, texture and Kupittaa repairs are included.
+The library, Wiklund, Kauppatori, Centrum arcade, Kupittaa station and mapped St1 canopy have dedicated exterior models. Real mapped business names replace the earlier fictional signs. Hold **Shift** for 35 m/s exploration and **Space** for repeated jumping. Everything is already placed in `Assets/Turku/Scenes/TurkuWorld.unity`. See [landmarks and remaining limits](Documentation/LANDMARKS.md). Earlier road, bridge, boat and texture repairs are included.
 
 ## Start on GitHub
 
@@ -32,7 +32,7 @@ If Unity still shows an empty scene, open that `.unity` file from the Project wi
 |---|---|
 | WASD + mouse | Walk and look |
 | Either Shift | Super speed: 35 m/s walking; 105 m/s flying |
-| Space | Jump |
+| Hold Space | Jump again each time you land |
 | F | Free flight; press again to return to the last walking position |
 | Q / E | Fly down / up |
 | M | Overhead view aligned with the screenshot |
@@ -44,7 +44,7 @@ If Unity still shows an empty scene, open that `.unity` file from the Project wi
 | F2 | Resume actual UTC time |
 | [ / ] | Slower/faster simulated time |
 
-Falling into the river returns you to the start. Buildings have exteriors, not full interiors.
+Entering the river returns you to the nearest usable sampled bank. The player checks ground and capsule clearance before moving; if no bank is usable, the below-world fallback returns to the start. **R** always returns to the start. Buildings and lifts have exterior models; full interiors and working lift rides are outside this project.
 
 ## Included
 
@@ -52,7 +52,8 @@ Falling into the river returns you to the start. Buildings have exteriors, not f
 - **1,613 building shells/parts**, with individual selectable objects and two geometry LODs. This is not a count of separate real-world buildings.
 - **4,314 street, path and stair segments**, plus mapped courtyards and passages.
 - **8 bridge structures or visible bridge portions**, including road/rail crossings as well as river bridges.
-- Instanced trees, mapped walls, embankments and **689 streetlamp positions**, with a pool of at most **48** working point lights. Trees obstructing the corrected skating route are removed along with their collision trunks.
+- Instanced trees, mapped bushes and hedges, market planters, walls, embankments and **689 streetlamp positions**, with a pool of at most **48** working point lights. Trees obstructing the corrected skating route are removed along with their collision trunks.
+- **443 real-name exterior shopfronts** from 594 mapped named businesses. The coverage record lists omitted interior, upper-floor and uncertain locations. Signs use original lettering; exact logos and every current store are not verified.
 - Terrain, collision, materials, C# player controls, flight and overhead cameras.
 - Editable source geometry and offline regeneration tools.
 - Use **Turku → Inspect** to jump the Editor view to the updated landmarks. **N** previews the lamps at night; **F2** resumes the real clock.
@@ -67,7 +68,7 @@ Layout comes from OpenStreetMap coordinates. Terrain uses 990 real EU-DEM elevat
 
 ## Performance and editing
 
-Geometry is divided into 128 m chunks. Buildings have LODs, windows are baked as lightweight panels in a combined detail mesh per building, and trees share two meshes with instancing and distance culling. Shadows are limited to 110 m. Frame rates have not been measured on your PC.
+Geometry is divided into 128 m chunks. Buildings have LODs, windows are baked as lightweight panels in a combined detail mesh per building, and trees share two meshes with instancing and distance culling. New shop signs and shrub chunks disappear beyond their detail distance; their geometry uses the shared material. Shadows are limited to 110 m. Frame rates have not been measured on your PC.
 
 Use **Turku → Save editable copy** before making scene changes. Buildings can be moved, rotated, scaled or replaced individually. Keep additions under `ManualEdits`. Changing a source footprint or height is described in `Documentation/EDITING.md`.
 

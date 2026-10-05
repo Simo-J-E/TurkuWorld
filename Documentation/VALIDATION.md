@@ -1,68 +1,98 @@
-# Version 0.4.1 checks actually run
+# Checks actually run
 
-3 October 2026. **All five commands in the GitHub workflow passed locally** with
-Python 3.12, NumPy 2.3.5, Shapely 2.1.2 and Pillow 11.3.0. GitHub Actions has not
-been run remotely for this ZIP. The 0.4.0 record is preserved in VALIDATION_040.md.
+4 October 2026. **All six commands in the GitHub workflow passed locally** with
+Python 3.12, NumPy 2.3.5, Shapely 2.1.2 and Pillow 11.3.0. No remote GitHub
+Actions run was triggered. These are static saved-scene checks, not a Unity build.
 
 ## Passed on this saved project
 
-- Repository metadata pairs, unique GUIDs, package JSON, required files, real
-  image bytes and GitHub's per-file size limit.
-- **6,466 native meshes**, indices, normals, map bounds, main-object filenames,
-  **8,699 transforms**, and **14,767 external references**. Counts include LODs,
-  collision meshes and disabled earlier versions.
-- All eight credited texture JPEGs decode and match source SHA-256 hashes.
-  The texture check that failed on GitHub remains enforced.
-- **1,613 base building LOD groups** plus **4 detail LOD groups**. The checker now
-  distinguishes building groups from the added facade-detail culling groups,
-  while checking renderer references and thresholds for both.
-- **12,356 base road/ground samples**, **5,594 resurfaced-road samples**,
-  **2,303 crossing stripe samples**, eight bridge axes and **1,615 bridge approach
-  samples**. Existing road, bridge, sign, boat and skating-route checks still pass.
-- **31 market stands** inside the outline and clear of the diagonal circulation
-  routes, **33 cafe tables**, no overlapping stall footprints. The smallest
-  measured stand gap is **1.103 m**; the central diagonal corridors are 4 m wide.
-  This is a representative trading arrangement, not surveyed stall occupancy.
-- Actual saved pavilion roof coverage and closure, **176 Centrum roof samples**,
-  **48 clear covered-walkway samples**, **519 column cap pairs**, and **1,896
-  downward-facing soffit samples**. **497 inferred columns** avoid mapped path
-  centre lines by at least 0.95 m. The 22 Centrum columns are separately recorded.
-- Source and serialized scene agree on **35 m/s Shift speed**; both Shift keys
-  are handled. Movement-step bounds were checked mathematically, including long
-  frame cases. This is not a player collision or input-device test.
-- Regeneration protection tested on temporary copies: an edited 0.4.1 scene
-  subtree is rejected; a modified asset is preserved and receives a separate
-  .regenerated proposal. The delivered scene was unchanged by the test.
-- Five current independent OpenGL views reviewed: whole-map overhead, market
-  overhead, market street level, Centrum corner and covered walkway. These show
-  the actual saved active meshes but approximate materials and lighting.
+- Repository metadata pairs, unique GUIDs, package JSON, tracked project roots,
+  real image bytes and GitHub's per-file size limit. Largest file: the 18.51 MiB
+  world scene; no Git LFS is required for the delivered files.
+- 6,677 native meshes, 8,916 transforms
+  and 15,190 external references. Mesh names match
+  filenames, including tree-trunk collision assets. Bounds, indices and normals
+  are valid. Counts include LODs, collisions and disabled historical objects.
+- All eight credited texture JPEGs decode and match the credited SHA-256 hashes.
+  The check that failed in the supplied GitHub log remains enforced.
+- 1,613 base building LOD groups plus
+  200 detail groups, with valid renderer references
+  and thresholds. Trees remain instanced. The scene is chunked, not streamed.
+- 12,356 original road/ground
+  samples, 5,594 resurfaced-road samples and
+  2,303 crossing stripe samples. Existing bridge,
+  boat, skating-route and collision-seam regression checks also passed.
+- 31 market stands remain inside the outline, separated by
+  at least 1.103 m and clear of diagonal walking aisles.
+  There are 33 cafe tables and 8 planted
+  market beds. Trading occupancy remains representative, not surveyed.
+- 459 column cap pairs,
+  1,849 downward-facing soffit samples and
+  48 clear Centrum arcade samples passed.
+- 210 active new landmark/streetscape meshes with saved
+  collision where specified. 1,715 landmark roof samples,
+  both small historic library wings, 132 rail retaining
+  wall rays, 440 saved stair-tread samples and two open
+  platform entrances passed. Four ground chunks are clipped around the cutting.
+- 443 real-name shopfronts match their OSM records.
+  All 594 source businesses have a coverage record. The old fictional batches
+  are inactive. Omitted shops and custom landmark directories are explicit.
+- 5,898 shrubs including the market beds, with chunked detail culling.
+  No current tree crown/trunk was found overlapping the new station/fuel masks;
+  the clearing guard therefore removed zero additional trees in this pass.
+- All 3,347 recovery samples are inland, clear of mapped
+  buildings and supported by the saved ground mesh. Maximum recorded height
+  discrepancy is 0.000050 m. Runtime obstacle checks
+  and nearest-sample selection are wired into the controller, but not executed
+  in Unity here.
+- Both Shift keys, saved 35 m/s walking speed, <=0.25 m collision substeps,
+  Input System-only input and hold-Space jump configuration were checked.
+- Manual-edit protection passed on isolated temporary copies: a changed landmark
+  scene fragment is rejected; an edited mesh is preserved with a separate
+  regeneration proposal. The delivered scene was unchanged by that test.
+- All Python tools passed syntax parsing. Eight final independent OpenGL views
+  were rendered from active saved meshes and visually reviewed: library exterior,
+  modern-library street view, Wiklund, market, station overview/platform, St1 and
+  the whole authorized area. These approximate lighting/materials and do not
+  validate URP. Previews and source/estimate records are included.
+
+## Reproduce static checks
+
+Install Tools/requirements-ci.txt, run git add, then run:
+
+```text
+python Tools/check_repository.py
+python Tools/validate_project.py
+python Tools/validate_city_update.py
+python Tools/validate_details.py
+python Tools/validate_market_arcades.py
+python Tools/validate_landmarks.py
+```
 
 Reports: validation.json, city-update-validation.json, detail-validation.json,
-market-arcade-validation.json, repository-check.txt and
-edit-preservation-041-validation.json. Earlier preview and astronomy reports are
-historical and do not constitute new Unity tests.
+market-arcade-validation.json, landmark-validation.json, repository-check.txt,
+and edit-preservation-validation.json. Historical validation files are clearly
+separate and are not substitutes for new Unity testing.
 
 ## Not run
 
 **Unity Editor import/scene opening, C# compilation against Unity assemblies,
-URP shader compilation, PhysX walking/jumping/bridge traversal, executable builds
-and target-hardware profiling were not run.** No Unity Editor/licence is available
-here. Optional tree-sitter C# syntax parsing was also unavailable. Previous user
-confirmation of an older map does not validate this release's Play Mode.
-
-No exhaustive Street View survey of every facade, column, window or sign was
-performed. The 497 generic arcade supports are estimates. The market diagram is
-schematic; facade heights and many decorative details remain estimated.
+URP shader compilation, PhysX/Play Mode walking, stairs, jumping, water recovery,
+bridge traversal, application builds and target-hardware FPS were not run.**
+No Unity Editor is installed in the production environment. No full facade/logo
+or exhaustive Street View survey was performed. See LANDMARKS.md for remaining
+estimates, omitted stores and unavailable municipal 3D data.
 
 ## Run in Unity after import
 
-Use Unity **6000.3.10f1**, open Assets/Turku/Scenes/TurkuWorld.unity, then choose
-**Turku → Run loaded-scene checks**. This checks the actual player/camera/capsule
-configuration, saved Shift speed, a PhysX ray below spawn, loaded bridge colliders
-and reported shader import errors. It writes Documentation/unity-local-checks.txt.
+Open Assets/Turku/Scenes/TurkuWorld.unity in Unity 6000.3.10f1 and choose
+**Turku → Run loaded-scene checks**. It checks loaded references, a PhysX ray below
+spawn, bridge colliders and reported shader errors, writing
+Documentation/unity-local-checks.txt.
 
-Press Play and click the Game view. Walk with WASD, hold either Shift key for
-super speed, jump with Space, and check both bridge ends, the market diagonals,
-Centrum's covered walkway and courtyard passages. F enables free flight, M shows
-the overhead map, N previews night lighting, and F2 restores real time. These
-interactive checks and target-device FPS remain for the local Editor.
+Press Play. Walk through the market diagonals and Centrum arcade, climb both
+station staircases and enter the concourse, cross both ends of each river bridge,
+hold Space through several landings, and enter the river from both banks. Use
+Shift for super speed, F for flight, M for overhead, N for night inspection and
+F2 for the actual clock. Check frame rate on the target PC. These are pending
+local runtime checks, not results already claimed here.
