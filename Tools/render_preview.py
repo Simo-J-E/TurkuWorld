@@ -72,7 +72,12 @@ def render(name,eye,target,radius=280,ortho=None):
  im=Image.frombytes('RGB',(w,h),fbo.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM);ImageDraw.Draw(im).text((15,15),'SAVED GEOMETRY REVIEW - independent OpenGL render, not Unity / URP',fill='black');im.save(OUT/(name+'.png'));fbo.release();print(name,n,flush=True)
 
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','city','all'],default='all');args=parser.parse_args()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','city','tori','all'],default='all');args=parser.parse_args()
+if args.only=='tori':
+ render('tori-west-frontages',[258,30,908],[142,18,821],170)
+ render('tori-south-corner',[202,15,812],[202,20,742],165)
+ render('tori-overview',[312,116,936],[170,15,809],225)
+ sys.exit(0)
 if args.only=='city':
  render('library',[565,29,859],[491,11,767],180)
  render('library-street',[411,5,700],[437,10,724],180)

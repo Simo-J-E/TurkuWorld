@@ -6,6 +6,12 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
+**Tori facade repair (0.4.3):** Kultatalo, Teräksenkulma, Åbo Svenska Teater,
+the historic Hansa frontage and entrance, KOP-kolmio and the Affärscentrum/Forum
+corner now have dedicated exterior meshes based on the supplied street views.
+They are already saved in the world scene. Use **Turku → Inspect → Tori** entries
+to find them. See [changes, previews and validation](Documentation/TORI_UPDATE_043.md).
+
 The library, Wiklund, Kauppatori, Centrum arcade, Kupittaa station and mapped St1 canopy have dedicated exterior models. Real mapped business names replace the earlier fictional signs. Hold **Shift** for 35 m/s exploration and **Space** for repeated jumping. Everything is already placed in `Assets/Turku/Scenes/TurkuWorld.unity`. See [landmarks and remaining limits](Documentation/LANDMARKS.md). Earlier road, bridge, boat and texture repairs are included.
 
 ## Start on GitHub
@@ -53,7 +59,7 @@ Entering the river returns you to the nearest usable sampled bank. The player ch
 - **4,314 street, path and stair segments**, plus mapped courtyards and passages.
 - **8 bridge structures or visible bridge portions**, including road/rail crossings as well as river bridges.
 - Instanced trees, mapped bushes and hedges, market planters, walls, embankments and **689 streetlamp positions**, with a pool of at most **48** working point lights. Trees obstructing the corrected skating route are removed along with their collision trunks.
-- **443 real-name exterior shopfronts** from 594 mapped named businesses. The coverage record lists omitted interior, upper-floor and uncertain locations. Signs use original lettering; exact logos and every current store are not verified.
+- **431 generic real-name exterior shopfronts** from 594 mapped named businesses, plus the dedicated landmark facades. Twelve generic storefront overlays on the corrected Tori buildings were removed. The coverage record lists replaced, interior, upper-floor and uncertain locations. Exact logos and every current store are not verified.
 - Terrain, collision, materials, C# player controls, flight and overhead cameras.
 - Editable source geometry and offline regeneration tools.
 - Use **Turku → Inspect** to jump the Editor view to the updated landmarks. **N** previews the lamps at night; **F2** resumes the real clock.

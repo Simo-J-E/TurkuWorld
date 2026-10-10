@@ -12,6 +12,25 @@ The skating-tree adjustment preserves the original tree CSV in `Tools/sources/tr
 
 # Editing and regeneration
 
+## Tori facade layer (0.4.3)
+
+The latest Tori work is saved under **Turku - Tori reference facades**. Each of
+the seven building groups has a solid mesh with collision and a separate facade
+mesh with distance culling. Original building parents remain disabled for review.
+`Tools/tori_geometry.py` contains the editable facade designs; the geographic
+footprints still come from `Assets/Turku/Data/map.geojson`.
+
+Run `python Tools/update_city_043.py` after the earlier city updates to regenerate
+this layer, then `python Tools/validate_tori.py`. Its scene-fragment and mesh
+guards preserve manually modified files. Twelve superseded generic shopfronts
+are removed from their shared batches while other shops are retained; the 042
+coverage and mesh records are updated explicitly. Do not delete either update's
+record when regenerating. No regeneration is needed to play the delivered scene.
+
+The source photographs establish architectural appearance, including a July
+2012 corner view. Their historical advertisements are not current tenant data.
+See `TORI_UPDATE_043.md` for the limits and diagnostic previews.
+
 ## In Unity
 
 1. Open the delivered world scene.

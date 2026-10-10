@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "checks": {
+    "building_groups": 7,
+    "active_saved_meshes": 14,
+    "triangles": 55564,
+    "retired_objects": 18,
+    "roof_samples": 1588,
+    "glazing_triangles": {
+      "Abo_Svenska_Teater": 600,
+      "Hansa_historic_Aurakatu10": 296,
+      "Hansa_glazed_entrance": 40,
+      "Kultatalo": 1496,
+      "Teraksenkulma": 632,
+      "KOP_kolmio": 2488,
+      "Affarscentrum_Forum_corner": 1752
+    },
+    "removed_generic_storefronts": 12,
+    "preserved_scene_documents": 34839
+  },
+  "errors": [],
+  "limitations": [
+    "Architectural interpretation, not a measured facade survey",
+    "Unity Editor import, URP appearance and Play Mode not run here"
+  ]
+}

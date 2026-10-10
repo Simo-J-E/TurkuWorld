@@ -53,6 +53,9 @@ jobs:
       - name: Validate landmarks, shops and safe banks
         run: python Tools/validate_landmarks.py --output .artifacts/landmark-validation.json
 
+      - name: Validate Tori facades and roof coverage
+        run: python Tools/validate_tori.py --output .artifacts/tori-validation.json
+
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
