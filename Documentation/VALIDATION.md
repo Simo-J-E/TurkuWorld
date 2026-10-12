@@ -1,5 +1,40 @@
 # Checks actually run
 
+## Wiklund, library and bus-stop fixes — 12 October 2026
+
+The new saved-mesh checks passed: 274 ground-contact rays around Wiklund,
+36 samples across four library stair treads, the landing and stair collider,
+all 98 stop-sign directions, 45 road-facing freestanding shelters and 278
+grounded stop/bench supports. The covered Käsityöläiskatu stop has a saved
+arcade ceiling with headroom. Shelter roofs stay clear of their stop signs.
+All earlier student and Tori scene objects are preserved.
+
+All nine current workflow checks passed locally, including repository metadata
+and the earlier road, collision, arcade, landmark, Tori and student checks.
+Python and C# syntax parsing passed. No remote Actions run was triggered.
+
+Independent renders show the grounded Wiklund frontage, library entrance and
+bus stops; six views were visually reviewed. These do not validate Unity's URP
+rendering or PhysX traversal.
+See STREET_FIXES_045.md and street-fixes-validation.json.
+
+## Student addition — 11 October 2026
+
+The student checks passed for 11 saved mesh parts, 3,580 triangles, a 1.781 m
+body, complete prefab/scene joints, non-static visible renderers and the saved
+third-person camera. The complete body fits 4:3, 16:9 and 21:9 frames; it occupies
+34.4% of screen height at the default distance. The scene preservation comparison
+found 34,922 unchanged documents, three player/camera changes and 47 new character
+documents. Tori building geometry remains unchanged.
+
+C# syntax parsing passed for ExplorerController, StudentAvatar and SceneChecks.
+The independent front/back/walking-pose preview and default camera framing were
+visually reviewed. This is not Unity compilation or runtime testing. Unity
+import, animation, camera collision and URP rendering remain to be checked in
+Play Mode. See STUDENT_CHARACTER.md and student-validation.json.
+
+## Earlier landmark baseline — 4 October 2026
+
 4 October 2026. **All six commands in the GitHub workflow passed locally** with
 Python 3.12, NumPy 2.3.5, Shapely 2.1.2 and Pillow 11.3.0. No remote GitHub
 Actions run was triggered. These are static saved-scene checks, not a Unity build.
@@ -67,6 +102,9 @@ python Tools/validate_city_update.py
 python Tools/validate_details.py
 python Tools/validate_market_arcades.py
 python Tools/validate_landmarks.py
+python Tools/validate_tori.py
+python Tools/validate_student_character.py
+python Tools/validate_street_fixes.py
 ```
 
 Reports: validation.json, city-update-validation.json, detail-validation.json,

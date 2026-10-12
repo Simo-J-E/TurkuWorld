@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": {
+    "wiklund_ground_contact_rays": 274,
+    "library_stair_tread_samples": 36,
+    "library_risers": 4,
+    "bus_stops": 98,
+    "shelters": 46,
+    "freestanding_shelters": 45,
+    "covered_arcade_stops": 1,
+    "grounded_stop_supports": 278,
+    "changed_road_assignments": 98,
+    "rotations_over_30_degrees": 77
+  },
+  "errors": [],
+  "not_run": [
+    "Unity import, PhysX traversal and URP rendering",
+    "Live verification of bus routes or services"
+  ]
+}

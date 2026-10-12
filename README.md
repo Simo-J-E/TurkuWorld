@@ -6,6 +6,18 @@ This is the first world module for **Greater Good**. The map module stays in `As
 
 **Editor:** Unity **6000.3.10f1**, Unity 6.3 LTS. **Rendering:** URP **17.3.0**.
 
+**Street fixes (0.4.5):** Wiklund's walls now reach the sloping ground. The
+modern library entrance has solid stairs and a landing. All 98 mapped bus
+stops are aligned to motor roads, with shelter openings facing the carriageway.
+The earlier student character and Tori repairs are included.
+[Changes and inspection views](Documentation/STREET_FIXES_045.md).
+
+**Visible student player (0.4.4):** The scene starts in third person with a full
+student character: purple patch-covered haalarit tied at the waist, a black
+T-shirt and sneakers. Walking and jumping move the limbs. Press **V** to switch
+camera views, hold **Alt + mouse** to look around the character, and use the
+wheel to change camera distance. [Character details and preview](Documentation/STUDENT_CHARACTER.md).
+
 **Tori facade repair (0.4.3):** Kultatalo, Teräksenkulma, Åbo Svenska Teater,
 the historic Hansa frontage and entrance, KOP-kolmio and the Affärscentrum/Forum
 corner now have dedicated exterior meshes based on the supplied street views.
@@ -39,6 +51,9 @@ If Unity still shows an empty scene, open that `.unity` file from the Project wi
 | WASD + mouse | Walk and look |
 | Either Shift | Super speed: 35 m/s walking; 105 m/s flying |
 | Hold Space | Jump again each time you land |
+| V | Switch between third person (default) and first person |
+| Hold Alt + mouse | Orbit around the character in third person |
+| Mouse wheel in third person | Change camera distance |
 | F | Free flight; press again to return to the last walking position |
 | Q / E | Fly down / up |
 | M | Overhead view aligned with the screenshot |
@@ -60,7 +75,7 @@ Entering the river returns you to the nearest usable sampled bank. The player ch
 - **8 bridge structures or visible bridge portions**, including road/rail crossings as well as river bridges.
 - Instanced trees, mapped bushes and hedges, market planters, walls, embankments and **689 streetlamp positions**, with a pool of at most **48** working point lights. Trees obstructing the corrected skating route are removed along with their collision trunks.
 - **431 generic real-name exterior shopfronts** from 594 mapped named businesses, plus the dedicated landmark facades. Twelve generic storefront overlays on the corrected Tori buildings were removed. The coverage record lists replaced, interior, upper-floor and uncertain locations. Exact logos and every current store are not verified.
-- Terrain, collision, materials, C# player controls, flight and overhead cameras.
+- Terrain, collision, materials, C# player controls, a visible animated student, third-person, first-person, flight and overhead cameras.
 - Editable source geometry and offline regeneration tools.
 - Use **Turku → Inspect** to jump the Editor view to the updated landmarks. **N** previews the lamps at night; **F2** resumes the real clock.
 

@@ -16,14 +16,29 @@ namespace TurkuWorld
         public float worldWidth = 2000f;
         public float worldDepth = 1100f;
         public Vector3 spawnPosition;
+        [Header("Player camera")]
+        public bool thirdPerson = true;
+        [Range(1.4f, 6f)] public float thirdPersonDistance = 3.4f;
+        public float cameraPivotHeight = 1.4f;
+        public float firstPersonEyeHeight = 1.67f;
+        public LayerMask cameraCollisionMask = Physics.DefaultRaycastLayers;
         CharacterController body;
         ShoreRecovery shoreRecovery;
         Vector3 verticalVelocity;
         Vector3 savedPosition;
-        float pitch;
+        float pitch = 12f;
+        float orbitYaw;
+        float cameraDistance;
+        readonly RaycastHit[] cameraHits = new RaycastHit[32];
         bool flying;
         bool overhead;
         bool showHelp = true;
+
+        public bool IsFlying => flying;
+        public bool IsGrounded => body && body.enabled && body.isGrounded;
+        public bool HideAvatar => flying;
+        public bool HideBodyForCamera => !overhead && thirdPerson && !flying && cameraDistance < .55f;
+        public bool HideHeadForCamera => !overhead && (!thirdPerson || flying || cameraDistance < .85f);
 
         void Awake()
         {
@@ -32,8 +47,10 @@ namespace TurkuWorld
             if (!viewCamera) viewCamera = GetComponentInChildren<Camera>();
             if (spawnPosition == Vector3.zero) spawnPosition = transform.position;
             savedPosition = transform.position;
+            cameraDistance = thirdPersonDistance;
             if (overheadCamera) overheadCamera.enabled = false;
             LockCursor(true);
+            UpdateViewCamera(true);
         }
 
         void OnDisable() { LockCursor(false); }
@@ -55,6 +72,12 @@ namespace TurkuWorld
             if (keyboard?.rKey.wasPressedThisFrame == true) Respawn();
             if (keyboard?.fKey.wasPressedThisFrame == true && !overhead) ToggleFly();
             if (keyboard?.mKey.wasPressedThisFrame == true && overheadCamera) ToggleOverhead();
+            if (keyboard?.vKey.wasPressedThisFrame == true && !overhead && !flying)
+            {
+                thirdPerson = !thirdPerson;
+                orbitYaw = 0;
+                UpdateViewCamera(true);
+            }
             if (overhead)
             {
                 float minimum = worldDepth * .1f;
@@ -68,9 +91,23 @@ namespace TurkuWorld
             // The former mouse axes used a 0.1 multiplier. Keep the saved sensitivity compatible.
             // Mouse delta is already a per-frame displacement; do not multiply by deltaTime.
             Vector2 look = mouse != null && !capturedThisFrame ? mouse.delta.ReadValue() : Vector2.zero;
-            transform.Rotate(0, look.x * mouseSensitivity * .1f, 0);
-            pitch = Mathf.Clamp(pitch - look.y * mouseSensitivity * .1f, -88f, 88f);
-            viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
+            bool orbit = thirdPerson && !flying &&
+                (keyboard?.leftAltKey.isPressed == true || keyboard?.rightAltKey.isPressed == true);
+            if (orbit) orbitYaw += look.x * mouseSensitivity * .1f;
+            else
+            {
+                transform.Rotate(0, look.x * mouseSensitivity * .1f, 0);
+                orbitYaw = Mathf.MoveTowardsAngle(orbitYaw, 0, Time.deltaTime * 240f);
+            }
+            pitch = Mathf.Clamp(pitch - look.y * mouseSensitivity * .1f,
+                thirdPerson && !flying ? -35f : -88f, thirdPerson && !flying ? 70f : 88f);
+            if (thirdPerson && !flying && mouse != null)
+            {
+                float wheel = mouse.scroll.ReadValue().y;
+                if (wheel != 0) thirdPersonDistance = Mathf.Clamp(thirdPersonDistance - Mathf.Sign(wheel) * .30f, 1.4f, 6f);
+            }
+            // Flight uses this frame's look direction, not the previous LateUpdate camera.
+            viewCamera.transform.rotation = transform.rotation * Quaternion.Euler(pitch, orbitYaw, 0);
             float x = (keyboard?.dKey.isPressed == true ? 1 : 0) - (keyboard?.aKey.isPressed == true ? 1 : 0);
             float z = (keyboard?.wKey.isPressed == true ? 1 : 0) - (keyboard?.sKey.isPressed == true ? 1 : 0);
             bool sprint = keyboard?.leftShiftKey.isPressed == true || keyboard?.rightShiftKey.isPressed == true;
@@ -94,6 +131,53 @@ namespace TurkuWorld
                     Teleport(shore);
                 else if (transform.position.y < -8f) Respawn();
             }
+        }
+
+        void LateUpdate()
+        {
+            UpdateViewCamera(false);
+        }
+
+        void UpdateViewCamera(bool snap)
+        {
+            if (!viewCamera || overhead) return;
+            if (!thirdPerson || flying)
+            {
+                viewCamera.transform.localPosition = new Vector3(0, firstPersonEyeHeight, .035f);
+                viewCamera.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
+                return;
+            }
+            Quaternion rotation = transform.rotation * Quaternion.Euler(pitch, orbitYaw, 0);
+            Vector3 pivot = transform.position + Vector3.up * cameraPivotHeight;
+            Vector3 offset = rotation * new Vector3(.30f, .04f, -thirdPersonDistance);
+            float desired = offset.magnitude;
+            Vector3 direction = offset / desired;
+            // Cover the near-plane corners, including very wide monitor aspect ratios.
+            float halfHeight = viewCamera.nearClipPlane * Mathf.Tan(viewCamera.fieldOfView * Mathf.Deg2Rad * .5f);
+            float radius = Mathf.Max(.20f, halfHeight * Mathf.Sqrt(1 + viewCamera.aspect * viewCamera.aspect) + .04f);
+            int count = Physics.SphereCastNonAlloc(pivot, radius, direction, cameraHits,
+                desired, cameraCollisionMask, QueryTriggerInteraction.Ignore);
+            float clearDistance = desired;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = cameraHits[i];
+                if (!hit.collider || hit.collider == body || hit.transform.IsChildOf(transform)) continue;
+                clearDistance = Mathf.Min(clearDistance, Mathf.Max(.02f, hit.distance - .06f));
+            }
+            // A full buffer is uncommon; use all hits rather than overlooking a nearer wall.
+            if (count == cameraHits.Length)
+            {
+                foreach (var hit in Physics.SphereCastAll(pivot, radius, direction, desired,
+                    cameraCollisionMask, QueryTriggerInteraction.Ignore))
+                {
+                    if (!hit.collider || hit.collider == body || hit.transform.IsChildOf(transform)) continue;
+                    clearDistance = Mathf.Min(clearDistance, Mathf.Max(.02f, hit.distance - .06f));
+                }
+            }
+            // Retract immediately at an obstacle; ease out when the wall clears.
+            cameraDistance = snap || clearDistance < cameraDistance ? clearDistance :
+                Mathf.Lerp(cameraDistance, clearDistance, 1 - Mathf.Exp(-12f * Time.deltaTime));
+            viewCamera.transform.SetPositionAndRotation(pivot + direction * cameraDistance, rotation);
         }
 
         void MoveWithCollisionSteps(Vector3 displacement)
@@ -131,6 +215,8 @@ namespace TurkuWorld
                 verticalVelocity = Vector3.zero;
                 body.enabled = true;
             }
+            orbitYaw = 0;
+            UpdateViewCamera(true);
         }
 
         void ToggleOverhead()
@@ -155,6 +241,8 @@ namespace TurkuWorld
             savedPosition = destination;
             verticalVelocity = Vector3.zero;
             body.enabled = true;
+            orbitYaw = 0;
+            UpdateViewCamera(true);
         }
 
         static void LockCursor(bool locked)
@@ -167,15 +255,16 @@ namespace TurkuWorld
         {
             if (showHelp)
             {
-                GUI.Box(new Rect(16, 16, 750, 101), "TURKU");
+                GUI.Box(new Rect(16, 16, 750, 124), "TURKU");
                 GUI.Label(new Rect(30, 43, 700, 25), "WASD walk  |  Mouse look  |  Shift super speed  |  Hold Space to jump");
                 GUI.Label(new Rect(30, 66, 535, 25), "F fly / return  |  Q/E down/up  |  M overhead  |  R reset");
                 GUI.Label(new Rect(30, 89, 725, 25), "N day/night  |  F2 real time  |  [ ] time speed  |  Esc mouse  |  F1 help");
+                GUI.Label(new Rect(30, 112, 725, 25), "V first/third person  |  Alt + mouse orbit character  |  Wheel camera distance");
             }
             GUI.Label(new Rect(18, Screen.height - 48, Screen.width - 36, 22), "1 unit = 1 metre  |  Elevation: EU-DEM / Copernicus, modified  |  Details partly estimated");
             if (GUI.Button(new Rect(18, Screen.height - 25, 390, 22), "Map © OpenStreetMap contributors · ODbL 1.0"))
                 Application.OpenURL("https://www.openstreetmap.org/copyright");
-            if (!overhead && !flying && Cursor.lockState == CursorLockMode.Locked)
+            if (!thirdPerson && !overhead && !flying && Cursor.lockState == CursorLockMode.Locked)
                 GUI.Label(new Rect(Screen.width / 2f - 4, Screen.height / 2f - 10, 12, 20), "+");
         }
     }

@@ -98,15 +98,24 @@ def elevator_front(m,c,u,n,y,width=2.2):
 
 def wiklund(P):
  retire(P,WIKLUND_IDS);g=BYID[WIKLUND_IDS[0]]['g'];tower=BYID[WIKLUND_IDS[1]]['g'];base=SPEC[WIKLUND_IDS[0]]['base'];m=Mesh();d=Mesh();cream=col('c4c0b1',5)
- podium=g.difference(tower);slab(m,podium,base-.15,base+8.15,cream);slab(m,podium,base+8.15,base+8.4,col('5b6263',10))
- slab(m,tower,base-.15,base+25.7,cream);slab(m,tower,base+25.7,base+25.95,col('b6babb',8))
+ # The block crosses a two-metre ground slope. A single flat bottom left an
+ # open gap along Kauppiaskatu/Eerikinkatu. Keep the roofs level, but sink the
+ # lower wall into the same piecewise-planar terrain used by the pavement.
+ foundation=lambda x,z:height(x,z)-.25
+ podium=g.difference(tower);slab(m,segmentize(podium,1.0),foundation,base+8.15,cream);slab(m,podium,base+8.15,base+8.4,col('5b6263',10))
+ slab(m,segmentize(tower,1.0),foundation,base+25.7,cream);slab(m,tower,base+25.7,base+25.95,col('b6babb',8))
+ def street_glazing(a,b,n,top,bay=2.4,frame='484d4f'):
+  axis=(b-a)/np.linalg.norm(b-a);length=np.linalg.norm(b-a);count=max(1,math.ceil(length/bay));width=length/count
+  for k in range(count):
+   c=a+axis*(k+.5)*width;bottom=height(*(c+n*.1))+.14
+   window(d,c+n*.06,axis,n,(bottom+top)/2,width,top-bottom,col(frame,19),GLASS,0)
  market=np.array([210,910]);fronts=[]
  # Strip cladding and glazed lower two storeys on the two exposed street faces.
  for a,b,u,n,L in facade_edges(g,5,.3):
   c=(a+b)/2
   if g.covers(Point(c+n*.25)):continue
   if n[0]<-.2 or n[1]<-.55:
-   curtain(d,a+u*.22,b-u*.22,n,base+.20,base+3.6,2.4,'484d4f')
+   street_glazing(a+u*.22,b-u*.22,n,base+3.6)
    curtain(d,a+u*.25,b-u*.25,n,base+4.4,base+6.7,3.2,'d3d2c9')
    prism(d,c+n*.8,u,L,1.6,base+3.82,base+3.98,col('b5b8b3',19))
    fronts.append((a,b,u,n,L))
@@ -119,7 +128,7 @@ def wiklund(P):
   if L>20:
    for level in range(2,8):curtain(d,a+u*.30,b-u*.30,n,base+level*3.05+.35,base+level*3.05+1.84,1.45,'bcc6c6')
   else:
-   curtain(d,a+u*L*.42,a+u*L*.63,n,base+.1,base+25.5,1.0,'bbc5c6')
+   street_glazing(a+u*L*.42,a+u*L*.63,n,base+25.5,1.0,'bbc5c6')
    if np.dot(n,market-c)>0:
     cc=a+u*L*.21
     label(d,'W',[cc[0]+n[0]*.16+.05*u[0],base+21.63,cc[1]+n[1]*.16+.05*u[1]],u,3.05,2.55,col('676d67',19))
@@ -130,7 +139,7 @@ def wiklund(P):
     for j,(txt,hx) in enumerate([('SOKOS','faf9ec'),('PRISMA','74a64b'),('ELIXIA','e1e4db')]):
      label(d,txt,[screen[0]+n[0]*.016,base+12.5-j*1.0,screen[1]+n[1]*.016],u,L*.23,.43,col(hx,27))
     sign(d,screen,u,n,'TERVETULOA',base+8.6,L*.26,.25,'182b35')
-    elevator_front(d,a+u*L*.52,u,n,base+.1,1.95)
+    lift=a+u*L*.52;elevator_front(d,lift,u,n,height(*lift)+.10,1.95)
   curtain(d,a+u*.12,b-u*.12,n,base+23.7,base+25.5,1.8,'939e9f')
  # Wordmarks remain real brand names, re-drawn with licensed outline typography.
  for a,b,u,n,L in fronts:
@@ -145,7 +154,7 @@ def wiklund(P):
   handrail(d,LineString([a,b]),base+25.96)
   if L>20 and n[1]<0:label(d,'WALO',[(a[0]+b[0])/2+n[0]*.15,base+27.0,(a[1]+b[1])/2+n[1]*.15],u,5.2,.8,WHITE)
  P.emit(m,'Wiklund_department_store_and_hotel','Wiklund',True);P.emit(d,'Wiklund_facades_signs_and_information','Wiklund',detail_distance=380)
- P.report['wiklund']=dict(footprint=mapping(g),tower_footprint=mapping(tower),base_y=base,podium_roof_y=base+8.4,tower_roof_y=base+25.95,real_names=['Sokos','Wiklund','Prisma','Hesburger','Coffee House','ELIXIA','Walo'],basis='OSM footprint and hotel part; Sokos Hotels exterior photograph and 2026 renovation page; heights and sign divisions estimated; exterior lift doors only; info board is static, not live advertising')
+ P.report['wiklund']=dict(footprint=mapping(g),tower_footprint=mapping(tower),base_y=base,podium_roof_y=base+8.4,tower_roof_y=base+25.95,foundation='Terrain-following lower wall, embedded 0.25 m; ground-floor glazing follows the street',real_names=['Sokos','Wiklund','Prisma','Hesburger','Coffee House','ELIXIA','Walo'],basis='OSM footprint and hotel part; Sokos Hotels exterior photograph and 2026 renovation page; heights and sign divisions estimated; exterior lift doors only; info board is static, not live advertising')
  print('Wiklund department store and hotel placed',flush=True)
 
 def fuel(P):

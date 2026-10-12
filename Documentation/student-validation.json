@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "meshes": 11,
+  "triangles": 3580,
+  "height_metres": 1.781,
+  "default_screen_height_percent": 34.4,
+  "checks": [
+    "Mesh buffers and normals",
+    "Prefab and scene joints",
+    "Full body visible and non-static",
+    "Player attachment and default third-person camera",
+    "Human scale and foot alignment"
+  ],
+  "errors": [],
+  "limitations": [
+    "Unity import, C# compilation, animation and camera collision require Unity Play Mode."
+  ]
+}

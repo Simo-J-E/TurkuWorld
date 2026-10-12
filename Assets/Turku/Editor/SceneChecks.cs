@@ -26,6 +26,24 @@ namespace TurkuWorld.Editor
                 if (player.sprintSpeed < 20f)
                 { results.Add("FAIL: Shift super speed is not configured in this scene"); errors++; }
                 else results.Add("PASS: saved Shift speed: "+player.sprintSpeed+" m/s");
+                var avatar=player.GetComponentInChildren<StudentAvatar>();
+                if (!avatar || !avatar.enabled || !avatar.hips || !avatar.torso || !avatar.head ||
+                    !avatar.leftUpperArm || !avatar.rightUpperArm || !avatar.leftForearm ||
+                    !avatar.rightForearm || !avatar.leftThigh || !avatar.rightThigh ||
+                    !avatar.leftShin || !avatar.rightShin || !avatar.headRenderer)
+                { results.Add("FAIL: student character or animation joints missing"); errors++; }
+                else
+                {
+                    var meshes=avatar.GetComponentsInChildren<MeshFilter>();
+                    bool valid=meshes.Length==11;
+                    foreach (var mesh in meshes)
+                        valid &= mesh.sharedMesh && mesh.GetComponent<MeshRenderer>() && !mesh.gameObject.isStatic;
+                    if (!valid) { results.Add("FAIL: student mesh missing or marked static"); errors++; }
+                    else results.Add("PASS: student has 11 movable mesh parts and assigned animation joints");
+                }
+                if (!Application.isPlaying && !player.thirdPerson)
+                { results.Add("FAIL: saved player is not set to third person"); errors++; }
+                else results.Add("PASS: player camera mode configured");
                 Vector3 from=player.spawnPosition+Vector3.up*6;
                 if (Physics.Raycast(from,Vector3.down,out RaycastHit hit,10))
                     results.Add("PASS: PhysX ground ray below player spawn: "+hit.collider.name);
@@ -52,7 +70,7 @@ namespace TurkuWorld.Editor
             }
             if (bridges<8) { results.Add("FAIL: expected eight bridge colliders, found "+bridges); errors++; }
             else results.Add("PASS: eight loaded bridge colliders");
-            results.Add("Interactive walking, every bridge entrance, roof inspection, N/F2 controls and target FPS still require Play Mode checks.");
+            results.Add("Student animation, V/Alt/wheel camera controls, wall avoidance, walking, bridge entrances, roof inspection, N/F2 and target FPS still require Play Mode checks.");
             results.Insert(0,System.DateTime.UtcNow.ToString("o")+" | Loaded-scene checks: "+(errors==0?"PASS":"FAIL"));
             Directory.CreateDirectory("Documentation");
             File.WriteAllLines("Documentation/unity-local-checks.txt",results);

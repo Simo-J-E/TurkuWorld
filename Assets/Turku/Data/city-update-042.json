@@ -646,6 +646,7 @@
     "base_y": 8.208478517105176,
     "podium_roof_y": 16.608478517105176,
     "tower_roof_y": 34.15847851710517,
+    "foundation": "Terrain-following lower wall, embedded 0.25 m; ground-floor glazing follows the street",
     "real_names": [
       "Sokos",
       "Wiklund",
@@ -204037,8 +204038,8 @@
       "path": "Assets/Turku/Meshes/Detail042_Library_modern_glazing_and_fins.asset",
       "collision": false,
       "guid": "dfd8f76e772868c89699538f21b6d495",
-      "triangles": 9360,
-      "vertices": 20018,
+      "triangles": 7904,
+      "vertices": 15808,
       "bounds": [
         [
           419.16497802734375,
@@ -204051,18 +204052,18 @@
           787.032958984375
         ]
       ],
-      "sha256": "67f7134fdeeb0b87b78a0cdce1931d090257df1bc3bf3c1ea641cfb248970df6"
+      "sha256": "147dc18f553a994463da0d40503c2252f3e0effe5ff9f84f1b8dc1ccebde67b2"
     },
     {
       "path": "Assets/Turku/Meshes/Detail042_Wiklund_department_store_and_hotel.asset",
       "collision": true,
       "guid": "373f8a54388e83ccb05cf59fd4f53a2b",
-      "triangles": 264,
-      "vertices": 414,
+      "triangles": 1609,
+      "vertices": 3174,
       "bounds": [
         [
           291.42449951171875,
-          8.058478355407715,
+          6.092484474182129,
           865.8871459960938
         ],
         [
@@ -204071,18 +204072,18 @@
           954.7410278320312
         ]
       ],
-      "sha256": "7dbcfccdb8d95c767f0207d9b37aa961b6b91897b134c0211d31ed6ad7e5051b"
+      "sha256": "446d1f80d43e03f7f1abcaf56c1bc76c73621b007940d8859e4cad4d3fa6891d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail042_Wiklund_facades_signs_and_information.asset",
       "collision": false,
       "guid": "8c28a58ccf9fb703b5c30fd21a334052",
       "triangles": 22768,
-      "vertices": 56166,
+      "vertices": 56148,
       "bounds": [
         [
           290.08544921875,
-          8.308478355407715,
+          6.487353801727295,
           864.5084228515625
         ],
         [
@@ -204091,7 +204092,7 @@
           956.0772094726562
         ]
       ],
-      "sha256": "50c74e1cbc23dcc4115b512142af3f55d5f12acf7b20b08521d4a79fe0cd2046"
+      "sha256": "c711afa051e2670d8e421b819237f190017813e7d8a911dab7177bc1c80c2c94"
     },
     {
       "path": "Assets/Turku/Meshes/Detail042_Fuel_station_way_685818259.asset",
@@ -209223,7 +209224,7 @@
     64836,
     64837
   ],
-  "fragment_sha256": "2adc5d1affdc73b557a145c2da4fead0ce92bd85f3d9a34ace28c14fa3dca986",
+  "fragment_sha256": "5079188237f71a35b05b78f44750e615b8eaa648eb244366cc7f3265a14f4c5e",
   "root_transform": 63772,
   "disabled_objects": [
     "Building_way_1068249735",
@@ -209343,6 +209344,21 @@
       "node/5113112262",
       "node/5113119437",
       "node/561159192"
+    ]
+  },
+  "ground_and_entrance_revision": {
+    "update": "045",
+    "changed_assets": [
+      {
+        "path": "Assets/Turku/Meshes/Detail042_Wiklund_department_store_and_hotel.asset",
+        "before_sha256": "446d1f80d43e03f7f1abcaf56c1bc76c73621b007940d8859e4cad4d3fa6891d",
+        "after_sha256": "446d1f80d43e03f7f1abcaf56c1bc76c73621b007940d8859e4cad4d3fa6891d"
+      },
+      {
+        "path": "Assets/Turku/Meshes/Detail042_Wiklund_facades_signs_and_information.asset",
+        "before_sha256": "c711afa051e2670d8e421b819237f190017813e7d8a911dab7177bc1c80c2c94",
+        "after_sha256": "c711afa051e2670d8e421b819237f190017813e7d8a911dab7177bc1c80c2c94"
+      }
     ]
   }
 }

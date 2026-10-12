@@ -123,8 +123,14 @@ namespace TurkuWorld.Editor
         static void FrameOffice() { FramePlace(new Vector3(1925,30,456),85); }
         [MenuItem("Turku/Inspect/Library")]
         static void FrameLibrary() { FramePlace(new Vector3(486,12,752),95); }
+        [MenuItem("Turku/Inspect/Library entrance steps")]
+        static void FrameLibrarySteps() { FramePlace(new Vector3(435,4,741),13); }
         [MenuItem("Turku/Inspect/Wiklund")]
         static void FrameWiklund() { FramePlace(new Vector3(336,22,900),85); }
+        [MenuItem("Turku/Inspect/Wiklund street-level frontage")]
+        static void FrameWiklundGround() { FramePlace(new Vector3(337,9,875),38); }
+        [MenuItem("Turku/Inspect/Bus stops - Kauppatori C3")]
+        static void FrameBusStop() { FramePlace(new Vector3(221,8,722),18); }
         [MenuItem("Turku/Inspect/Kupittaa station")]
         static void FrameStation() { FramePlace(new Vector3(1876,29,735),85); }
         [MenuItem("Turku/Inspect/St1 Kupittaankatu")]

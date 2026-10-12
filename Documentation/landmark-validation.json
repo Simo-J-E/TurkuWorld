@@ -3,7 +3,7 @@
   "scope": "Saved scene/mesh and source-data checks; not Unity, PhysX or URP execution",
   "checks": {
     "active_saved_meshes": 209,
-    "triangles": 1941507,
+    "triangles": 1941396,
     "landmark_roof_samples": 1715,
     "historic_library_side_parts": 2,
     "rail_retaining_wall_rays": 132,

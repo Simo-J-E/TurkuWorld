@@ -1,6 +1,6 @@
 TURKU WORLD
 
-1. Extract TurkuWorld.zip to a new folder.
+1. Extract the project ZIP to a new folder.
 2. Open the TurkuWorld folder with Unity 6000.3.10f1 in Unity Hub,
    or double-click OPEN_TURKU.cmd on Windows / OPEN_TURKU.command on macOS.
 3. Allow packages and assets to import.
@@ -11,6 +11,8 @@ The complete map, buildings, river, bridges, roads and landmarks are saved
 in the scene. No Python generation or manual placement is needed.
 
 WASD + mouse: explore. Shift: super speed. Hold Space: repeated jumping.
+The student character is visible in third person by default.
+V: first/third person. Alt + mouse: orbit. Wheel: camera distance.
 F: fly/return. Q/E: fly down/up. M: overhead. R: reset. Esc: release mouse.
 Entering the river selects the nearest usable sampled bank.
 N: inspect day/night. F2: real date/time. F1: hide/show control help.

@@ -100,3 +100,11 @@ hashes; it also refuses to overwrite changed tree data or trunk colliders.
 See LANDMARKS.md for source evidence and exact modelling limits. The record in
 `city-update-042.json` includes every placed/omitted mapped business and all
 landmark dimensions. Rebuilds do not automatically merge hand-edited geometry.
+
+## Student player
+
+The visible student is stored in `Assets/Game/Characters/Student` and attached
+to the existing player in the saved scene. The editable prefab, source model,
+camera controls and regeneration order are described in
+[STUDENT_CHARACTER.md](STUDENT_CHARACTER.md). Run the character generator last
+when rebuilding world layers.

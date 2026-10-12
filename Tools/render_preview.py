@@ -72,7 +72,20 @@ def render(name,eye,target,radius=280,ortho=None):
  im=Image.frombytes('RGB',(w,h),fbo.read(components=3)).transpose(Image.Transpose.FLIP_TOP_BOTTOM);ImageDraw.Draw(im).text((15,15),'SAVED GEOMETRY REVIEW - independent OpenGL render, not Unity / URP',fill='black');im.save(OUT/(name+'.png'));fbo.release();print(name,n,flush=True)
 
 import argparse
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','city','tori','all'],default='all');args=parser.parse_args()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--only',choices=['bridges','041','city','tori','045','all'],default='all');args=parser.parse_args()
+if args.only=='045':
+ render('wiklund-ground045',[303,8.15,849],[336,8.65,875],115)
+ render('wiklund-market045',[267,9.0,882],[310,9.5,896],130)
+ render('library-steps045',[425,5.5,739],[435.4,4.7,740.7],65)
+ report=json.loads((ROOT/'Assets/Turku/Data/city-update-045.json').read_text())
+ stop=next(s for s in report['bus_stops']['stops'] if s['shelter'] and s['name']=='Kauppatori C3')
+ c=np.array(stop['shelter']['center']);n=np.array(stop['front']);right=np.array(stop['right']);y=stop['ground_y']
+ render('bus-stop045',[c[0]+n[0]*10+right[0]*4,y+3.2,c[1]+n[1]*10+right[1]*4],[c[0],y+1.1,c[1]],75)
+ for oid,name in [('node/344931372','bus-arcade045'),('node/2739591938','bus-centrum045')]:
+  stop=next(s for s in report['bus_stops']['stops'] if s['source']==oid)
+  c=np.array(stop['shelter']['center']);n=np.array(stop['front']);right=np.array(stop['right']);y=stop['ground_y']
+  render(name,[c[0]+n[0]*10+right[0]*3,y+2.2,c[1]+n[1]*10+right[1]*3],[c[0],y+1.4,c[1]],65)
+ sys.exit(0)
 if args.only=='tori':
  render('tori-west-frontages',[258,30,908],[142,18,821],170)
  render('tori-south-corner',[202,15,812],[202,20,742],165)

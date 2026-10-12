@@ -56,6 +56,12 @@ jobs:
       - name: Validate Tori facades and roof coverage
         run: python Tools/validate_tori.py --output .artifacts/tori-validation.json
 
+      - name: Validate visible student and camera setup
+        run: python Tools/validate_student_character.py --output .artifacts/student-validation.json
+
+      - name: Validate Wiklund grounding, library stairs and bus-stop directions
+        run: python Tools/validate_street_fixes.py --output .artifacts/street-fixes-validation.json
+
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
