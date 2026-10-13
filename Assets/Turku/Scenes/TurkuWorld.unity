@@ -600176,7 +600176,7 @@ GameObject:
   m_Component:
   - component: {fileID: 35765}
   m_Layer: 0
-  m_Name: "TURKU_TARGETED_REPAIRS_031"
+  m_Name: "Turku - structural details"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -600945,7 +600945,7 @@ GameObject:
   m_Component:
   - component: {fileID: 44803}
   m_Layer: 0
-  m_Name: "TURKU_TARGETED_REPAIRS_032"
+  m_Name: "Turku - roadside objects"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -601468,7 +601468,7 @@ GameObject:
   m_Component:
   - component: {fileID: 56829}
   m_Layer: 0
-  m_Name: "TURKU_TARGETED_REPAIRS_033"
+  m_Name: "Turku - roofs and bridges"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -601909,7 +601909,7 @@ GameObject:
   m_Component:
   - component: {fileID: 57851}
   m_Layer: 0
-  m_Name: "TURKU_CITY_UPDATE_040"
+  m_Name: "Turku - city details"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -664764,7 +664764,7 @@ GameObject:
   m_Component:
   - component: {fileID: 61921}
   m_Layer: 0
-  m_Name: "TURKU_CITY_UPDATE_041"
+  m_Name: "Turku - market and arcades"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -704190,7 +704190,7 @@ GameObject:
   m_Component:
   - component: {fileID: 65839}
   m_Layer: 0
-  m_Name: "Turku - Tori reference facades"
+  m_Name: "Turku - Tori facades"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -706852,7 +706852,7 @@ GameObject:
   m_Component:
   - component: {fileID: 67972}
   m_Layer: 0
-  m_Name: "Turku - grounded Wiklund, library steps and road-facing stops"
+  m_Name: "Turku - entrances and bus stops"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

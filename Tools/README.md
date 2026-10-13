@@ -1,0 +1,25 @@
+# Project tools
+
+The scene is already built. Python is optional unless you edit source generators
+or run static checks.
+
+- `check.py`: run the full static suite; results default to `.artifacts`.
+- `package.py`: produce one complete versioned project ZIP.
+- `Generation/`: feature builders and geometry helpers, named by purpose.
+- `Checks/`: the individual checks used by the common runner.
+- `Previews/`: independent renderers for world and student inspection.
+- `Resources/`: generator hashes, source tree placements and the licensed font.
+
+Install `requirements-ci.txt` for checks, `requirements.txt` for generation, or
+`requirements-preview.txt` for independent OpenGL rendering. Preview rendering
+requires EGL support and does not validate Unity shaders or physics.
+
+Example preview commands:
+
+```sh
+python Tools/Previews/render_preview.py --only streets
+python Tools/Previews/render_preview.py --only tori
+python Tools/Previews/render_student_preview.py
+```
+
+See `Documentation/EDITING.md` before running generation tools on edited work.

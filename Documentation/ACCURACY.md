@@ -1,10 +1,10 @@
-> See LANDMARKS.md for the current source evidence and estimates. The original map boundary plus the authorised 200 m west extension is unchanged. Road sign pole positions, shopfront layouts and boat fittings are estimates. This is not a surveyed inventory of every sign or store in Turku.
+> See WORLD.md for the source evidence and estimates. The original map boundary plus the authorised 200 m west extension is unchanged. Road sign pole positions, shopfront layouts and boat fittings are estimates. This is not a surveyed inventory of every sign or store in Turku.
 
 # Accuracy, estimates and missing data
 
 ## Boundary and scale
 
-The supplied 1774 × 932 Google Maps screenshot defines the original area. Version 0.2.0 adds the user-authorised 200 m western strip, checked against the supplied wider Google Maps screenshot. The other three boundaries and original coordinate origin stay fixed. The visible landmarks and street intersections identify central Turku, including the Aura River, Vartiovuori, Samppalinna and the visible portion of Kupittaa.
+The supplied 1774 × 932 Google Maps screenshot defines the original area. The project includes the user-authorised 200 m western strip, checked against the supplied wider Google Maps screenshot. The other three boundaries and original coordinate origin stay fixed. The visible landmarks and street intersections identify central Turku, including the Aura River, Vartiovuori, Samppalinna and the visible portion of Kupittaa.
 
 OpenStreetMap coordinates were projected into ETRS-TM35FIN (EPSG:3067). A uniform similarity transformation aligns the coordinate system to six road-centre intersections picked in the image. Geometry remains metre-based and is clipped to the resulting rectangle. The fit uses approximately 1.1252 metres per screenshot pixel, with a 6.439 m RMS control residual. The selected Hämeenkatu/Uudenmaankatu and Sirkkalankatu/Kaskenkatu coordinate anchors are approximately 621.87 m apart geodesically. These figures are derived from mapped coordinates, not field measurements.
 
@@ -28,7 +28,7 @@ The screenshot contains perspective-displaced roofs, foliage and labels. It is n
 | Local ground height | Coarse elevation may include vegetation/building influence and may underestimate hill peaks or miss abrupt slopes. Fine retaining-wall and stair elevations remain approximate. |
 | Foundations | Solid plinths span sampled ground heights so shells meet the terrain. Base elevations use a local percentile, not surveyed building datum. |
 | Roads | Mapped centrelines and separate sidewalks where present. Width tags are used where available; most widths are estimated by road type. Roads and supporting ground collision share the same piecewise-planar surface, with a 4.5 cm visual lift. Visible ground is cut away underneath. Widths, inferred 1.25 m sidewalk bands and small junction details remain estimated. |
-| Steps | Source step routes have continuous sloping walking collision. Individual surveyed stair treads, landings and heights are not reconstructed. |
+| Steps | Source step routes have continuous sloping walking collision. Dedicated library and station stairs have saved treads and landings with estimated dimensions; these are not surveyed measurements. |
 | Bridges | Mapped footprints, raised solid decks, continuous railing collision and 12 m approach slabs. Deck curvature, clearances, railing dimensions and approach grades are estimated. |
 | Trees | Mapped positions, filtered out of building interiors, road corridors, the river and image-edge overhangs. Tree height uses a tag where available, otherwise an estimate. Shared low-poly canopy shapes; unmapped trees and shrubs can be missing. |
 | Walls and fences | Mapped lines with estimated heights and simple solid geometry. Crossings with mapped paths/roads are opened for exploration. No gate mechanics. |
@@ -39,8 +39,7 @@ The screenshot contains perspective-displaced roofs, foliage and labels. It is n
 
 The original build used your screenshot for visual identification, alignment
 and the boundary. Later work inspected selected Google Maps/Street View and
-official exterior photographs, as recorded in LANDMARKS.md and the historical
-update notes. No Google 3D models, tiles, aerial textures or Street View imagery
+official exterior photographs, as recorded in WORLD.md and Sources/REFERENCES.md. No Google 3D models, tiles, aerial textures or Street View imagery
 are distributed in the project.
 
 Turku's open-data catalogue was reachable, but requests for its detailed feature layers were blocked. No city LiDAR, CityGML buildings or high-resolution terrain could be retrieved. OpenStreetMap and EU-DEM were used instead. The delivered model therefore does not claim the accuracy of Turku's official 3D city model.
@@ -54,22 +53,22 @@ Replace the terrain with a local high-resolution bare-earth DTM, refine screensh
 Roof heights are included in tagged total height. Roof directions use the mapped downhill compass direction. Related parts share one sampled base. The cathedral belfry’s missing lower datum is estimated at 55 m above that base to align it with the mapped supporting tower. Complex roof shapes and conflicting part tags are still simplified; this is not a measured heritage model.
 
 
-## 0.3.0 detail update
+## Street details and lighting
 
-Additional source records and authored details are documented in `CITY_DETAILS_UPDATE.md`. Street paint, bay positions, stall positions and pavilion heights are estimates. AMK and CivilCity facades are reference-informed simplifications, not individually measured windows. The date-based sun and moon use an astronomical ephemeris and a true-north angle of 0.3369295 degrees from Unity +Z, derived from the existing EPSG:3067 map registration. Atmospheric brightness and lamp photometry are artistic approximations. Boundary fascia/parapets are gameplay additions confined to the same crop.
-# Version 0.4.1 additions
+Additional source records and authored details are documented in `WORLD.md`. Street paint, bay positions, stall positions and pavilion heights are estimates. AMK and CivilCity facades are reference-informed simplifications, not individually measured windows. The date-based sun and moon use an astronomical ephemeris and a true-north angle of 0.3369295 degrees from Unity +Z, derived from the existing EPSG:3067 map registration. Atmospheric brightness and lamp photometry are artistic approximations. Boundary fascia/parapets are gameplay additions confined to the same crop.
+## Market and arcade estimates
 
 The market trading diagram is schematic and has been registered to the three
 mapped pavilion centres. Stand positions, attendance, sizes and cafe furniture
 are representative estimates. The Centrum corner uses observed July 2026 Street
 View form but estimated vertical dimensions and pier spacing. Other new arcade
 pillars are inferred from mapped low elevated building parts and have not been
-individually checked against street photographs. See `UPDATE_041.md` and
-`Assets/Turku/Data/city-update-041.json` for the precise source/estimate split.
+individually checked against street photographs. See `WORLD.md` and
+`Assets/Turku/Data/market-and-arcades.json` for the precise source/estimate split.
 
 ## Current landmark and shop estimates
 
-LANDMARKS.md describes the library, Wiklund, Kupittaa, market, fuel station and
+WORLD.md describes the library, Wiklund, Kupittaa, market, fuel station and
 planting pass. The archived OSM data supplies real shop names and associated
 locations, but exact logos, elevations, window positions and storefront widths
 have not been surveyed. Omitted businesses are recorded explicitly. The

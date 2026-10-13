@@ -72,8 +72,8 @@ namespace TurkuWorld.Editor
             else results.Add("PASS: eight loaded bridge colliders");
             results.Add("Student animation, V/Alt/wheel camera controls, wall avoidance, walking, bridge entrances, roof inspection, N/F2 and target FPS still require Play Mode checks.");
             results.Insert(0,System.DateTime.UtcNow.ToString("o")+" | Loaded-scene checks: "+(errors==0?"PASS":"FAIL"));
-            Directory.CreateDirectory("Documentation");
-            File.WriteAllLines("Documentation/unity-local-checks.txt",results);
+            Directory.CreateDirectory("Documentation/Reports");
+            File.WriteAllLines("Documentation/Reports/unity-local-checks.txt",results);
             if (errors==0) Debug.Log(string.Join("\n",results)); else Debug.LogError(string.Join("\n",results));
         }
     }

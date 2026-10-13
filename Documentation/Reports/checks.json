@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "status": "PASS",
+  "python_files": 42,
+  "syntax_errors": [],
+  "results": [
+    {
+      "check": "check_repository.py",
+      "status": "PASS",
+      "report": "repository-check.txt"
+    },
+    {
+      "check": "validate_project.py",
+      "status": "PASS",
+      "report": "validation.json"
+    },
+    {
+      "check": "validate_city.py",
+      "status": "PASS",
+      "report": "city-validation.json"
+    },
+    {
+      "check": "validate_details.py",
+      "status": "PASS",
+      "report": "detail-validation.json"
+    },
+    {
+      "check": "validate_market_arcades.py",
+      "status": "PASS",
+      "report": "market-arcade-validation.json"
+    },
+    {
+      "check": "validate_landmarks.py",
+      "status": "PASS",
+      "report": "landmark-validation.json"
+    },
+    {
+      "check": "validate_tori.py",
+      "status": "PASS",
+      "report": "tori-validation.json"
+    },
+    {
+      "check": "validate_student_character.py",
+      "status": "PASS",
+      "report": "student-validation.json"
+    },
+    {
+      "check": "validate_streets.py",
+      "status": "PASS",
+      "report": "street-validation.json"
+    }
+  ],
+  "not_run": [
+    "Unity import, C# and shader compilation, Play Mode and application build"
+  ]
+}

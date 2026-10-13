@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Saved geometry and static configuration; NOT Unity import or Play Mode",
+  "checks": {
+    "approach_surface_samples": 1615,
+    "samples_outside_authorised_map_skipped": 65,
+    "max_endpoint_error_m": 3.4520429039730516e-06,
+    "roof_cap_triangles": 9055,
+    "sloping_roofs_with_vertical_closures": 941,
+    "market_stalls": 31,
+    "minimum_stall_gap_m": 0.75,
+    "market_diagonal_aisles": "Checked separately by validate_market_arcades.py",
+    "streetlights": 689,
+    "maximum_realtime_streetlights": 48,
+    "csharp_syntax_files": "not run: optional tree-sitter package unavailable"
+  },
+  "errors": []
+}

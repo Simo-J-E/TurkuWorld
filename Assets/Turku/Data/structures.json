@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "disabled_generated_objects": [
+    "Building_way_642149872",
+    "Building_way_642149874",
+    "Building_way_642149875",
+    "Building_way_642149877",
+    "Building_way_642149880",
+    "Building_way_642149881",
+    "Building_way_782074008",
+    "Building_way_870394376"
+  ],
+  "river_boats": 6,
+  "bus_stops": 98,
+  "crossings_corrected": 413,
+  "kupittaa_asphalt_path_features": 35,
+  "traffic_town_crossings": 19,
+  "traffic_town_miniature_buildings": 14,
+  "skating_loop_centerline_m": 493.7,
+  "bridge_approaches_filled": 8,
+  "assets": [
+    {
+      "name": "Aura_river_boats",
+      "path": "Assets/Turku/Meshes/Repair031_Aura_river_boats.asset",
+      "triangles": 2290,
+      "vertices": 4510
+    },
+    {
+      "name": "Grounded_bus_stops",
+      "path": "Assets/Turku/Meshes/Repair031_Grounded_bus_stops.asset",
+      "triangles": 5124,
+      "vertices": 10248
+    },
+    {
+      "name": "Crossing_asphalt_corrections",
+      "path": "Assets/Turku/Meshes/Repair031_Crossing_asphalt_corrections.asset",
+      "triangles": 5371,
+      "vertices": 9212
+    },
+    {
+      "name": "Correct_zebra_crossings",
+      "path": "Assets/Turku/Meshes/Repair031_Correct_zebra_crossings.asset",
+      "triangles": 12097,
+      "vertices": 23387
+    },
+    {
+      "name": "Kupittaa_mapped_asphalt_paths",
+      "path": "Assets/Turku/Meshes/Repair031_Kupittaa_mapped_asphalt_paths.asset",
+      "triangles": 3702,
+      "vertices": 5540
+    },
+    {
+      "name": "Kupittaa_traffic_town",
+      "path": "Assets/Turku/Meshes/Repair031_Kupittaa_traffic_town.asset",
+      "triangles": 1589,
+      "vertices": 2375
+    },
+    {
+      "name": "Kupittaa_skating_loop",
+      "path": "Assets/Turku/Meshes/Repair031_Kupittaa_skating_loop.asset",
+      "triangles": 410,
+      "vertices": 664
+    },
+    {
+      "name": "Bridge_approach_ground_fill",
+      "path": "Assets/Turku/Meshes/Repair031_Bridge_approach_ground_fill.asset",
+      "triangles": 780,
+      "vertices": 1136
+    },
+    {
+      "name": "Marilyn_Vegas_frontage",
+      "path": "Assets/Turku/Meshes/Repair031_Marilyn_Vegas_frontage.asset",
+      "triangles": 132,
+      "vertices": 264
+    }
+  ],
+  "notes": [
+    "Repairs are additive so the full city does not need regeneration.",
+    "Google Street View itself is not embedded or copied into the project."
+  ]
+}

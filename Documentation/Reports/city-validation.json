@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "scope": "Static saved-scene/mesh regression checks; not Unity execution",
+  "checks": {
+    "disabled_superseded_objects": 21,
+    "new_saved_meshes": 766,
+    "sign_counts": {
+      "crossing": 393,
+      "speed": 171,
+      "oneway": 66,
+      "yield": 53,
+      "stop": 6,
+      "parking": 320
+    },
+    "crossing_saved_stripe_samples": 2303,
+    "crossings": 375,
+    "new_road_terrain_samples": 5594,
+    "road_clearance_m": [
+      0.0809884090849664,
+      0.08101350611741509
+    ],
+    "ground_collision_seams_repaired": {
+      "patch_count": 19,
+      "uncovered_area_m2": 0.19123119196529115,
+      "overlap_m": 0.03
+    },
+    "skating_saved_surface_samples": 750,
+    "skating_length_m": 499.1374910814189,
+    "remaining_trees": 4347,
+    "removed_obstructing_trees": 1,
+    "distinct_boat_meshes_with_collision": 6,
+    "hall_roof_coverage_samples": 1256,
+    "real_named_shopfronts": 431,
+    "pavement_terraces": 9,
+    "parked_bicycles": 626
+  },
+  "errors": [],
+  "not_run": [
+    "Unity import and C# compilation",
+    "URP rendering",
+    "Interactive player/bridge traversal",
+    "Target-hardware FPS",
+    "Exhaustive Street View survey of every sign/store"
+  ]
+}

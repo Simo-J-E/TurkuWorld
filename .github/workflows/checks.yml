@@ -35,39 +35,17 @@ jobs:
       - name: Install validation dependencies
         run: python -m pip install -r Tools/requirements-ci.txt
 
-      - name: Check repository and Unity metadata
-        run: python Tools/check_repository.py
-
-      - name: Validate saved map geometry
-        run: python Tools/validate_project.py --output .artifacts/validation.json
-
-      - name: Validate city update and collision regressions
-        run: python Tools/validate_city_update.py --output .artifacts/city-update-validation.json
-
-      - name: Validate roof and bridge repairs
-        run: python Tools/validate_details.py --output .artifacts/detail-validation.json
-
-      - name: Validate market, arcades and player setup
-        run: python Tools/validate_market_arcades.py --output .artifacts/market-arcade-validation.json
-
-      - name: Validate landmarks, shops and safe banks
-        run: python Tools/validate_landmarks.py --output .artifacts/landmark-validation.json
-
-      - name: Validate Tori facades and roof coverage
-        run: python Tools/validate_tori.py --output .artifacts/tori-validation.json
-
-      - name: Validate visible student and camera setup
-        run: python Tools/validate_student_character.py --output .artifacts/student-validation.json
-
-      - name: Validate Wiklund grounding, library stairs and bus-stop directions
-        run: python Tools/validate_street_fixes.py --output .artifacts/street-fixes-validation.json
+      - name: Run complete project checks
+        run: python Tools/check.py
 
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: map-validation
-          path: .artifacts/*.json
+          path: |
+            .artifacts/*.json
+            .artifacts/repository-check.txt
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

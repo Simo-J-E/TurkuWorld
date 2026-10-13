@@ -70,6 +70,6 @@ Unity and URP are installed separately and retain their own terms. No Unity edit
 The original C#, Python and shader code and generic procedural assets created for this project are provided under the MIT licence in `LICENSE-CODE.txt`. This does not replace the licences of OSM data, EU-DEM data, Unity packages or other dependencies.
 
 
-## Surface textures in repaired ZIP 0.3.1
+## Surface textures
 
-The uploaded archive contained Git LFS pointer files instead of the texture image blobs. The repaired ZIP replaces those pointers with project-created lightweight procedural fallback textures. They are generic materials, not location-specific facade photographs. The original ambientCG asset names remain in filenames for material compatibility, but the JPEG bytes in this repaired ZIP are not ambientCG files. See `Documentation/texture-sources.json` for hashes.
+The uploaded archive contained Git LFS pointer files instead of the texture image blobs. The repaired ZIP replaces those pointers with project-created lightweight procedural fallback textures. They are generic materials, not location-specific facade photographs. The original ambientCG asset names remain in filenames for material compatibility, but the JPEG bytes in this repaired ZIP are not ambientCG files. See `Documentation/Sources/texture-sources.json` for hashes.

@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "status": "PASS",
+  "checks": {
+    "unchanged_native_meshes": 6802,
+    "unchanged_unity_metadata_files": 6872,
+    "unchanged_runtime_scripts": 6,
+    "unchanged_texture_images": 8,
+    "scene_documents": 35478,
+    "renamed_scene_group_documents": 7,
+    "unchanged_scene_documents": 35471,
+    "renamed_or_relocated_files": 85
+  },
+  "errors": [],
+  "scope": "Independent byte comparison with the last complete delivered project; scene label-only comparison, local module and document links. Not Unity execution."
+}

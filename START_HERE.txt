@@ -1,26 +1,23 @@
-TURKU WORLD
+TURKU WORLD — VERSION 1
 
-1. Extract the project ZIP to a new folder.
-2. Open the TurkuWorld folder with Unity 6000.3.10f1 in Unity Hub,
-   or double-click OPEN_TURKU.cmd on Windows / OPEN_TURKU.command on macOS.
-3. Allow packages and assets to import.
-4. Open Assets/Turku/Scenes/TurkuWorld.unity if it is not already open.
+This is the complete project. All previous city and student fixes are included.
+There is no patch to apply and no Python generation step before playing.
+
+1. Extract TurkuWorld-v1.0.zip into a new folder.
+2. Run OPEN_TURKU.cmd (Windows) or OPEN_TURKU.command (macOS),
+   or add the TurkuWorld folder in Unity Hub using Unity 6000.3.10f1.
+3. Let Unity finish importing packages and assets.
+4. Open Assets/Turku/Scenes/TurkuWorld.unity.
 5. Press Play and click the Game view.
 
-The complete map, buildings, river, bridges, roads and landmarks are saved
-in the scene. No Python generation or manual placement is needed.
-
-WASD + mouse: explore. Shift: super speed. Hold Space: repeated jumping.
-The student character is visible in third person by default.
+WASD + mouse: move/look. Shift: super speed. Hold Space: repeated jump.
 V: first/third person. Alt + mouse: orbit. Wheel: camera distance.
 F: fly/return. Q/E: fly down/up. M: overhead. R: reset. Esc: release mouse.
-Entering the river selects the nearest usable sampled bank.
-N: inspect day/night. F2: real date/time. F1: hide/show control help.
+N: day/night. F2: real time. F1: control help.
 
-Use Turku > Inspect to visit the library, Wiklund, market or Kupittaa station.
-Use Turku > Run loaded-scene checks after import.
+The student wears purple haalarit and a black T-shirt.
+Turku > Inspect takes you to the landmarks, stairs and bus stops.
 
-README.md has setup and GitHub instructions. LANDMARKS.md in Documentation
-lists sourced and estimated details. VALIDATION.md states checks actually run.
-Unity import, shader compilation and Play Mode were not run in the production
-environment. This is a simplified exterior world, not an exact city survey.
+README.md is the main guide. Documentation contains the current world,
+editing, accuracy and validation information. Tools/check.py runs all checks.
+Unity import and Play Mode still need testing on your machine.
