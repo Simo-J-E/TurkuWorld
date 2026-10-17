@@ -17,7 +17,7 @@ def loadmesh(p):
     n=int(re.search(r'm_VertexCount: (\d+)',text).group(1))
     raw=bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',text).group(1))
     v=np.frombuffer(raw,dtype='<f4').reshape(n,12)
-    indices=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',text).group(1)),dtype='<u4').reshape(-1,3)
+    indices=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',text).group(1)),dtype=('<u2' if re.search(r'm_IndexFormat: 0', text) else '<u4')).reshape(-1,3)
     return v,indices
 guids={}
 for p in (ROOT/'Assets').rglob('*.meta'):
@@ -80,7 +80,7 @@ for p in (ROOT/'Assets/Turku/Meshes').glob('*.asset'):
     check(v.shape[1]*4==48,'Unexpected vertex stride '+p.name)
     if not p.name.startswith(('TreeTrunks_','Collision_')):
         surface=v[:,9]*32
-        check(np.allclose(surface,np.round(surface),atol=.001) and surface.min()>=0 and surface.max()<=29,'Invalid surface texture IDs: '+p.name)
+        check(np.allclose(surface,np.round(surface),atol=.001) and surface.min()>=0 and surface.max()<=30,'Invalid surface texture IDs: '+p.name)
     if p.name.startswith('Tree_LOD'):
         check(np.linalg.norm(v[:,[0,2]],axis=1).max()<3.2,'Tree crown exceeds original exclusion radius: '+p.name)
         triangles=v[idx,:3]

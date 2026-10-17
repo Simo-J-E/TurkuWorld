@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "csharp_files_parsed": 10,
+  "clock_fixture_expectations_checked_against_zoneinfo": 12,
+  "errors": [],
+  "not_run": [
+    "Unity C# compilation and execution of the C# clock fixtures"
+  ]
+}

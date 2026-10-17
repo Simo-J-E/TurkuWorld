@@ -13,9 +13,12 @@ There is no patch to apply and no Python generation step before playing.
 WASD + mouse: move/look. Shift: super speed. Hold Space: repeated jump.
 V: first/third person. Alt + mouse: orbit. Wheel: camera distance.
 F: fly/return. Q/E: fly down/up. M: overhead. R: reset. Esc: release mouse.
-N: day/night. F2: real time. F1: control help.
+N: day/night. F2: real time. F1: help, local clock and credits.
 
 The student wears purple haalarit and a black T-shirt.
+Marilyn lights and guests are active from 21:00 to 05:00 Turku time.
+Turku > Inspect > Marilyn at 22.00 previews the evening; F2 restores real time.
+The permanent footer is removed. Credits are available with F1.
 Turku > Inspect takes you to the landmarks, stairs and bus stops.
 
 README.md is the main guide. Documentation contains the current world,

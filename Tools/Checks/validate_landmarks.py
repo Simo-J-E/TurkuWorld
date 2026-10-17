@@ -13,7 +13,7 @@ errors=[];checks={}
 def check(ok,msg):
  if not ok and msg not in errors:errors.append(msg)
 def readmesh(path):
- s=path.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),'<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),'<u4').reshape(-1,3);return v,idx
+ s=path.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),'<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),('<u2' if re.search(r'm_IndexFormat: 0', s) else '<u4')).reshape(-1,3);return v,idx
 class Surface:
  def __init__(self,paths,min_ny=.65):
   self.tri=[];poly=[]

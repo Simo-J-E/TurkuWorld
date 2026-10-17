@@ -1,66 +1,92 @@
 # Version 1 validation
 
-**13 October 2026: all nine static checks passed**, including the complete
-world, Tori, student, Wiklund grounding, entrance stairs and bus-stop audit.
-The independent consolidation comparison also passed.
+**17 October 2026: all eleven static checks passed**, including the complete world,
+Tori, student, Wiklund grounding, library stairs, bus-stop audit, Marilyn and
+the new building-detail layer.
+The independent comparison with the previous complete v1 ZIP also passed.
 
-The complete static suite is run through one command:
+Run the suite with:
 
 ```sh
 python -m pip install -r Tools/requirements-ci.txt
 python Tools/check.py
 ```
 
-It checks repository metadata, saved map geometry, city details, roofs and
-bridges, market/arcades, landmarks, Tori facades, the student and street details.
-Reports from the delivered project are in `Reports`. New local runs write to
-`.artifacts` by default; `--output-dir Documentation/Reports` refreshes the
-included results. GitHub Actions uses this same entry point.
+Delivered results are in `Reports`. New runs write to `.artifacts` by default;
+`--output-dir Documentation/Reports` refreshes the included reports.
+GitHub Actions uses the same runner. All 47 Python tools passed syntax parsing.
+The ten unchanged C# files retain their 16 October syntax-parse report;
+this is not Unity compilation.
 
-## Folder consolidation checks
+## Geometry preservation and sharing optimization
 
-The Version 1 cleanup preserves all native mesh bytes, asset GUIDs, runtime
-scripts, textures, player configuration and geometry. The only scene changes
-are descriptive group names. Source-record filenames and generation paths were
-updated together; their fragment hashes reflect the renamed scene groups.
-`Reports/consolidation-validation.json` records the independent comparison with
-the last complete project. Python tools are parsed for syntax by `Tools/check.py`.
+`Reports/preservation.json` compares all **6,808 original meshes** against the
+previous complete ZIP: the files are byte-for-byte identical. All **6,883
+original metadata files** and all **eight licensed JPEG textures** are unchanged.
+The only modified original scene document registers the new building-detail
+root; all existing objects, scripts, the player and guest rigs, bus stops and
+collision meshes are preserved. The addition contains 104 new scene documents.
 
-## Geometry and behaviour represented by the static checks
+`Reports/optimization.json` records the previous lossless packing of 6,808 meshes,
+including the entrance and guests. **6,794 of those meshes** use 16-bit indices;
+larger meshes retain 32-bit indices. That step removed **26,894,508 bytes (25.65 MiB)** from
+index buffers, with no quantization, geometry removal or texture downsampling.
+It does not establish a measured FPS improvement. ZIP uses ordinary DEFLATE
+level 9. Only compact, referenced diagnostic previews are bundled.
+
+All 16 new building meshes use the same first-use ordering and 16-bit indices.
+They add 53,169 triangles (about 1.04% of the baseline triangle count), 11 culled
+facade renderers and five permanent structural repairs. The complete saved mesh
+collection now contains 6,824 meshes, of which 6,810 use 16-bit indices. There
+are no new textures, materials, runtime scripts or runtime lights.
+
+## Saved-project checks
 
 - Mesh bounds, normals, indices, scene references, LOD links, source boundaries,
-  texture decoding and credited image hashes.
-- Saved terrain/road support, bridge surfaces, boat roofs, structural details
-  and collision regressions.
-- Market spacing, diagonal routes, arcade columns and clear ground-level paths.
-- Landmark roofs, station cutting, stairs and retaining walls; shop coverage
-  and sampled river-recovery positions.
-- Dedicated Tori roofs, glazing, collision and retired generic objects.
-- Eleven student mesh parts, full rig, body scale, default third-person framing,
-  camera configuration and preserved unrelated scene objects.
+  texture decoding and credited texture hashes.
+- Terrain/road support, bridge surfaces, structural details and collision data.
+- Market routes, arcade columns, clear ground-level paths and landmark roofs.
+- Tori roofs, glazing and collision; disabled generic overlays.
+- Eleven student mesh parts, full rig, body scale and third-person configuration.
 - Wiklund ground contact, all four library entrance treads and landing,
-  all 98 stop fronts, 45 freestanding shelter orientations, one covered arcade
-  stop and 278 grounded supports.
+  all 98 stop fronts, 45 freestanding shelters, one covered arcade stop and
+  278 grounded supports.
+- Marilyn facade below the existing overhang, eight grounded guests using three
+  shared meshes, bus-shelter/column clearances, three-light budget and assigned
+  scene references. Its superseded dark sign is disabled.
+- 1,820 frame registrations and 7,280 frame-side rays against saved geometry;
+  221 foundation rays close 69 former gaps across four Tori buildings.
+  120 rays verify the theatre attic backing and 71 check that library stairs
+  and the two station platform openings retain clear headroom and width.
+  The original scene-document hash is unchanged apart from SceneRoots.
 
-The individual JSON reports provide the exact counts and results. Independent
-preview renders were reviewed during the preceding geometry work; they are not
-Unity screenshots. The folder cleanup does not change the rendered geometry.
+The Marilyn day/night images were reviewed from the saved scene geometry with
+an independent OpenGL renderer. They are not Unity screenshots and approximate
+lighting. The evening activity is scheduled for 21:00–05:00 Turku local time.
+The new theatre, Tori, Wiklund, library, historic-library, Forum and station
+views were also inspected with that renderer; the five documented building
+previews are reproducible with `--only buildings`.
 
 ## Unity checks still required
 
 Unity is not installed in this environment. Editor import, C# compilation
 against Unity assemblies, shader compilation, URP appearance, PhysX movement,
 Play Mode animation, application builds and target-hardware FPS have not been
-tested here. No remote GitHub Actions run was triggered.
+run here. No remote GitHub Actions run was triggered.
 
 After importing in Unity 6000.3.10f1:
 
-1. Open the saved scene and choose **Turku → Run loaded-scene checks**.
-2. In Play Mode, inspect Wiklund at pavement level, climb the library entrance
-   and both station staircases, and walk through the market and Centrum arcade.
-3. Check bridge approaches, river recovery, repeated jumps and super speed.
-4. Check the visible student, walking/jumping poses, V, Alt orbit, zoom,
-   backing against walls, flight return and respawn.
-5. Inspect lighting with N/F2 and measure frame rate on the intended PC.
+1. Open the saved scene and choose **Turku → Run loaded-scene checks**. This now
+   includes 12 C# clock fixtures at opening/closing and both DST transitions.
+2. Use **Turku → Inspect → Marilyn at 22.00**. Check the sign, warm entrance,
+   eight guests and pink/blue lights. In Play Mode, F2 restores real time.
+3. Check 20:59/21:00 and 04:59/05:00 using `TurkuLighting.utcDate` (UTC) with
+   `useSystemUtc` disabled. The F1 help displays Turku local time.
+4. Walk through the arcade and past the bus shelter; inspect Wiklund, library
+   entrance steps, station stairs, bridge approaches and river recovery.
+   Also inspect the new facade reveals at grazing angles, the theatre attic,
+   foundation contacts and decorative LOD transitions around 220 m.
+5. Check student movement, V/Alt/wheel camera controls, wall avoidance, flight,
+   respawn, F1 help/credits, N/F2 and performance on the intended PC.
 
-The Editor's own report is written to `Documentation/Reports/unity-local-checks.txt`.
+The Editor's report is written to `Documentation/Reports/unity-local-checks.txt`.

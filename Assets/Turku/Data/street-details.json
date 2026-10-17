@@ -5,12 +5,12 @@
     {
       "path": "Assets/Turku/Meshes/Detail042_Wiklund_department_store_and_hotel.asset",
       "before_sha256": "446d1f80d43e03f7f1abcaf56c1bc76c73621b007940d8859e4cad4d3fa6891d",
-      "after_sha256": "446d1f80d43e03f7f1abcaf56c1bc76c73621b007940d8859e4cad4d3fa6891d"
+      "after_sha256": "317a61d3bce9765e7aaa3d4adf2e4c21cf5aaa1777bd25d34ee791c938550e90"
     },
     {
       "path": "Assets/Turku/Meshes/Detail042_Wiklund_facades_signs_and_information.asset",
       "before_sha256": "c711afa051e2670d8e421b819237f190017813e7d8a911dab7177bc1c80c2c94",
-      "after_sha256": "c711afa051e2670d8e421b819237f190017813e7d8a911dab7177bc1c80c2c94"
+      "after_sha256": "a9b653f41f761488f68a2ac83a6601c99bb619a07d4c8aa4f1696ab3d30ddd6b"
     }
   ],
   "wiklund": {
@@ -11350,7 +11350,7 @@
           742.2606201171875
         ]
       ],
-      "sha256": "e1844f89fe672ce380d75f5d7bea8fc13311a45191f0ca1c0ac32901b9d50ae2"
+      "sha256": "1e9fe89c1880f195ef6c7edd7010dee7958c7189df9e2cb9ab7c3343234d40e8"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Library_entrance_doors_and_handrails.asset",
@@ -11370,7 +11370,7 @@
           742.4848022460938
         ]
       ],
-      "sha256": "4cc216bd6d4663bdf84566d6d3901ee28c861adf9a0f171e18266cec67d75607"
+      "sha256": "98ccb74acabd91879ec68f74fddae9303c22ceb15410db8ec96aabf2b1f14dc0"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5263324813.asset",
@@ -11390,7 +11390,7 @@
           329.647705078125
         ]
       ],
-      "sha256": "ad3572547c078fa2175f2e12c48e1ba0bddb23fd67abdb2980b9fefa007be3db"
+      "sha256": "03f65fb36026216f079d44259f609a939fc5da840c13efd96eaceb9a58f62ea6"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_260274293.asset",
@@ -11410,7 +11410,7 @@
           277.4490966796875
         ]
       ],
-      "sha256": "f532ac506dd901da216c0c9036efee0aed00141999f7879e962760376dcd5508"
+      "sha256": "4deab7cb20acd83d992786bb212b3df73476139b8e7377e0a9f8b52bcce18c7b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1731086204.asset",
@@ -11430,7 +11430,7 @@
           601.0357666015625
         ]
       ],
-      "sha256": "f63c53278725166e7c91d69d757f0308ca1907d67d7c6287c92c1a3a8e86680e"
+      "sha256": "4086affb60b07b6289fa615532bbb5c68ada8ab3c10f8d0617f31411d5b45d18"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2772660337.asset",
@@ -11450,7 +11450,7 @@
           451.42193603515625
         ]
       ],
-      "sha256": "4e5454d0b2ae2442298b81f2a0ad96034957493cc724c1e175800c99ab0a251c"
+      "sha256": "0e5436705d2eb34c8dff2f85544ddf7bc53787df4b131954391dc7c438635495"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2779589750.asset",
@@ -11470,7 +11470,7 @@
           434.7706298828125
         ]
       ],
-      "sha256": "eddbc591c05a2d366c6d20c9cc9ebd8382e38356fcb686426fcb1b3f048746bd"
+      "sha256": "bfadd12ddc37281c8c3fdbce51e16900b452882f0672f40f5589259367c4f7ca"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_3211250044.asset",
@@ -11490,7 +11490,7 @@
           646.3363037109375
         ]
       ],
-      "sha256": "b1606db7246c7e1852b3a66dcb4042d958f747724619b59cd853db2d46037ced"
+      "sha256": "024c91e4ef96751618a1d85e68b943bf780af7010b3943629e82d05f26c0f0bc"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_3231677103.asset",
@@ -11510,7 +11510,7 @@
           372.3175354003906
         ]
       ],
-      "sha256": "0d3a28fe99e8cb77b732b912e388d9565cb8a7ddb52223951016dde1096dc5c0"
+      "sha256": "63cab7c242bc791a0568035bdc0d0bcd2e375c6050668e6a236d25b43a78c2e0"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4810358484.asset",
@@ -11530,7 +11530,7 @@
           316.20611572265625
         ]
       ],
-      "sha256": "c2c3ec9d6e27843782f95ffd524c7e5f84e36cd52d1a6c4b30a8ddb809927087"
+      "sha256": "a8b1766fb3e7cad1bf24fe833fb7a900b821d9053f1c6666daff76fcfffe294d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4913763536.asset",
@@ -11550,7 +11550,7 @@
           741.7020263671875
         ]
       ],
-      "sha256": "d27f880f81dc054e6e364e539c5e0b14dff548ecf2cab03d611efe2b254fcd4f"
+      "sha256": "69828f6acf80c9244787e395d53f3e0bde1caace186f306f16c5f10f8feff68b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4914603710.asset",
@@ -11570,7 +11570,7 @@
           732.5648193359375
         ]
       ],
-      "sha256": "897431efea31cd4a977f6e93893fa2d6f52c2c68c755fb447531cb333b85e7fe"
+      "sha256": "97bbb3d10d959792776296cdfda5a0a66c0be4f341b599bdd9704859d576cef2"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4928888102.asset",
@@ -11590,7 +11590,7 @@
           754.056640625
         ]
       ],
-      "sha256": "4b04bf734c0a86c7d5647ff0e274d6fab794a9e38f410f72a7d98caa4c94bf19"
+      "sha256": "725f3ca91436a2d1045d001c26c72daea8f44df2eec8240a3035f1877b0e0f0d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4928888104.asset",
@@ -11610,7 +11610,7 @@
           708.5864868164062
         ]
       ],
-      "sha256": "7294fad7391d1b98795fe0ec0d728dd8c165aec7c381c01d32d9d0d27717be66"
+      "sha256": "148c231bf214458b062f2de0679dec2c2d037d1ea5f75d52fdd421714e9898d7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5081708633.asset",
@@ -11630,7 +11630,7 @@
           723.0912475585938
         ]
       ],
-      "sha256": "675ad4807cce573bf8283cdeae858d3d3bcf47fcf2c4d3b4e11e4793c7c8317e"
+      "sha256": "c077ca1e75eaf2876e7fad2da0d3502a5218c10559a37b91d4da622631ffbd11"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5161590700.asset",
@@ -11650,7 +11650,7 @@
           560.6444702148438
         ]
       ],
-      "sha256": "a42c983468e96e646708a66d90036e1f204ba8d3022a31ebd0ddeec372a5b4aa"
+      "sha256": "30ff4716af8256ad8b80968f6bf6b77dc01ad35ab715da871eb08f4366a46382"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5231435675.asset",
@@ -11670,7 +11670,7 @@
           681.7098388671875
         ]
       ],
-      "sha256": "8f217588dff7c3cbeba352c3ff0c73010578850cb33ba90c730960e78afada2c"
+      "sha256": "30a5bfb55a68b90b4f81ed04c8bb9d72d25432df244ea50af5f6d7ee58928775"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5922375477.asset",
@@ -11690,7 +11690,7 @@
           628.4446411132812
         ]
       ],
-      "sha256": "3990b4144e66e2f27ba930c52e520a1c7c4b9960dad09f80ddfd93b3f72c573e"
+      "sha256": "c4e04048789eaa786cce7b68e655587b692e2fcdcf6a22482e3a79b925f7c199"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5922382951.asset",
@@ -11710,7 +11710,7 @@
           716.3621215820312
         ]
       ],
-      "sha256": "a3a9559356b731ad9d245c73360c6fdebaf4c401538ec818955fc82c1e1f7818"
+      "sha256": "b1ab06020fde3a70d3a1a77f7ca0f192398b2ec8e7f4ef27a6bcaf8b57817166"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5922382952.asset",
@@ -11730,7 +11730,7 @@
           696.2112426757812
         ]
       ],
-      "sha256": "326372c0d0207f933bfe082c6803bf1d461366dd4685017709c5cd4c6280bb75"
+      "sha256": "8215a4c37cdfdfc08029e49c1a11e677d00726e93ab43db9f7b5cc674026ef53"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703894.asset",
@@ -11750,7 +11750,7 @@
           795.9113159179688
         ]
       ],
-      "sha256": "43799100ce22ff8898d7b7f6f6aab6045c3fbf021c6d203fba3547ec545b149c"
+      "sha256": "8dc81e0307ee2087397e37155183cbba05663f6bca0bcbef6ddd8df6ff160f10"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703899.asset",
@@ -11770,7 +11770,7 @@
           777.7630004882812
         ]
       ],
-      "sha256": "4e2e9b133fca8362ff6eb6fa275275f8b19a0163ce26b6f590cd7ae1677e7500"
+      "sha256": "c9f97490d9b24a16cc21325210f8c7a5dc973923973e1e1e3e7bef52d8980501"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703900.asset",
@@ -11790,7 +11790,7 @@
           799.65576171875
         ]
       ],
-      "sha256": "0a30ba7fc0b691cd347529af20ecd6cb965ac9b2616d887aa571a0515494e1f2"
+      "sha256": "d456c4eba2673ccfffa26899face131ef3ba0892cf8ba24dc0671ece2d404643"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703901.asset",
@@ -11810,7 +11810,7 @@
           818.4296875
         ]
       ],
-      "sha256": "3bbdceb0d8fc37d14ccd5c026186dae89ee6e20101832ff23ea78b12717a5ca4"
+      "sha256": "ded62f80ee607f4f3479f444e6076809e5f9b6f3e45ab3f1552ef1584ddbdc5c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703902.asset",
@@ -11830,7 +11830,7 @@
           836.4497680664062
         ]
       ],
-      "sha256": "14def6379627337354fad151d10f43e87ba436566ad194c944b2273c2bbd8a00"
+      "sha256": "ac1082e8a74a735140d17509ab396440b6a952f51582205f725020932e98c03d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703908.asset",
@@ -11850,7 +11850,7 @@
           793.9180297851562
         ]
       ],
-      "sha256": "4a2d0a587712cbd6a8d982a33873d304f9ad84ae914c0d57856e1fc3b7186a9f"
+      "sha256": "ea6b0b8cb50889613d96f6767d2dd24b56c606d9f8a9b0cf5e8fd5d8e7f174cb"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_11216155167.asset",
@@ -11870,7 +11870,7 @@
           573.9901733398438
         ]
       ],
-      "sha256": "fe47c3d523b0c19a44b04ab982644ef690078ef01447e700861f60190c78e470"
+      "sha256": "979566aa47b362fd3407c40085776e4262073275833f631665342df4a6f1920e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2739345259.asset",
@@ -11890,7 +11890,7 @@
           854.958740234375
         ]
       ],
-      "sha256": "7ef306c9f5faa1633530b25948cc09c284fc7b9edf5cfd11514db425dbc0581e"
+      "sha256": "b6de649e004cabed6bc586f1df231ee472348ddda600cf69c582f53c88c9a5d6"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2739345262.asset",
@@ -11910,7 +11910,7 @@
           1030.5294189453125
         ]
       ],
-      "sha256": "e69dfa0e9b9bb2f162b8fafcf49113daa35e92489e5c2c10c452a02ea072fa16"
+      "sha256": "215b3213712ba8d806a2d332420e14ff58376c7cd429c7049ce32515edc50b59"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_3213400445.asset",
@@ -11930,7 +11930,7 @@
           842.7382202148438
         ]
       ],
-      "sha256": "ee2645c23fd364c2de9475714c9aa7a1d41e9bd613d6202794186c7af6057f95"
+      "sha256": "bf336f8b288d7a41cd6f754776fd7e3bce0aa4419224d3ab751052882ad09dbd"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4766977340.asset",
@@ -11950,7 +11950,7 @@
           843.279052734375
         ]
       ],
-      "sha256": "4ead1a9c47d9c70fb5e90e20c5c59e066246af4500af7a08d385348255dfd05f"
+      "sha256": "6ea89590c8c51e4267e8641bb7c3ce1486512c34bf561f2501502ba563c32691"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5140830768.asset",
@@ -11970,7 +11970,7 @@
           1009.867431640625
         ]
       ],
-      "sha256": "1a1d98ef012e3d4aa0e5520d3ef8d632bf3d1a4827e031b3efd915f311779e54"
+      "sha256": "68a6db0a5d00ab514d5e9dac9e3a165f3ed864da79c474d30c1d801b97146b58"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5157434551.asset",
@@ -11990,7 +11990,7 @@
           833.0567626953125
         ]
       ],
-      "sha256": "b8b11dabdf94626d605f1073e89f6a8e895793c30dbe5d4440f1b520e35064c6"
+      "sha256": "2e92a69a14852e49f8082ed94193228c8bfb94cd33430630a32069fd4735835f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_360213581.asset",
@@ -12010,7 +12010,7 @@
           363.6272277832031
         ]
       ],
-      "sha256": "f2e09e464b0f29eb59490f086d1f672637c6f0678dfd85cc6157674bce1993a4"
+      "sha256": "1fbc57e5da9e9406addfabb0db296d9b0d8ba730788cfb2134b79a7b2cd7e3bd"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4766965904.asset",
@@ -12030,7 +12030,7 @@
           592.8501586914062
         ]
       ],
-      "sha256": "b13e6a82c4290a01e858bc8b47fd2899ce9798fb3c807d995c415a685b491861"
+      "sha256": "c7d5e4fb2a8ad37ba12c9b8d40ad9343a31f39ac8c0ef6608d7d93afc11c64e4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4766970155.asset",
@@ -12050,7 +12050,7 @@
           642.108154296875
         ]
       ],
-      "sha256": "62e90e0ec58d2f12509d79ac3b8d0d9caf7bc219edd83fb7be9362b9e76692f2"
+      "sha256": "1fb55b0c068f0172861ef029cc0b1b62122b86b398880471007c42e0f4bd67cf"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5166506003.asset",
@@ -12070,7 +12070,7 @@
           711.007080078125
         ]
       ],
-      "sha256": "c3d127f65fe6420db2ec4bc17b651b6eceb89663b82d02b31f0e592bdcf1d25a"
+      "sha256": "081a9b49d3a70c82deb00b0b0cd276bd4881c852edda7de6fb6568ce824e7cc9"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134198.asset",
@@ -12090,7 +12090,7 @@
           284.5277404785156
         ]
       ],
-      "sha256": "d389319853cbfb3a30e32e53d833406ce5d647804b3c376970c517e3bbe2f44e"
+      "sha256": "d6ee258e4c6117be1b83d34df42a1d3b8a1e0105d60295ad9d97696c165f4fa6"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5953794817.asset",
@@ -12110,7 +12110,7 @@
           447.156982421875
         ]
       ],
-      "sha256": "8a84e7a4b6a831e98223fb2cfa97201b57fc28ec1b30bf46db77d2de6ee21496"
+      "sha256": "b659077a2b593bf8366a727617e6cbf0a04ffcc400bfa6d36489b7e1c02ce4d7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_6096789766.asset",
@@ -12130,7 +12130,7 @@
           540.2232666015625
         ]
       ],
-      "sha256": "1853b59891bc2725e8b8b2989ee7f3fa8b8c80d3cb16ed1ecb2432970d7e3793"
+      "sha256": "4460e657db42a2df85429d1ef99820f6abb30c2605120aa5b078d0cff1e8459f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_6096789767.asset",
@@ -12150,7 +12150,7 @@
           483.951904296875
         ]
       ],
-      "sha256": "d2315073acb03aa47a4801089e993e1f43fa8154f051ab443d4a957955d97175"
+      "sha256": "5c9e30e3e4035c0f2d61713b81d69fd904d93b7be9d796df176f6715a389ea66"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4737815545.asset",
@@ -12170,7 +12170,7 @@
           683.1867065429688
         ]
       ],
-      "sha256": "0e6c5e0eb3c43d919d4f93e926ac57b26626c6af692e82d91f7c635d22943f03"
+      "sha256": "2cbcf8530162f44ee090ec2721154e02a1218d77971f891fe5b61bb4582ae642"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4737815546.asset",
@@ -12190,7 +12190,7 @@
           655.3621215820312
         ]
       ],
-      "sha256": "270ccb8d5f55d88dc95a5e5ceafa102cb636b345c2d2f41f5f34531de09b2bc8"
+      "sha256": "42d5f682b22079445d54de8a828f1d0812fdb8d047b2f863c8eb3672ee76d7a8"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154714.asset",
@@ -12210,7 +12210,7 @@
           517.8778686523438
         ]
       ],
-      "sha256": "340bdc0dfaabd68e2f7951c40b8fb3b5a891d98684b3c2e73415f096ded176ab"
+      "sha256": "b9d698ad46095f7ec0d1d593bf0ec86a0153e4b89d70818cea2bb36a1499ade4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154715.asset",
@@ -12230,7 +12230,7 @@
           490.1488037109375
         ]
       ],
-      "sha256": "d1cc49fe9ec3b9d6100a3c7fc24ae7e291ad5c121e9fe0bf713ec9973be905a5"
+      "sha256": "dbc3f0ed825e17421940bce333fb8e641f5f708574c266edb7ffff5b72615c5f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5953794818.asset",
@@ -12250,7 +12250,7 @@
           464.0619201660156
         ]
       ],
-      "sha256": "0f1d0290ffe83e84e0ff05306cfe7b81fd73e5878a7c3e02b78ca5b2dd0fc6f4"
+      "sha256": "874c85524780458d99bcaa0b5855e4bc9317a9e1ea89e3fc9c89f791d4e6a878"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_295348052.asset",
@@ -12270,7 +12270,7 @@
           854.6961059570312
         ]
       ],
-      "sha256": "a9f91a7b243fb3af4b72b44046a7515dada73d5081922e864d075e793fbffeab"
+      "sha256": "06ca04186471fbdd39fecf51a7a66d31ca00ed812c8ce4f49f3aaebbee0362eb"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_295348092.asset",
@@ -12290,7 +12290,7 @@
           825.0740356445312
         ]
       ],
-      "sha256": "17e4cd6dc472eda1eae8dfcfaf02d36ec11c36af4a7bfb78e60c89b86f97d6bb"
+      "sha256": "701ac8e6b540b4366d390282ced2a840367763e0905f11ff40f7afc28a4fa3bb"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_344203023.asset",
@@ -12310,7 +12310,7 @@
           1010.6763305664062
         ]
       ],
-      "sha256": "1c0002d2b4e6bbb337fe67b51c77b3e2dde80f7acb4c905f7588e7507f8eb3f0"
+      "sha256": "73c4139f87cb0dd61bd1fdd26b46a7513d30c505e7c239053f192ec8ac773abf"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1497527152.asset",
@@ -12330,7 +12330,7 @@
           850.7384643554688
         ]
       ],
-      "sha256": "44915afb5d068f72304e8708a510feae0b247691483340cedfb5821943a65116"
+      "sha256": "b602ec787300ebbc94d3fde51cd390bcea5184c2816f5c9a2aeadd7ebf187360"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1497527164.asset",
@@ -12350,7 +12350,7 @@
           877.3949584960938
         ]
       ],
-      "sha256": "a1ae321771d4887a77ce1d9d40f7ef23b667e268512172ea70d34fd992cb7e1c"
+      "sha256": "390e9a979fee87f7d087e0f04e3ec88d0b94d902c1737b2adec11261ebf49c52"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5049378275.asset",
@@ -12370,7 +12370,7 @@
           959.8297119140625
         ]
       ],
-      "sha256": "d8d8bbb2d6d2cf9325988c7e13910d4505b3c9c26c48f33a862d6fa30cdb809d"
+      "sha256": "b76319f84fe619309023d4455e03bf67a44e768a7668d35b744f4fa1a82a3746"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5121993443.asset",
@@ -12390,7 +12390,7 @@
           989.0825805664062
         ]
       ],
-      "sha256": "08fe1563f3769d552fc0d10bacda09fe06d2c63eb4cbefe1baa2fbab102a995f"
+      "sha256": "6469ae1c84e83204ccbf8fe374b07ced8b266e84d33ddd20b36689aa145561cc"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154709.asset",
@@ -12410,7 +12410,7 @@
           201.36322021484375
         ]
       ],
-      "sha256": "cdeb72bc298e79834294453bdd4a522d24267bc5e028658348e1b78936df815a"
+      "sha256": "0e049ebdb93e34c51ead73bd5754fa685ca50fe4125690ee80783faa20dbf21a"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863736.asset",
@@ -12430,7 +12430,7 @@
           865.7157592773438
         ]
       ],
-      "sha256": "017eb8d3572b69dc556ccfae85680c1a9a637f0ec196a7db8436b0027e483f4b"
+      "sha256": "573eb896fd31cd6f287a0863a22a3baba9f6b4ba7bf2b55bb50629411be239d1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863737.asset",
@@ -12450,7 +12450,7 @@
           882.489990234375
         ]
       ],
-      "sha256": "b97aaccd1932ff1cf0e35a7037da26d64f3fdb435d0f76eead7f0fee3ef2bd0c"
+      "sha256": "4fb1b38c3a8bc097f3cb125a14a92f7b0c7b34cfcf250fb5731b1007a3029adf"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863738.asset",
@@ -12470,7 +12470,7 @@
           883.6284790039062
         ]
       ],
-      "sha256": "98f79db4721dde62ba3cf696f1cf77a166c114d14ca9fd8ef11b0e627b40671c"
+      "sha256": "6c7b5aa8f10f94e21ca495f1ddf7ef1a16ce44088e2a07d5f51aaf58aec0c7f2"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863739.asset",
@@ -12490,7 +12490,7 @@
           866.622802734375
         ]
       ],
-      "sha256": "aebe43afbd8233dd67e0247ccf7eb9d8c4763def112bf594a6c9f55811f91466"
+      "sha256": "1f39045b958c2cb794564d9d2936ba1eb4435a9719adedbcbb3f2094ee3e0127"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863740.asset",
@@ -12510,7 +12510,7 @@
           885.3701782226562
         ]
       ],
-      "sha256": "8b8d045b699cf2b2b039b12d0514acc1eaebe992f3aeaede4c5da691117e0562"
+      "sha256": "f5ad51d0c04fa1a85260d87aeebd174d11c7867893b05200201528c67e41cf59"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863741.asset",
@@ -12530,7 +12530,7 @@
           868.9684448242188
         ]
       ],
-      "sha256": "ff45cf91a3747eb017bb561f7d106ba50bfcb5e72adf84c51ce978efa58af9dd"
+      "sha256": "00690404c60eeda110a09d6f0527d4cfe17eb57ccc3c7a35e62dc71e83dd93c7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863742.asset",
@@ -12550,7 +12550,7 @@
           868.1590576171875
         ]
       ],
-      "sha256": "69a60329837a79a950a002d1f607d0855651a3a38e8514358af3450cb8d3abbd"
+      "sha256": "72e83642b7b75b1d87be0aa8fa5d18cb7056e08323a0c4fe5000b6ce2aa9f176"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863743.asset",
@@ -12570,7 +12570,7 @@
           886.6195678710938
         ]
       ],
-      "sha256": "ad687e5f069e83f82c537d0ac04aac9de9c5978f26986143995071d8a268eae5"
+      "sha256": "3e8027c8cb2f835ec332b1cbaad963a528e6316bb22149b5dd17a1ba84d586c2"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703891.asset",
@@ -12590,7 +12590,7 @@
           878.45458984375
         ]
       ],
-      "sha256": "a4096af87837cdb9f3122f4bfb73bfa10cb7d0456c770deb661010c5f63a5170"
+      "sha256": "7a30a82ba8b1fd1a322d772e729c97a35342dbb25881edb697be2cb5ada2a7ca"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703892.asset",
@@ -12610,7 +12610,7 @@
           843.1041870117188
         ]
       ],
-      "sha256": "aa66a4bef1c83ea09587acf3d5ce70deaf987ad67ae14c8c6b25b44e9e86a3f7"
+      "sha256": "be765ddfba1c34fb4d0e21898620c123a566622077c6b1865cc526eb95bc1cc8"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703893.asset",
@@ -12630,7 +12630,7 @@
           805.9696044921875
         ]
       ],
-      "sha256": "223f0ca77268d2d8559561d243d201e698f66a78eebb2ae0f404c45de45f5309"
+      "sha256": "2cfc168388e538277cdf2754ee561b9c431bc657f45137c44cc0a5115112f0ce"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703895.asset",
@@ -12650,7 +12650,7 @@
           812.1618041992188
         ]
       ],
-      "sha256": "b2658c1397d25802257999011436c23fbdea1767382cb21527fb3b6f4658d2de"
+      "sha256": "90bb7f2008a4b4d8845818381fca82149d257346ae86b9820830902a3e0c5d00"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703896.asset",
@@ -12670,7 +12670,7 @@
           856.8351440429688
         ]
       ],
-      "sha256": "63445e13c610ffd9bc6e046c9a95c4bd3daa5411081e790a04c2de8f122a855c"
+      "sha256": "40d93aa0ce3c5337806f219ff214674e09e533a0e62a8590e758509e14002478"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703897.asset",
@@ -12690,7 +12690,7 @@
           895.7410888671875
         ]
       ],
-      "sha256": "961850418c00fd6e45f13e0adfa89e64cc4d904a4403295c33bee9e4c0135517"
+      "sha256": "b67cc66821c79d3bd420157abb6cf1070c0e773a2b0119a4afe0afc89f1c8cfe"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703898.asset",
@@ -12710,7 +12710,7 @@
           927.6397094726562
         ]
       ],
-      "sha256": "d4cdc33074d4ef0be045776f3cc31d1ad7c67553eae92ae348deeba732a33aa7"
+      "sha256": "e7bcfc4e6795bb14859a33ff73731111e37f1f46cad0c1d35fb8cabd3ee047ab"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703903.asset",
@@ -12730,7 +12730,7 @@
           830.671875
         ]
       ],
-      "sha256": "08f21efcb74d274dc49a9042280a90331b9a90dba0216e5a04e54e26f779c2ac"
+      "sha256": "122e092d1e26b3471156ae841177b6d7a54e2465cdfbeab55b9a543352ba8a70"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703904.asset",
@@ -12750,7 +12750,7 @@
           883.5166015625
         ]
       ],
-      "sha256": "5b8303dd4370523b55688792295bf2ba38e6febfde4badc5287c7e73b6e6d130"
+      "sha256": "64ede44741c0121605c4d36b55a1cd93ce931e84dd31c9978d02156e1fb95227"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703905.asset",
@@ -12770,7 +12770,7 @@
           910.1193237304688
         ]
       ],
-      "sha256": "8b49133bfed373fc886aacef338fa1f10532d9541532f37318e40f605b879ed5"
+      "sha256": "9ffa14cce1dcb6dc8952a538fcd4ae096de75627d848e5f62fd4bca82c1c90e3"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703906.asset",
@@ -12790,7 +12790,7 @@
           863.9556274414062
         ]
       ],
-      "sha256": "e59d0cb7ae9a7f9b090f019cbae557335acee1da8a16ffcce214bc3ac39f1fe6"
+      "sha256": "ae9047f1eb080b894b6fcc1fff2d77bd0198ce3e393aeae75506461b19b14e8b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703907.asset",
@@ -12810,7 +12810,7 @@
           828.71337890625
         ]
       ],
-      "sha256": "98c735715b05cb920e12e8cd6b70205f7cc8d5d65ceb98161fde865b38441598"
+      "sha256": "26a849dbfed94f554046e73e8082cfc561b405d6dc3823b9e7156ef763a74b66"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154716.asset",
@@ -12830,7 +12830,7 @@
           832.4947509765625
         ]
       ],
-      "sha256": "e5bdb2c13bbe3a8d5ab2b1e6b438aee4a772aff5544cdb6facb1b71b6f5e090c"
+      "sha256": "f81f41095517d2ceee0f96919686335302f9dcd9632fab01e5f21e4c744406e0"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_296299995.asset",
@@ -12850,7 +12850,7 @@
           769.2675170898438
         ]
       ],
-      "sha256": "bfb9ba624f3aadc7de903e77792ab0014f9cb44a8801c37d352529221689b424"
+      "sha256": "038c6c744b87bc61faf64dfa86e805d81937349f70bb36decf6a8a2380a42a5a"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_619352600.asset",
@@ -12870,7 +12870,7 @@
           809.7019653320312
         ]
       ],
-      "sha256": "5b52288209edbb6dae621b553561662cb734929d6e72ad8a03c99d51a2144645"
+      "sha256": "ad87dab848d22bb7c62fc5ad55818c584683f6aa608ab52be8f38802ddb51ec7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4737815547.asset",
@@ -12890,7 +12890,7 @@
           790.0238647460938
         ]
       ],
-      "sha256": "1b94e662b101d93aa0c54942560747a41052d5be4e382c47ceaad033f5adf67c"
+      "sha256": "611ea09848828a63103ccdc100cb23991cf110c6958f5c8164e811af239fbed0"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10632472567.asset",
@@ -12910,7 +12910,7 @@
           1027.1832275390625
         ]
       ],
-      "sha256": "d1e8155d0cf41f748fac2efaea11046a1530b4aecedebe19c8b3b13dc30d3833"
+      "sha256": "c6d00167988b3f9868df507ea0842174d2e50205a81041184d8786fde7b0ad9b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5164493729.asset",
@@ -12930,7 +12930,7 @@
           109.74225616455078
         ]
       ],
-      "sha256": "f0e4ce1b0ecba45c608395ad5aef3a08af5b8ec526d4cfc07e8357a757033247"
+      "sha256": "5d5359613ba8b155f317b3505c9d305eb66e8fe94386959c97fcaf8effbbd355"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134196.asset",
@@ -12950,7 +12950,7 @@
           175.2447967529297
         ]
       ],
-      "sha256": "c805103bcb2cda8cca83ac92caa6c97ab4886ac66bbb4492bd4b4c1997e0edc5"
+      "sha256": "8b65233221667cd945af626addd59580d08de731a9eb3bb71a024a7e4acf4860"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_9441917452.asset",
@@ -12970,7 +12970,7 @@
           35.859413146972656
         ]
       ],
-      "sha256": "b41fa22b713dc803521d349956dfc8788220f02024dfdefc78d18ea74fede618"
+      "sha256": "e3fe6452648931558681c195144c354917e4a7eef203b0e8d22155586c0e118f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_13159240365.asset",
@@ -12990,7 +12990,7 @@
           322.94677734375
         ]
       ],
-      "sha256": "8dcb53f16bd7389db4829efb029c9a3b4966711ea2d4692f9339932f9f676871"
+      "sha256": "939dbb514325c22b8a7656451ff277abe0b3bea43bce34c822da9e23404ee16e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_344931372.asset",
@@ -13010,7 +13010,7 @@
           510.2591247558594
         ]
       ],
-      "sha256": "ed12c7b97cc1579ebb01d7ff6855d5e1c8d353e719de5cf4ba76a2299720ba58"
+      "sha256": "08abbf13f79d3afb7a37029145f1fcecb74f48e9bc6fa615ed26980163cc270b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_596254169.asset",
@@ -13030,7 +13030,7 @@
           376.99737548828125
         ]
       ],
-      "sha256": "1501bd0525c704a53dccd37f89aa40cdac24568e4ca61c9dc1f0be9f8d8458bf"
+      "sha256": "7efbe4c4a14126a0f3b2e7ce884e3b7780048fe9b4b8b9ca4914f2eda495c084"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2739591938.asset",
@@ -13050,7 +13050,7 @@
           631.343017578125
         ]
       ],
-      "sha256": "0cf788bdaf013f13bdb39696e5fb2334f2da8fa8ae6ba5f66e701584515b7d1b"
+      "sha256": "6e7bf224f8e8fd54e2c54f0dfa5d06a77808269d0ba9051b6eb4862cd04dd57f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2742772108.asset",
@@ -13070,7 +13070,7 @@
           619.7294311523438
         ]
       ],
-      "sha256": "911f28231ef9cd4085212f4efc64edb8ad55c62a4477ddc6ef434228875f03bd"
+      "sha256": "19fdd0643fa45866667de40623de693ea16db4fd6071cc39fe29288bb820a419"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_8387684466.asset",
@@ -13090,7 +13090,7 @@
           458.969970703125
         ]
       ],
-      "sha256": "843767a91400310f1b0d7667b56adab5a7ac833538da80ae9cd24bbad2a99fe8"
+      "sha256": "68fe5fbbf6de86c2617d8bdb3962872367b94b46505131e0223bf05ec121fd82"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1693369710.asset",
@@ -13110,7 +13110,7 @@
           187.91519165039062
         ]
       ],
-      "sha256": "443779cd3f19e1e3b25faa5dd2f32f8ab7592ba1a86e90c5a4d85924a26bce1b"
+      "sha256": "4f3b3b069eec9a78f9b58da1a8eabab1f10ed91205c42bfc722b07108736579c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134197.asset",
@@ -13130,7 +13130,7 @@
           189.33363342285156
         ]
       ],
-      "sha256": "f60e8b82d95b82a8cd24f23b9aa0df47e747e3f079d4a826db05af78f9fd8c04"
+      "sha256": "e3f64ca0d08c1cbad383b8921de2f982c03e1d436e93c959fbda8db57691f4da"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134199.asset",
@@ -13150,7 +13150,7 @@
           252.00111389160156
         ]
       ],
-      "sha256": "686f9a37028a4339bb8bd83c6e6905d5d1d1e95784fae61e2f0e9c34cb1d47a1"
+      "sha256": "8c4d4e40a14cf2c1e7e31356e387ca6d337517b636c61f40e24a2702a3a819d1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134200.asset",
@@ -13170,7 +13170,7 @@
           106.4202880859375
         ]
       ],
-      "sha256": "37e552added7553c2007ec53f6d8bfd2e3ee5be43f3361f48fd8243d973b4873"
+      "sha256": "bb01a18c21d243634e80c1b21836768169538ac32d9bc206e9914b7e24dbdaef"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134201.asset",
@@ -13190,7 +13190,7 @@
           0.47087711095809937
         ]
       ],
-      "sha256": "c8d747121296f87892a490af5d294a8ae974179e10b2179a402e0b79329fd3d8"
+      "sha256": "a15ef8f8e847a4bbe67d8a3ab5717ff896546a9e5864b020f6ab2daa78018247"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_395361505.asset",
@@ -13210,7 +13210,7 @@
           706.6703491210938
         ]
       ],
-      "sha256": "ea600b326bdbf8c50c89d84b92a4fee9a0636edb5ed6868a22d26b01ab1eba9c"
+      "sha256": "2da79bbd24b8deb5a5357ce23ecdd8a448d31cda8b01569b95db09938c37c68d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5142628276.asset",
@@ -13230,7 +13230,7 @@
           665.6688232421875
         ]
       ],
-      "sha256": "73c0df342a9d92c7470f68999f7a2e4e6122d3a9e3f01b34e940185f4a08ae08"
+      "sha256": "13e316ef5b86f2eacfca606bc952c8e47ec486a4008da03b57b211cbb7921a64"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5164493727.asset",
@@ -13250,7 +13250,7 @@
           549.902587890625
         ]
       ],
-      "sha256": "a665594e943597c14125ece8d297ac2d59f4d275fe84c4d81dae2744158155e4"
+      "sha256": "5991ba7d3d8fad789508d20721f253b0fda0326fb70437bf3710e4246c7095b8"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5164493728.asset",
@@ -13270,7 +13270,7 @@
           552.2155151367188
         ]
       ],
-      "sha256": "5037f911eb6db55c7b4a7e5963862387af8b4c21419f3a55c5d04e2fc6778389"
+      "sha256": "f3c1849560bd08af605452cec09f89e627f3df5776c0434f2b8141ec3a4abcd5"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5166506000.asset",
@@ -13290,7 +13290,7 @@
           687.4802856445312
         ]
       ],
-      "sha256": "34860eec2c21ebfc2bd247891c9ef6c0e472a5d87d46badc597bbf387d6dc6ef"
+      "sha256": "eb9da653e3eb6d644f5a21ea919b38ee0d620830357583795c58fd04444b36e7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_259262512.asset",
@@ -13310,7 +13310,7 @@
           184.0271759033203
         ]
       ],
-      "sha256": "01d123aae6bceab19ca7f845757656fa93ca4fda149325806c957e74eeed3602"
+      "sha256": "b31a2631ffd53a3a8b7c3d2b27197a1bdeb3b4257412331233c80acb23340421"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5263324812.asset",
@@ -13330,7 +13330,7 @@
           380.99615478515625
         ]
       ],
-      "sha256": "89ec5a1e8d1dbaf5767805a78629a18bcf2d01135153f7531257ca32e399c3bc"
+      "sha256": "6ef9065028df1cfa8cbe4fb7a742aee49d8c38e129298d4fac2aa95c0b602eba"
     }
   ],
   "scene_ids": [

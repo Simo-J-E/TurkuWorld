@@ -207,6 +207,7 @@ Shader "Turku/Vertex Surface"
                 #endif
                 if(surface==27) lit+=half3(1,.64,.24)*_TurkuNight*2.8;
                 if(surface==28) lit+=base*(.65+_TurkuNight*1.2);
+                if(surface==30) lit += base * _TurkuClubNight * 3.5;
                 return half4(unity_OrthoParams.w>.5 ? lit : MixFog(lit,i.fog),1);
             }
             ENDHLSL

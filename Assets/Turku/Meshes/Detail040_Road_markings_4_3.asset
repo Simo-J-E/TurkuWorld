@@ -34,8 +34,8 @@ Mesh:
   m_IsReadable: 1
   m_KeepVertices: 1
   m_KeepIndices: 1
-  m_IndexFormat: 1
-  m_IndexBuffer: 030000000000000002000000000000000300000001000000
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010000000300
   m_VertexData:
     serializedVersion: 3
     m_VertexCount: 4
@@ -97,7 +97,7 @@ Mesh:
       format: 0
       dimension: 0
     m_DataSize: 192
-    _typelessdata: 9dea0844c966ae41ee6ec1436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f000000009dea0844ee6ec1436bef08441b76ae415961c1436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f000000006bef08445961c14356870944491db041c14cc2436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f0000000056870944c14cc243258c09449b2cb0412c3fc2436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f00000000258c09442c3fc243
+    _typelessdata: 258c09449b2cb0412c3fc2436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f00000000258c09442c3fc2439dea0844c966ae41ee6ec1436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f000000009dea0844ee6ec14356870944491db041c14cc2436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f0000000056870944c14cc2436bef08441b76ae415961c1436a9ababd52ee7e3f5655bb3beceb6b3feae9693fe0df5f3f000000006bef08445961c143
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0

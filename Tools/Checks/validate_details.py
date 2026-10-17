@@ -11,7 +11,7 @@ errors=[];checks={}
 def check(ok,msg):
  if not ok:errors.append(msg)
 def mesh(name):
- s=(ROOT/'Assets/Turku/Meshes'/name).read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([0-9a-f]+)',s)[1]),'<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([0-9a-f]+)',s)[1]),'<u4').reshape(-1,3);return v,idx
+ s=(ROOT/'Assets/Turku/Meshes'/name).read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([0-9a-f]+)',s)[1]),'<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([0-9a-f]+)',s)[1]),('<u2' if re.search(r'm_IndexFormat: 0', s) else '<u4')).reshape(-1,3);return v,idx
 def ray_y(v,idx,x,z):
  p=v[idx,:3];a,b,c=p[:,0],p[:,1],p[:,2];den=(b[:,2]-c[:,2])*(a[:,0]-c[:,0])+(c[:,0]-b[:,0])*(a[:,2]-c[:,2]);good=abs(den)>1e-8;a=a[good];b=b[good];c=c[good];den=den[good]
  u=((b[:,2]-c[:,2])*(x-c[:,0])+(c[:,0]-b[:,0])*(z-c[:,2]))/den;vv=((c[:,2]-a[:,2])*(x-c[:,0])+(a[:,0]-c[:,0])*(z-c[:,2]))/den;w=1-u-vv;mask=(u>=-1e-4)&(vv>=-1e-4)&(w>=-1e-4)

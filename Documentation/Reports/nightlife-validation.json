@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "guests": 8,
+  "shared_guest_meshes": 3,
+  "maximum_lights": 3,
+  "maximum_guest_ground_gap_m": 0.0150000098397296,
+  "unchanged_stop": "node/2739591938",
+  "not_run": [
+    "Unity C# and shader compilation, clock fixtures and Play Mode animation"
+  ]
+}

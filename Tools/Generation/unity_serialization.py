@@ -63,7 +63,12 @@ class Mesh:
             unit=n[inverted]/np.linalg.norm(n[inverted],axis=1,keepdims=True)
             for corner in range(3):v[tri[inverted,corner],3:6]=unit
         # Deduplicate the flat-normal vertices; facade UV seams remain intentionally separate.
-        v,inv=np.unique(v,axis=0,return_inverse=True);idx=inv[np.array(self.indices)].astype('<u4')
+        v,inv=np.unique(v,axis=0,return_inverse=True);idx=inv[np.array(self.indices)]
+        # First-use vertex order improves locality and ZIP compression, without quantization.
+        used,first=np.unique(idx,return_index=True)
+        order=np.concatenate((used[np.argsort(first)],np.setdiff1d(np.arange(len(v)),used)))
+        remap=np.empty(len(v),dtype=np.uint32);remap[order]=np.arange(len(v))
+        v=v[order];idx=remap[idx].astype('<u2' if len(v)<=65535 else '<u4')
         low=v[:,:3].min(0);high=v[:,:3].max(0);center=(low+high)/2;extent=(high-low)/2
         channels=[]
         for i in range(14):
@@ -105,7 +110,7 @@ Mesh:
   m_IsReadable: 1
   m_KeepVertices: 1
   m_KeepIndices: 1
-  m_IndexFormat: 1
+  m_IndexFormat: {0 if idx.dtype.itemsize==2 else 1}
   m_IndexBuffer: {idx.tobytes().hex()}
   m_VertexData:
     serializedVersion: 3
@@ -358,7 +363,7 @@ GameObject:
   m_Icon: {{fileID: 0}}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: {4 if g['static'] else 0}
-  m_IsActive: 1
+  m_IsActive: {int(g.get('active', True))}
 --- !u!4 &{g['transform']}
 Transform:
   m_ObjectHideFlags: 0

@@ -35,7 +35,7 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix('.zip.tmp')
     try:
-        with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
             for path in sorted(set(files)):
                 archive.write(path, 'TurkuWorld/' + path.relative_to(ROOT).as_posix())
         with zipfile.ZipFile(temporary) as archive:

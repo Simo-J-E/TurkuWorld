@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "status": "PASS",
-  "python_files": 42,
+  "python_files": 47,
   "syntax_errors": [],
   "results": [
     {
@@ -48,6 +48,16 @@
       "check": "validate_streets.py",
       "status": "PASS",
       "report": "street-validation.json"
+    },
+    {
+      "check": "validate_nightlife.py",
+      "status": "PASS",
+      "report": "nightlife-validation.json"
+    },
+    {
+      "check": "validate_building_details.py",
+      "status": "PASS",
+      "report": "building-details-validation.json"
     }
   ],
   "not_run": [

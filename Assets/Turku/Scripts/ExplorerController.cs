@@ -24,6 +24,7 @@ namespace TurkuWorld
         public LayerMask cameraCollisionMask = Physics.DefaultRaycastLayers;
         CharacterController body;
         ShoreRecovery shoreRecovery;
+        TurkuLighting clock;
         Vector3 verticalVelocity;
         Vector3 savedPosition;
         float pitch = 12f;
@@ -32,7 +33,7 @@ namespace TurkuWorld
         readonly RaycastHit[] cameraHits = new RaycastHit[32];
         bool flying;
         bool overhead;
-        bool showHelp = true;
+        bool showHelp;
 
         public bool IsFlying => flying;
         public bool IsGrounded => body && body.enabled && body.isGrounded;
@@ -44,6 +45,7 @@ namespace TurkuWorld
         {
             body = GetComponent<CharacterController>();
             shoreRecovery = FindFirstObjectByType<ShoreRecovery>();
+            clock = FindFirstObjectByType<TurkuLighting>();
             if (!viewCamera) viewCamera = GetComponentInChildren<Camera>();
             if (spawnPosition == Vector3.zero) spawnPosition = transform.position;
             savedPosition = transform.position;
@@ -67,8 +69,13 @@ namespace TurkuWorld
             if (keyboard?.escapeKey.wasPressedThisFrame == true) LockCursor(false);
             bool capturedThisFrame = mouse?.leftButton.wasPressedThisFrame == true &&
                 !overhead && Cursor.lockState != CursorLockMode.Locked;
+            if (capturedThisFrame && showHelp)
+            {
+                Vector2 point = mouse.position.ReadValue();
+                capturedThisFrame = !new Rect(16, 16, 750, 210).Contains(new Vector2(point.x, Screen.height - point.y));
+            }
             if (capturedThisFrame) LockCursor(true);
-            if (keyboard?.f1Key.wasPressedThisFrame == true) showHelp = !showHelp;
+            if (keyboard?.f1Key.wasPressedThisFrame == true) { showHelp = !showHelp; LockCursor(!showHelp); }
             if (keyboard?.rKey.wasPressedThisFrame == true) Respawn();
             if (keyboard?.fKey.wasPressedThisFrame == true && !overhead) ToggleFly();
             if (keyboard?.mKey.wasPressedThisFrame == true && overheadCamera) ToggleOverhead();
@@ -255,15 +262,16 @@ namespace TurkuWorld
         {
             if (showHelp)
             {
-                GUI.Box(new Rect(16, 16, 750, 124), "TURKU");
+                GUI.Box(new Rect(16, 16, 750, 210), "TURKU — HELP & CREDITS");
                 GUI.Label(new Rect(30, 43, 700, 25), "WASD walk  |  Mouse look  |  Shift super speed  |  Hold Space to jump");
                 GUI.Label(new Rect(30, 66, 535, 25), "F fly / return  |  Q/E down/up  |  M overhead  |  R reset");
                 GUI.Label(new Rect(30, 89, 725, 25), "N day/night  |  F2 real time  |  [ ] time speed  |  Esc mouse  |  F1 help");
                 GUI.Label(new Rect(30, 112, 725, 25), "V first/third person  |  Alt + mouse orbit character  |  Wheel camera distance");
+                if (clock) GUI.Label(new Rect(30, 139, 725, 25), clock.ClockLabel);
+                GUI.Label(new Rect(30, 164, 725, 22), "1 unit = 1 metre | Modified EU-DEM / Copernicus elevation | Details estimated");
+                if (GUI.Button(new Rect(30, 191, 390, 22), "Map © OpenStreetMap contributors · ODbL 1.0"))
+                    Application.OpenURL("https://www.openstreetmap.org/copyright");
             }
-            GUI.Label(new Rect(18, Screen.height - 48, Screen.width - 36, 22), "1 unit = 1 metre  |  Elevation: EU-DEM / Copernicus, modified  |  Details partly estimated");
-            if (GUI.Button(new Rect(18, Screen.height - 25, 390, 22), "Map © OpenStreetMap contributors · ODbL 1.0"))
-                Application.OpenURL("https://www.openstreetmap.org/copyright");
             if (!thirdPerson && !overhead && !flying && Cursor.lockState == CursorLockMode.Locked)
                 GUI.Label(new Rect(Screen.width / 2f - 4, Screen.height / 2f - 10, 12, 20), "+");
         }

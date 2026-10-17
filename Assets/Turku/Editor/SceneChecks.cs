@@ -52,6 +52,43 @@ namespace TurkuWorld.Editor
             if (!lighting || !lighting.streetlightPositions || !lighting.celestialLight || !lighting.skyMaterial)
             { results.Add("FAIL: lighting references missing"); errors++; }
             else results.Add("PASS: lighting, lamp data and sky references assigned");
+            var nightlife=Object.FindFirstObjectByType<MarilynNightlife>();
+            if (!nightlife || nightlife.clock!=lighting || !nightlife.playerCamera ||
+                nightlife.guests.Length!=8 || nightlife.lightPositions.Length!=3)
+            { results.Add("FAIL: Marilyn clock, camera, guest or light references missing"); errors++; }
+            else
+            {
+                bool assigned=true;
+                foreach (var guest in nightlife.guests) assigned &= guest != null;
+                if (!assigned) { results.Add("FAIL: Marilyn guest transform missing"); errors++; }
+                else results.Add("PASS: Marilyn has 8 assigned guests and 3 entrance lights");
+            }
+            // Actual C# clock fixtures run here in Unity, including both DST boundaries.
+            var fixtures=new (string utc,string local,bool open)[] {
+                ("2026-01-15T18:59:59Z","2026-01-15 20:59",false),
+                ("2026-01-15T19:00:00Z","2026-01-15 21:00",true),
+                ("2026-01-16T02:59:59Z","2026-01-16 04:59",true),
+                ("2026-01-16T03:00:00Z","2026-01-16 05:00",false),
+                ("2026-07-15T17:59:59Z","2026-07-15 20:59",false),
+                ("2026-07-15T18:00:00Z","2026-07-15 21:00",true),
+                ("2026-07-16T01:59:59Z","2026-07-16 04:59",true),
+                ("2026-07-16T02:00:00Z","2026-07-16 05:00",false),
+                ("2026-03-29T00:59:59Z","2026-03-29 02:59",true),
+                ("2026-03-29T01:00:00Z","2026-03-29 04:00",true),
+                ("2026-10-25T00:59:59Z","2026-10-25 03:59",true),
+                ("2026-10-25T01:00:00Z","2026-10-25 03:00",true)
+            };
+            int clockErrors=0;
+            foreach (var fixture in fixtures)
+            {
+                var utc=System.DateTime.Parse(fixture.utc,System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.AdjustToUniversal);
+                if (TurkuClock.ToLocal(utc).ToString("yyyy-MM-dd HH:mm")!=fixture.local ||
+                    TurkuClock.IsNightlifeOpen(utc)!=fixture.open ||
+                    TurkuClock.ToLocal(TurkuClock.EveningUtc(utc)).Hour!=22)
+                { results.Add("FAIL: Turku clock fixture "+fixture.utc); errors++; clockErrors++; }
+            }
+            if (clockErrors==0) results.Add("PASS: 12 Turku clock fixtures, opening/closing and summer/winter transitions");
             if (!shore || !shore.shoreData)
             { results.Add("FAIL: shore recovery and bank samples missing"); errors++; }
             else results.Add("PASS: shore recovery component and offline bank data assigned");

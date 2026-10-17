@@ -17,6 +17,8 @@ CHECKS = [
     ('validate_tori.py', 'tori-validation.json'),
     ('validate_student_character.py', 'student-validation.json'),
     ('validate_streets.py', 'street-validation.json'),
+    ('validate_nightlife.py', 'nightlife-validation.json'),
+    ('validate_building_details.py', 'building-details-validation.json'),
 ]
 
 

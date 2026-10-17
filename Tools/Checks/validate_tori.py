@@ -23,7 +23,7 @@ def check(ok,message):
 def decode(path):
  s=path.read_text()
  v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),'<f4').reshape(-1,12)
- idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),'<u4').reshape(-1,3)
+ idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),('<u2' if re.search(r'm_IndexFormat: 0', s) else '<u4')).reshape(-1,3)
  return v,idx
 
 gos={};trans={};gotr={};refs={};colliders=set();lods=set()

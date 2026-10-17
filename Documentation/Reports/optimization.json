@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "method": "First-use vertex order; 16-bit indices where safe; no quantization or decimation",
+  "meshes": 6808,
+  "vertices": 9005016,
+  "triangles": 5096968,
+  "index_bytes_saved": 26894508,
+  "uint16_meshes": 6794,
+  "files_changed": 6802,
+  "source_bytes_before": 1008598558,
+  "source_bytes_after": 954809542,
+  "canonical_triangle_attributes_before": "5c1341e837c1ecd37cbd75d3c2ff01796f6bb6c6e9c9a8921aa199a8d70155bc",
+  "canonical_triangle_attributes_after": "5c1341e837c1ecd37cbd75d3c2ff01796f6bb6c6e9c9a8921aa199a8d70155bc",
+  "refreshed_records": [
+    "Assets/Turku/Data/city-details.json",
+    "Assets/Turku/Data/tori-facades.json",
+    "Assets/Turku/Data/landmarks.json",
+    "Assets/Turku/Data/market-and-arcades.json",
+    "Assets/Turku/Data/street-details.json",
+    "Assets/Game/Characters/Student/student-character.json"
+  ],
+  "preserved": [
+    "Every vertex bit, triangle order, normals, UVs and colours",
+    "Mesh names, GUID metadata, bounds, scene references, collisions and textures"
+  ]
+}

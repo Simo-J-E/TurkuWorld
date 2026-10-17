@@ -33,7 +33,15 @@ Superseded generic building objects and storefront batches are inactive. Twelve
 generic shop overlays were removed from the dedicated Tori facades. The source
 footprints, roads and market layout remain intact.
 
-![Tori facades](Previews/tori-west-frontages.png)
+The updated exterior layer adds stone window reveals and projecting sills to
+the theatre, historic Hansa and Forum; metal frames follow the existing glass
+on the other frontages. Ground-following stone plinths close the gaps below
+historic Hansa, Kultatalo, Teräksenkulma and Forum. The theatre now has a solid
+attic backing below its parapet rather than exposed triangular sky gaps.
+
+![Theatre facade and closed attic](Previews/theatre-detail.webp)
+
+![Tori facades](Previews/tori-west-frontages.webp)
 
 ## Wiklund, library and bus stops
 
@@ -41,11 +49,16 @@ footprints, roads and market layout remain intact.
 glazing, Walo rooftop details, business lettering, directory and exterior lift
 doors. Its lower walls follow the terrain and extend 25 cm into the ground;
 street-level glazing and the lift threshold meet the pavement.
+The hotel and podium glazing now have shallow metal reveals, with canopy edge
+returns, underside ribs and coping at the tower roof.
 
 **The library** includes the historic red-masonry exterior, modern white volumes,
 glazing, fins, connecting wing and courtyard. The recessed modern entrance has
 four solid 16 cm risers, 38 cm treads, a landing, handrails, doors and corrected
 lettering. Both the stairs and landing have saved collision.
+Historic windows have projecting stone reveals and sills; modern glazing has
+slim metal frames. The existing modern entrance gains a drip cap and two small
+decorative wall fixtures above the clear stair and landing route.
 
 **All 98 mapped bus stops** face their adjacent motor/bus road. There are 45
 freestanding shelters with open fronts toward the road and rear glazing away
@@ -53,9 +66,9 @@ from it. The covered Käsityöläiskatu stop uses the existing building arcade.
 The check suite verifies stop directions and 278 grounded supports. This covers
 the bundled map data, not a live timetable or service audit.
 
-![Wiklund frontage](Previews/wiklund-frontage.png)
-![Library entrance](Previews/library-entrance.png)
-![Road-facing bus shelter](Previews/bus-stop.png)
+![Wiklund frontage](Previews/wiklund-frontage.webp)
+![Library entrance](Previews/library-entrance.webp)
+![Road-facing bus shelter](Previews/bus-stop.webp)
 
 ## Other places and details
 
@@ -66,6 +79,8 @@ the bundled map data, not a live timetable or service audit.
   and passable ground-level routes.
 - **Kupittaa:** lowered railway corridor, retaining walls, raised concourse,
   open platform entrances, covered stairs, canopies, sleepers and tactile strips.
+  The concourse now has glazing depth, roof-edge coping and standing seams,
+  with metal jambs outside both existing 2.8 m platform openings.
 - **St1 Kupittaankatu 20:** open canopy, columns, four pumps, islands, bollards
   and hoses; the only mapped fuel station inside the project boundary.
 - **Shops and planting:** 431 generic real-name exterior shopfronts plus dedicated
@@ -73,6 +88,14 @@ the bundled map data, not a live timetable or service audit.
   in `Assets/Turku/Data/landmarks.json`. Mapped scrub and hedges receive shrubs.
 - **Player and time:** visible student, camera modes, super speed, repeated jumps,
   sampled-bank river recovery and astronomical sun/moon lighting.
+
+![Kupittaa concourse and platform stairs](Previews/station-platform.webp)
+
+These building additions total 53,169 triangles in 16 mesh batches: five
+structural repairs remain visible with collision, while 11 facade batches have
+distance culling. All use the existing shared material and 16-bit index buffers;
+no textures or runtime lights were added. Window and construction dimensions
+are estimates registered to the existing model.
 
 ## Evidence and limits
 
@@ -91,3 +114,19 @@ No usable municipal 3D data was obtained from Kunta3D, and no Google imagery or
 Images here are independent renders of saved meshes, not Unity screenshots.
 See [accuracy](ACCURACY.md), [sources](Sources/REFERENCES.md),
 [credits](CREDITS.md) and [validation](VALIDATION.md).
+
+## Marilyn after 21:00
+
+The Centrum corner has grounded dark cladding, a readable Marilyn / Vegas sign,
+a warm double entrance and pink/blue light accents. Eight low-poly students
+chat, greet and sway near the inner wall after 21:00, disappearing at 05:00
+Turku local time. The bus shelter and the arcade route remain in place.
+This is an estimated decorative layout, not a surveyed nightclub interior.
+
+![Marilyn in the evening — independent geometry preview](Previews/marilyn-night.webp)
+
+[The same corner during daytime](Previews/marilyn-day.webp).
+
+The permanent footer and clock overlay are removed. F1 opens help and credits.
+Use **Turku → Inspect → Marilyn at 22.00** to inspect the evening, then F2
+in Play Mode to restore the real clock.

@@ -38,7 +38,7 @@ def main():
         vertices = np.frombuffer(bytes.fromhex(re.search(
             r'_typelessdata: ([a-f0-9]+)', text)[1]), '<f4').reshape(-1, 12)
         indices = np.frombuffer(bytes.fromhex(re.search(
-            r'm_IndexBuffer: ([a-f0-9]+)', text)[1]), '<u4').reshape(-1, 3)
+            r'm_IndexBuffer: ([a-f0-9]+)', text)[1]), ('<u2' if re.search(r'm_IndexFormat: 0', text) else '<u4')).reshape(-1, 3)
         name = path.stem
         check(hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256'], name + ': unrecorded mesh change')
         check(np.isfinite(vertices).all(), name + ': non-finite coordinates')

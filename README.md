@@ -27,6 +27,9 @@ If import fails or the Turku menu is missing, check the first red Console error.
   and landing with collision, and all **98 mapped bus stops** oriented toward roads.
 - A visible student in **purple haalarit and a black T-shirt**, with walking and
   jumping poses, third-person and first-person cameras.
+- Marilyn / Vegas entrance with pink and blue lights, warm doors and eight
+  student guests from **21:00 to 05:00 Turku time**, including summer time.
+- A clear Game view by default; controls, clock and credits are under **F1**.
 - Editable scene, native mesh assets, source data, generation tools and checks.
 
 Building exteriors and landscape details are simplified; interiors and working
@@ -47,13 +50,16 @@ lifts are not included. This is a geographic prototype, not a surveyed city mode
 | M | Overhead view |
 | R | Return to the starting point |
 | Esc / click | Release / capture the mouse |
-| F1 | Toggle control help |
+| F1 | Show/hide help, Turku clock and credits |
 | N | Inspect day/night |
-| F2 | Resume actual UTC time |
+| F2 | Resume real time |
 | [ / ] | Slower / faster simulated time |
 
 Entering the river returns the player to a usable sampled bank after ground and
 capsule-clearance checks. The student is visible in third person by default.
+For the nightclub preview, choose **Turku → Inspect → Marilyn at 22.00**.
+F2 returns to the real clock. The evening schedule follows the world clock;
+changing the simulation time also changes the nightclub activity.
 
 ## Folder guide
 
@@ -95,6 +101,9 @@ python Tools/check.py
 ```
 
 To create a single distributable source project ZIP, run `python Tools/package.py`.
+Meshes use lossless vertex ordering and compact indices. Diagnostic previews
+are reduced for sharing; the city geometry and original texture quality remain
+intact. `Tools/optimize.py` can repack meshes after source generation.
 For a Windows application, install Windows Build Support in Unity and use
 **File → Build Profiles**. The saved world is already in the build scene list.
 

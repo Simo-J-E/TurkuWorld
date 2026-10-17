@@ -18,7 +18,7 @@ MESH=ROOT/'Assets/Turku/Meshes'
 def readmesh(path):
     text=path.read_text()
     vertices=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',text)[1]),'<f4').reshape(-1,12)
-    indices=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',text)[1]),'<u4').reshape(-1,3)
+    indices=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',text)[1]),('<u2' if re.search(r'm_IndexFormat: 0', text) else '<u4')).reshape(-1,3)
     return vertices,indices
 
 

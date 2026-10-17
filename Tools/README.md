@@ -4,7 +4,9 @@ The scene is already built. Python is optional unless you edit source generators
 or run static checks.
 
 - `check.py`: run the full static suite; results default to `.artifacts`.
-- `package.py`: produce one complete versioned project ZIP.
+- `package.py`: produce one complete versioned project ZIP with DEFLATE level 9.
+- `optimize.py`: lossless native mesh ordering and 16-bit indices where safe;
+  verifies triangle attributes and updates the affected generation hashes.
 - `Generation/`: feature builders and geometry helpers, named by purpose.
 - `Checks/`: the individual checks used by the common runner.
 - `Previews/`: independent renderers for world and student inspection.
@@ -20,6 +22,8 @@ Example preview commands:
 python Tools/Previews/render_preview.py --only streets
 python Tools/Previews/render_preview.py --only tori
 python Tools/Previews/render_student_preview.py
+python Tools/Previews/render_preview.py --only nightlife
+python Tools/Previews/render_preview.py --only buildings
 ```
 
 See `Documentation/EDITING.md` before running generation tools on edited work.

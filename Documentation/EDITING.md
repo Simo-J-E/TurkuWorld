@@ -6,7 +6,7 @@ Open the delivered world and use **Turku → Save editable copy**. Work in that
 copy and place authored additions under `ManualEdits` or `Assets/Game`.
 Buildings are individually selectable beneath the main world root. Dedicated
 geometry is grouped by purpose: city details, market and arcades, landmarks,
-Tori facades, and entrances and bus stops.
+Tori facades, entrances and bus stops, Marilyn nightlife, and building details.
 
 Move, rotate, scale or replace building groups in Unity. Keep their colliders
 and LOD renderers consistent. Most city meshes contain world-space coordinates;
@@ -32,6 +32,8 @@ to install. Do not enable it alongside its replacement.
 | `landmarks.json` | Landmarks, shop coverage, planting and river-recovery evidence |
 | `tori-facades.json` | Dedicated Tori building geometry and references |
 | `street-details.json` | Wiklund grounding, library entrance and bus-stop audit |
+| `nightlife.json` | Marilyn entrance, guest placements, lights and Turku-time schedule |
+| `building-details.json` | Saved-glass-aligned reveals, four foundations, theatre attic closure and entrance details |
 | `structures.json`, `roadside-objects.json`, `roofs-and-bridges.json` | Supporting geometry records |
 
 Tree CSV edits alone do not update trunk collision. Update the generation rule
@@ -60,6 +62,8 @@ They are feature builders, not separate downloadable project versions.
 | `build_tori.py` | Dedicated Tori facades and shop-overlay cleanup |
 | `add_student_character.py` | Student meshes, prefab, scene rig and camera setup |
 | `build_street_details.py` | Grounded Wiklund frontage, entrance stairs and road-facing stops |
+| `build_nightlife.py` | Marilyn frontage, eight guests sharing three posed meshes and evening lights |
+| `build_building_details.py` | Additive facade depth and ground/attic gap repairs; run after the existing landmark and street builders |
 
 Run a script with its full path, for example:
 
@@ -74,13 +78,20 @@ it is not a one-command reconstruction of the complete delivered scene. Later
 builders depend on earlier geometry and records in the order shown above.
 Rebuilding an earlier component can require reapplying later components and
 reviewing their preservation guards. A fresh end-to-end regeneration was not
-part of the folder cleanup.
+part of this release update.
 
 Generators check recorded scene fragments and asset hashes. Changed outputs are
 preserved or rejected; file-based writers may create a `.regenerated` proposal.
 Review proposals rather than overwriting manual work. The hash registry is
 `Tools/Resources/generated-files.json`; it is not an alternate world version.
 Generator operations do not automatically merge hand-edited Unity objects.
+
+The building-detail layer has 11 decorative mesh batches culled beyond roughly
+220 m and five permanent structural repair meshes with collision. Its 1,820
+window frames use the original saved glass outlines. Move an original facade
+and its matching detail group together. A source-glazing hash and independent
+scene-document hash detect stale registrations after an earlier builder runs.
+Keep the structural repairs enabled when hiding decorative details.
 
 The student is editable in `Assets/Game/Characters/Student`; see
 [CHARACTER.md](CHARACTER.md). Source photographs are not bundled. Preserve the
@@ -98,3 +109,18 @@ The checker works in an extracted ZIP or a Git checkout. In Git, stage intended
 files first so the repository check can inspect the index. The package command
 creates one complete versioned project ZIP, excluding caches, temporary results
 and local Git history. It does not build a game executable.
+
+## Evening activity and file size
+
+`MarilynNightlife` follows `TurkuLighting.CurrentUtc`. `TurkuClock` converts it
+to Turku local time independently of the computer time zone, with the Finnish
+summer/winter transitions. The entrance glows from 21:00 inclusive to 05:00
+exclusive. Its eight guests update at 20 Hz only within 72 m; the three
+shadowless lights activate within 95 m. There is no crowd physics or audio.
+The original player character and its animation are separate.
+
+`Tools/optimize.py` preserves every vertex attribute bit and triangle order.
+It reorders vertex storage by first use and uses 16-bit indices only below
+65,536 vertices. All readers and the native generator support both index sizes.
+It updates current mesh hashes while retaining historic `before_sha256` values.
+Run the complete checks after optimization and before `Tools/package.py`.

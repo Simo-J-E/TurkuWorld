@@ -69,7 +69,7 @@ def saved_meshes(pose=None):
         vertices = np.frombuffer(bytes.fromhex(re.search(
             r'_typelessdata: ([a-f0-9]+)', text)[1]), '<f4').reshape(-1, 12).copy()
         indices = np.frombuffer(bytes.fromhex(re.search(
-            r'm_IndexBuffer: ([a-f0-9]+)', text)[1]), '<u4')
+            r'm_IndexBuffer: ([a-f0-9]+)', text)[1]), ('<u2' if re.search(r'm_IndexFormat: 0', text) else '<u4'))
         matrix = world(bygo[go])
         vertices[:, :3] = vertices[:, :3] @ matrix[:3, :3].T + matrix[:3, 3]
         vertices[:, 3:6] = vertices[:, 3:6] @ np.linalg.inv(matrix[:3, :3])

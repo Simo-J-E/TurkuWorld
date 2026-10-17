@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "date": "2026-10-17",
+  "errors": [],
+  "baseline_zip_sha256": "4f68d42d041e893e71ce8b72750537e0951310a28040b74b217f0dc16f2867cb",
+  "original_meshes_byte_identical": 6808,
+  "original_metadata_files_unchanged": 6883,
+  "licensed_textures_unchanged": 8,
+  "original_scene_documents": 35529,
+  "changed_original_scene_documents": [
+    9223372036854775807
+  ],
+  "new_scene_documents": 104,
+  "allowed_scene_changes": [
+    "Register the new building-details root in SceneRoots"
+  ],
+  "preserved": "All original mesh and metadata bytes, player and guest rigs, scripts, materials, textures, collision, stops, Wiklund and library stairs",
+  "not_run": [
+    "Unity import, compilation, Play Mode and performance measurements"
+  ]
+}

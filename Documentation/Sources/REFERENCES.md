@@ -49,3 +49,13 @@ These sources were inspected during modelling. They are provenance records, not 
 
 - https://www.flickr.com/photos/psulibscollections/45472992815/
 
+## Building-detail review, 17 October 2026
+
+The JKMM library page, Hansakortteli theatre page, KOP history, Sokos Hotels
+renovation page and VR Kupittaa station page were checked for architectural
+context. The new frame layout comes from the saved glazing and footprints.
+Reveal depths, sill dimensions, roof seams, canopy ribs and light fixtures are
+modelled estimates, not measurements from those pages. Foundation repairs use
+the saved terrain; the attic closure repairs an observed gap in the saved model.
+No new photo textures or current opening hours/timetables are distributed.
+

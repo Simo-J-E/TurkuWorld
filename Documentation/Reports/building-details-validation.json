@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "facades": 11,
+  "window_frames": 1820,
+  "frame_side_rays": 7280,
+  "ground_contact_rays": 221,
+  "former_ground_gaps_closed": 69,
+  "attic_closure_rays": 120,
+  "entrance_clearance_rays": 71,
+  "batched_meshes": 16,
+  "triangles": 53169,
+  "vertices": 113260,
+  "additional_textures": 0,
+  "additional_materials": 0,
+  "additional_runtime_lights": 0,
+  "original_scene_documents_unchanged": true,
+  "not_run": [
+    "Unity import, C# or shader compilation, Play Mode and target-hardware FPS"
+  ]
+}

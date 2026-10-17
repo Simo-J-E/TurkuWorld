@@ -9,7 +9,7 @@ at the waist, a plain black T-shirt and dark sneakers. It has a face, short
 brown hair, hands and a complete body. The reference photo guided the clothing;
 the character does not reproduce a person from the photo.
 
-![Student front, back and walking pose](Previews/student-character.png)
+![Student front, back and walking pose](Previews/student-character.webp)
 
 This is an independent render of the saved meshes, not a Unity screenshot.
 

@@ -32,7 +32,7 @@ def active(go):
   if not gos[g][1]:return False
  return True
 def readmesh(path):
- s=path.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),'<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),'<u4').reshape(-1,3);return v,idx
+ s=path.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),'<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),('<u2' if re.search(r'm_IndexFormat: 0', s) else '<u4')).reshape(-1,3);return v,idx
 def rays(v,idx,x,z,normal=None):
  tri=v[idx,:3];a,b,c=tri[:,0],tri[:,1],tri[:,2];den=(b[:,2]-c[:,2])*(a[:,0]-c[:,0])+(c[:,0]-b[:,0])*(a[:,2]-c[:,2]);ok=abs(den)>1e-8
  if normal is not None:ok&=v[idx,4].mean(1)*normal>.9

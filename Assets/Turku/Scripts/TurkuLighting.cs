@@ -26,6 +26,8 @@ namespace TurkuWorld
         [Range(1,48)] public int maximumStreetLights = 24;
         [Range(8,30)] public float lampRange = 18;
         public DateTime CurrentUtc { get; private set; }
+        public string ClockLabel => TurkuClock.ToLocal(CurrentUtc).ToString("yyyy-MM-dd HH:mm 'Turku'") + " | " +
+            (useSystemUtc ? "Real time" : timeScale + "x simulation");
         public float SunAltitude { get; private set; }
         public float MoonIllumination { get; private set; }
         public int ActiveStreetLights { get; private set; }
@@ -121,6 +123,15 @@ namespace TurkuWorld
                 if (wantNight ? alt < score : alt > score) { score = alt; best = d; }
             }
             useSystemUtc = false; timeScale = 1; CurrentUtc = best; UpdateSky(); UpdateLamps(true);
+        }
+        public void PreviewClubEvening()
+        {
+            if (CurrentUtc.Year < 1900) ResetClock();
+            CurrentUtc = TurkuClock.EveningUtc(CurrentUtc);
+            useSystemUtc = false; timeScale = 1;
+            utcDate = CurrentUtc.ToString("o");
+            lastTick = Time.realtimeSinceStartupAsDouble;
+            UpdateSky(); UpdateLamps(true);
         }
         Vector3 Direction(Topocentric h)
         {
@@ -218,11 +229,6 @@ namespace TurkuWorld
             RenderSettings.fogColor=oldFog; RenderSettings.fogDensity=oldDensity; RenderSettings.fog=oldFogEnabled;
             if (playerCamera) playerCamera.clearFlags=oldClearFlags;
             Shader.SetGlobalFloat(NightID,0); Shader.SetGlobalColor(AmbientID,new Color(.34f,.39f,.45f));
-        }
-        void OnGUI()
-        {
-            if (!Application.isPlaying) return;
-            GUI.Label(new Rect(18,126,900,24),CurrentUtc.ToString("yyyy-MM-dd HH:mm:ss 'UTC'")+" | "+(useSystemUtc ? "Real time" : timeScale+"x simulation")+" | Moon "+Mathf.RoundToInt(MoonIllumination*100)+"%");
         }
     }
 }

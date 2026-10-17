@@ -109,6 +109,17 @@ namespace TurkuWorld.Editor
             view.Repaint();
         }
 
+        [MenuItem("Turku/Inspect/Marilyn at 22.00")]
+        static void FrameMarilyn()
+        {
+            FramePlace(new Vector3(-15, 7, 632), 17);
+            var lighting = Object.FindFirstObjectByType<TurkuLighting>();
+            if (lighting) lighting.PreviewClubEvening();
+            var nightlife = Object.FindFirstObjectByType<MarilynNightlife>();
+            if (nightlife) nightlife.RefreshImmediate();
+            SceneView.RepaintAll();
+        }
+
         [MenuItem("Turku/Inspect/Kauppatori")]
         static void FrameMarket() { FramePlace(new Vector3(215,15,880),160); }
         [MenuItem("Turku/Inspect/Tori - Hansa and theatre facades")]

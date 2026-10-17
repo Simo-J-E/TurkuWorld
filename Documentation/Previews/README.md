@@ -1,13 +1,14 @@
 # Saved geometry previews
 
-These are independent OpenGL renders from saved native meshes and the active
-scene hierarchy. They are not Unity or URP screenshots. Lighting and materials
-are approximated; they do not verify physics, shaders, LOD transitions or FPS.
-Cropped render-distance culling can hide distant geometry.
+These are independent OpenGL renders from saved native meshes and the scene
+hierarchy, not Unity or URP screenshots. Lighting and materials are approximated;
+these images do not verify physics, shaders, LOD transitions, animation or FPS.
 
-The selected views cover Tori, Wiklund, the library entrance, road-facing stops,
-the market, Centrum arcade, station, fuel station, city area and student.
-The student sheet includes an illustrative walking pose without executing C#.
+Nine compact WebP images cover Tori, the theatre, Wiklund, the library entrance,
+Kupittaa station, a bus stop, the student and Marilyn day/night. The student sheet includes an
+illustrative pose without executing C#. Unreferenced older previews are omitted
+to reduce download size. Full preview generators remain in `Tools/Previews`.
 
-Version 1 folder consolidation preserves the geometry used by these views.
-For current renders, use the commands in `Tools/README.md`.
+The city mesh optimization preserves every triangle and its attributes.
+For fresh diagnostic renders, see `Tools/README.md`.
+`render_preview.py --only buildings` reproduces the five updated building views.

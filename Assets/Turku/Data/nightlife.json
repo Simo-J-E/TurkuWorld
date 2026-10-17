@@ -1,0 +1,378 @@
+{
+  "version": "1.0.0",
+  "date": "2026-10-16",
+  "description": "Estimated Marilyn / Vegas entrance on the existing Centrum inner wall; no claim of a surveyed nightclub interior.",
+  "schedule": {
+    "timezone": "Europe/Helsinki",
+    "open_hour": 21,
+    "close_hour": 5
+  },
+  "wall": {
+    "a": [
+      -21.2460503164,
+      628.3134380343
+    ],
+    "b": [
+      -4.3469731126,
+      639.9370550723
+    ],
+    "outward": [
+      0.56671094551777,
+      -0.8239166852481841
+    ],
+    "top_y": 9.84
+  },
+  "door": [
+    -17.28296814445069,
+    5.572551403578568,
+    630.8451528085938
+  ],
+  "lights": [
+    [
+      -18.81005156878445,
+      8.55,
+      628.653893760666
+    ],
+    [
+      -10.735668053352246,
+      8.55,
+      634.2076610267402
+    ],
+    [
+      -17.005279781146985,
+      8.25,
+      630.4414336328222
+    ]
+  ],
+  "guests": [
+    {
+      "transform": 69496,
+      "game_object": 69495,
+      "position": [
+        -19.361072674485136,
+        5.664240632520177,
+        628.3962588618803
+      ],
+      "rotation": [
+        0,
+        0.9869666298078718,
+        0,
+        0.1609250497768805
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Standing.asset",
+      "column_clearance_m": 3.0099538522769143,
+      "shelter_clearance_m": 5.3629106271803595
+    },
+    {
+      "transform": 69500,
+      "game_object": 69499,
+      "position": [
+        -18.364527732278773,
+        5.647874247491184,
+        628.5355362044845
+      ],
+      "rotation": [
+        0,
+        0.14367559734889881,
+        0,
+        -0.989624839384318
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Dancing.asset",
+      "column_clearance_m": 3.117429161159705,
+      "shelter_clearance_m": 4.357403513685708
+    },
+    {
+      "transform": 69504,
+      "game_object": 69503,
+      "position": [
+        -14.883587026869055,
+        5.633304186013794,
+        631.4153021334138
+      ],
+      "rotation": [
+        0,
+        0.9988572401449431,
+        0,
+        -0.04779344944683635
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Greeting.asset",
+      "column_clearance_m": 2.924843419486173,
+      "shelter_clearance_m": 2.175537308674451
+    },
+    {
+      "transform": 69508,
+      "game_object": 69507,
+      "position": [
+        -13.88965705796554,
+        5.620178618590906,
+        631.7348380733571
+      ],
+      "rotation": [
+        0,
+        0.03944456372125399,
+        0,
+        -0.9992217603679575
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Standing.asset",
+      "column_clearance_m": 3.191916078269957,
+      "shelter_clearance_m": 1.8616605944166813
+    },
+    {
+      "transform": 69512,
+      "game_object": 69511,
+      "position": [
+        -12.138941391577006,
+        5.61709894870291,
+        633.4245110166991
+      ],
+      "rotation": [
+        0,
+        0.9919815996479767,
+        0,
+        0.12638237994214735
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Dancing.asset",
+      "column_clearance_m": 2.8806259449809173,
+      "shelter_clearance_m": 2.274322950984567
+    },
+    {
+      "transform": 69516,
+      "game_object": 69515,
+      "position": [
+        -10.949277565045119,
+        5.598338796635698,
+        633.6359347141445
+      ],
+      "rotation": [
+        0,
+        0.08299246226615434,
+        0,
+        -0.9965501749570871
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Greeting.asset",
+      "column_clearance_m": 2.316067523600262,
+      "shelter_clearance_m": 2.3091020952940555
+    },
+    {
+      "transform": 69520,
+      "game_object": 69519,
+      "position": [
+        -9.692911909805495,
+        5.5985638053893005,
+        634.9855810901757
+      ],
+      "rotation": [
+        0,
+        0.985524730983388,
+        0,
+        0.16953172157481566
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Standing.asset",
+      "column_clearance_m": 3.3056092051245733,
+      "shelter_clearance_m": 3.9506251973539346
+    },
+    {
+      "transform": 69524,
+      "game_object": 69523,
+      "position": [
+        -8.585639751798427,
+        5.580355262012393,
+        635.1403336930695
+      ],
+      "rotation": [
+        0,
+        -0.04779344944683651,
+        0,
+        -0.9988572401449431
+      ],
+      "mesh": "Assets/Game/Characters/Guests/Meshes/Guest_Dancing.asset",
+      "column_clearance_m": 3.1303234011140155,
+      "shelter_clearance_m": 4.622981560059794
+    }
+  ],
+  "component": 69527,
+  "crowd_distance_m": 72,
+  "light_distance_m": 95,
+  "maximum_lights": 3,
+  "preserved_bus_stop": "node/2739591938",
+  "assets": [
+    {
+      "path": "Assets/Turku/Meshes/DetailNightlife_Marilyn_grounded_frontage.asset",
+      "collision": false,
+      "guid": "0c2346d63a1331374f7fc619ddff1ed6",
+      "triangles": 168,
+      "vertices": 364,
+      "bounds": [
+        [
+          -20.667299270629883,
+          5.438316822052002,
+          628.6065673828125
+        ],
+        [
+          -9.062811851501465,
+          9.84000015258789,
+          636.6405639648438
+        ]
+      ],
+      "sha256": "9d9a5995316edff9187868214a61db0d4b64d1ee1217606878628fc3a9a87e3f"
+    },
+    {
+      "path": "Assets/Turku/Meshes/DetailNightlife_Marilyn_door_and_signboard.asset",
+      "collision": false,
+      "guid": "cecd1ccf123e5472b525a30f23afe07e",
+      "triangles": 720,
+      "vertices": 2076,
+      "bounds": [
+        [
+          -21.140445709228516,
+          5.572551250457764,
+          628.181884765625
+        ],
+        [
+          -9.114858627319336,
+          9.704999923706055,
+          636.4390869140625
+        ]
+      ],
+      "sha256": "97754076d84c0799f438799ea23d65e0e20a08f3abb57533fe7c78f231bd158b"
+    },
+    {
+      "path": "Assets/Turku/Meshes/DetailNightlife_Marilyn_evening_signs.asset",
+      "collision": false,
+      "guid": "db66bde3c0e34541b69566b2bc0b709c",
+      "triangles": 832,
+      "vertices": 2396,
+      "bounds": [
+        [
+          -20.4323787689209,
+          5.660192012786865,
+          628.63037109375
+        ],
+        [
+          -9.144720077514648,
+          9.614999771118164,
+          636.394287109375
+        ]
+      ],
+      "sha256": "01c64db39b95240b346ad9a5674e368973ff6588e493920c66c4f07443cf849f"
+    },
+    {
+      "path": "Assets/Game/Characters/Guests/Meshes/Guest_Standing.asset",
+      "collision": false,
+      "guid": "3c4770e75efabf4b61fbdefacdaedd06",
+      "triangles": 3580,
+      "vertices": 7436,
+      "bounds": [
+        [
+          -0.3583233058452606,
+          0.0,
+          -0.14499999582767487
+        ],
+        [
+          0.3583233058452606,
+          1.7809998989105225,
+          0.24199999868869781
+        ]
+      ],
+      "sha256": "feabeedf291956062bea23ef5acc20abbf4e8badf00bbb0eb2f1aa52e3fb2526"
+    },
+    {
+      "path": "Assets/Game/Characters/Guests/Meshes/Guest_Dancing.asset",
+      "collision": false,
+      "guid": "6d1c60747f9a937ae6b3f0f3b437e792",
+      "triangles": 3580,
+      "vertices": 7436,
+      "bounds": [
+        [
+          -0.7396178245544434,
+          0.0,
+          -0.14499999582767487
+        ],
+        [
+          0.7610527873039246,
+          1.7809998989105225,
+          0.24199999868869781
+        ]
+      ],
+      "sha256": "deb35ba0c7199d8ccfedaafb04712d1d30385c9fe52f8974961a70a48a55925b"
+    },
+    {
+      "path": "Assets/Game/Characters/Guests/Meshes/Guest_Greeting.asset",
+      "collision": false,
+      "guid": "3b4dbb29938400890986e34e323f2454",
+      "triangles": 3580,
+      "vertices": 7436,
+      "bounds": [
+        [
+          -0.3583233058452606,
+          0.0,
+          -0.14499999582767487
+        ],
+        [
+          0.7196552157402039,
+          1.7809998989105225,
+          0.24199999868869781
+        ]
+      ],
+      "sha256": "6be0fad08d91d073584c20082eed266b4bfe1dbf25625729c1a2667139453911"
+    }
+  ],
+  "scene_ids": [
+    69477,
+    69478,
+    69527,
+    69479,
+    69480,
+    69481,
+    69482,
+    69483,
+    69484,
+    69485,
+    69486,
+    69487,
+    69488,
+    69489,
+    69490,
+    69491,
+    69492,
+    69493,
+    69494,
+    69495,
+    69496,
+    69497,
+    69498,
+    69499,
+    69500,
+    69501,
+    69502,
+    69503,
+    69504,
+    69505,
+    69506,
+    69507,
+    69508,
+    69509,
+    69510,
+    69511,
+    69512,
+    69513,
+    69514,
+    69515,
+    69516,
+    69517,
+    69518,
+    69519,
+    69520,
+    69521,
+    69522,
+    69523,
+    69524,
+    69525,
+    69526
+  ],
+  "fragment_sha256": "098a8bd5e20e73ca5cded898c1299c50395964ac0f3580a480863cca0ea3791c",
+  "root_transform": 69478,
+  "disabled_objects": [
+    "Centrum_nightclub_corner_v3"
+  ]
+}

@@ -87,12 +87,12 @@ def tangent(l,d):
  u=np.array(l.interpolate(min(l.length,d+.7)).coords[0])-np.array(l.interpolate(max(0,d-.7)).coords[0]);return u/max(1e-8,np.linalg.norm(u))
 
 def mesh_arrays(p):
- s=p.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),dtype='<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),dtype='<u4').reshape(-1,3);return v,idx
+ s=p.read_text();v=np.frombuffer(bytes.fromhex(re.search(r'_typelessdata: ([a-f0-9]+)',s)[1]),dtype='<f4').reshape(-1,12);idx=np.frombuffer(bytes.fromhex(re.search(r'm_IndexBuffer: ([a-f0-9]+)',s)[1]),dtype=('<u2' if re.search(r'm_IndexFormat: 0', s) else '<u4')).reshape(-1,3);return v,idx
 
 class Patch:
  def __init__(self,tag='040',version='1.0.0',date='2026-10-02'):
   self.tag=tag
-  self.scene_path=ROOT/'Assets/Turku/Scenes/TurkuWorld.unity';self.text=self.scene_path.read_text();self.record_path=DATA/{'040':'city-details.json','041':'market-and-arcades.json','042':'landmarks.json','043':'tori-facades.json','045':'street-details.json'}[tag]
+  self.scene_path=ROOT/'Assets/Turku/Scenes/TurkuWorld.unity';self.text=self.scene_path.read_text();self.record_path=DATA/{'040':'city-details.json','041':'market-and-arcades.json','042':'landmarks.json','043':'tori-facades.json','045':'street-details.json','Nightlife':'nightlife.json','Buildings':'building-details.json'}[tag]
   self.old_record=json.loads(self.record_path.read_text()) if self.record_path.exists() else {}
   self.docs={int(id):(typ,body) for typ,id,body in re.findall(r'^--- !u!(\d+) &(\d+)\n(.*?)(?=^--- !u!|\Z)',self.text,re.M|re.S)}
   if self.old_record:
@@ -102,7 +102,7 @@ class Patch:
    for id,(typ,body) in list(self.docs.items()):
     if typ=='1660057539':self.docs[id]=(typ,body.replace(f"  - {{fileID: {self.old_record['root_transform']}}}\n",''))
   self.scene=Scene();self.scene.nextid=max(i for i in self.docs if i<2_000_000_000)+1000
-  self.root=self.scene.go({'040':'Turku - city details','041':'Turku - market and arcades','042':'Turku - landmarks and streetscape','043':'Turku - Tori facades','045':'Turku - entrances and bus stops'}[tag]);self.groups={};self.records=[];self.disabled=set()
+  self.root=self.scene.go({'040':'Turku - city details','041':'Turku - market and arcades','042':'Turku - landmarks and streetscape','043':'Turku - Tori facades','045':'Turku - entrances and bus stops','Nightlife':'Turku - Marilyn nightlife','Buildings':'Turku - building details'}[tag]);self.groups={};self.records=[];self.disabled=set()
   self.batches={};self.batch_collisions={};self.report={'version':(ROOT/'VERSION').read_text().strip(),'date':date}
  def group(self,name):
   if name not in self.groups:self.groups[name]=self.scene.go(name,self.root)
