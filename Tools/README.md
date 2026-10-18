@@ -1,5 +1,7 @@
 # Project tools
 
+[Project home](../README.md) · [Folder guide](../Documentation/STRUCTURE.md)
+
 The scene is already built. Python is optional unless you edit source generators
 or run static checks.
 
@@ -11,6 +13,9 @@ or run static checks.
 - `Checks/`: the individual checks used by the common runner.
 - `Previews/`: independent renderers for world and student inspection.
 - `Resources/`: generator hashes, source tree placements and the licensed font.
+
+The check runner writes a readable `checks.md` table alongside `checks.json`
+and the individual reports. GitHub Actions shows the same table in its run summary.
 
 Install `requirements-ci.txt` for checks, `requirements.txt` for generation, or
 `requirements-preview.txt` for independent OpenGL rendering. Preview rendering

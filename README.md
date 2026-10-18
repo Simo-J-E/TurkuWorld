@@ -1,114 +1,80 @@
-# Turku World — Version 1
+# Turku World
 
-One complete Unity project, with the city and student already saved in the scene.
-This is the Turku world module for **Greater Good**. No earlier download, patch,
-Python generation or manual building placement is needed to play.
+Tutkittava Turun keskusta Unityssä: tori, maamerkit, opiskelijahahmo ja vuorokaudenajan
+mukaan muuttuva kaupunki. Turku-maailmamoduuli **Greater Good** -projektiin.
 
-**Project version:** 1.0.0 · **Unity:** 6000.3.10f1 · **URP:** 17.3.0
+**Versio:** 1.0.0 · **Unity:** 6000.3.10f1 · **URP:** 17.3.0
 
-## Open and play
+[Aloitusohje](Documentation/GETTING_STARTED.md) ·
+[GitHubiin vienti](Documentation/GITHUB.md) ·
+[Kaikki ohjeet](Documentation/README.md) ·
+[Kehittäminen](.github/CONTRIBUTING.md)
 
-1. Extract `TurkuWorld-v1.0.zip` into a new folder.
-2. On Windows, run `OPEN_TURKU.cmd`; on macOS, run `OPEN_TURKU.command`.
-   Alternatively, add the extracted `TurkuWorld` folder in Unity Hub.
-3. Use Unity **6000.3.10f1** and let packages and assets finish importing.
-4. Open `Assets/Turku/Scenes/TurkuWorld.unity`, press **Play**, and click the Game view.
+![Torin rakennusten julkisivuja](Documentation/Previews/tori-west-frontages.webp)
 
-If Unity asks to restart for the Input System, accept. **Turku → Open playable
-world** opens the saved scene; **Turku → Frame whole map** frames the city.
-If import fails or the Turku menu is missing, check the first red Console error.
+*Kuva on renderöity projektin tallennetusta geometriasta erillisellä työkalulla.
+Se ei ole Unity-kuvakaappaus.*
 
-## Included in Version 1
+## Käynnistä
 
-- The complete registered city area, including the 200 m western extension.
-- Dedicated Tori facades, market pavilions, Centrum arcade, library, Wiklund,
-  Kupittaa station, bridges, roads, trees and street lighting.
-- Wiklund walls grounded along the sloping street, library entrance stairs
-  and landing with collision, and all **98 mapped bus stops** oriented toward roads.
-- A visible student in **purple haalarit and a black T-shirt**, with walking and
-  jumping poses, third-person and first-person cameras.
-- Marilyn / Vegas entrance with pink and blue lights, warm doors and eight
-  student guests from **21:00 to 05:00 Turku time**, including summer time.
-- A clear Game view by default; controls, clock and credits are under **F1**.
-- Editable scene, native mesh assets, source data, generation tools and checks.
+1. Pura ZIP tai kloonaa repositorio.
+2. Lisää projekti Unity Hubiin. Valitse kansio, jonka sisällä ovat
+   **Assets**, **Packages** ja **ProjectSettings**.
+3. Avaa Unity-versiolla **6000.3.10f1** ja odota tuonnin valmistumista.
+4. Avaa **Assets/Turku/Scenes/TurkuWorld.unity**, paina **Play** ja klikkaa Game-näkymää.
 
-Building exteriors and landscape details are simplified; interiors and working
-lifts are not included. This is a geographic prototype, not a surveyed city model.
+Juurikansion Windows- ja macOS-käynnistimet ovat vaihtoehtoinen avaustapa.
+Pythonia ei tarvita pelaamiseen. Tarkemmat ohjeet ja vianetsintä:
+[GETTING_STARTED.md](Documentation/GETTING_STARTED.md).
 
-## Controls
+**WASD + hiiri:** liiku ja katso · **Shift:** lisänopeus · **Space:** hyppää ·
+**V:** vaihda kameraa · **F1:** kaikki ohjaimet, kello ja tekijätiedot
 
-| Control | Action |
-|---|---|
-| WASD + mouse | Walk and look |
-| Shift | Super speed: 35 m/s walking, 105 m/s flying |
-| Hold Space | Jump again when you land |
-| V | Switch third person / first person |
-| Alt + mouse | Orbit the student in third person |
-| Mouse wheel | Change camera distance; zoom in overhead view |
-| F | Fly / return to the last walking position |
-| Q / E | Fly down / up |
-| M | Overhead view |
-| R | Return to the starting point |
-| Esc / click | Release / capture the mouse |
-| F1 | Show/hide help, Turku clock and credits |
-| N | Inspect day/night |
-| F2 | Resume real time |
-| [ / ] | Slower / faster simulated time |
+## Mitä mukana on?
 
-Entering the river returns the player to a usable sampled bank after ground and
-capsule-clearance checks. The student is visible in third person by default.
-For the nightclub preview, choose **Turku → Inspect → Marilyn at 22.00**.
-F2 returns to the real clock. The evening schedule follows the world clock;
-changing the simulation time also changes the nightclub activity.
+- Tori, Wiklund, kirjasto, Kupittaan asema, kadut, sillat, puistot ja pysäkit.
+- Torin julkisivut ja tärkeiden rakennusten yksityiskohdat, Wiklundin maakosketus,
+  kirjaston sisäänkäyntiportaat ja 98 ajoradalle suunnattua bussipysäkkiä.
+- Näkyvä opiskelijahahmo: violetit haalarit, musta T-paita ja liikeanimaatiot.
+- Marilynin sisäänkäynnin valot ja kahdeksan opiskelijavierasta
+  **klo 21–05 Turun aikaa**.
+- Muokattava maailma, lähdeaineisto, generointityökalut ja tarkistukset.
 
-## Folder guide
+Rakennukset ovat yksinkertaistettuja ulkomalleja. Sisätiloja ei ole toteutettu.
+Koko pelattava maailma on valmiiksi tallennettu sceneen.
 
-| Folder | Contents |
-|---|---|
-| `Assets/Turku` | Map scene, world meshes, materials, data and world scripts |
-| `Assets/Game` | Student character and space for game-specific work |
-| `Packages`, `ProjectSettings` | Unity dependencies and project settings |
-| `Documentation` | Current world, editing, accuracy, credits and validation guides |
-| `Documentation/Previews` | Selected saved-geometry inspection images |
-| `Documentation/Reports` | Current static check results |
-| `Documentation/Sources` | Source references, attribution and generation inventories |
-| `Tools/Generation` | Editable world and character generators, named by purpose |
-| `Tools/Checks` | Individual saved-project checks |
-| `Tools/Previews`, `Tools/Resources` | Preview renderers, licensed font and generator records |
+## Projektin rakenne
 
-There is one project release and one playable world scene. `VERSION` is the
-release number; the Unity bundle version matches it. Internal mesh IDs remain
-stable so asset links and generation records continue to work.
+| Kansio | Sisältö |
+| --- | --- |
+| [Assets/Turku](Assets/Turku) | Kaupunki, scene, aineisto ja maailman skriptit |
+| [Assets/Game](Assets/Game) | Hahmo ja oma pelilogiikka |
+| [Packages](Packages), [ProjectSettings](ProjectSettings) | Unity-riippuvuudet ja asetukset |
+| [Tools](Tools) | Tarkistus-, generointi- ja pakkaustyökalut |
+| [Documentation](Documentation) | Ohjeet, esikatselut, raportit ja lähteet |
+| [.github](.github) | Automaattiset tarkistukset sekä issue- ja PR-pohjat |
 
-## Working on the project
+Projektissa on yksi v1-julkaisu. Julkaisunumero on [VERSION](VERSION)-tiedostossa.
+[Tarkempi kansio- ja tiedosto-opas](Documentation/STRUCTURE.md).
 
-Use **Turku → Save editable copy** before editing the scene. Put additions under
-`ManualEdits` or in `Assets/Game`. Keep every asset's `.meta` file with it.
+## Tarkista ja paketoi
 
-- [World and landmarks](Documentation/WORLD.md)
-- [Student character](Documentation/CHARACTER.md)
-- [Editing and generation](Documentation/EDITING.md)
-- [Accuracy and limitations](Documentation/ACCURACY.md)
-- [Checks and Unity testing](Documentation/VALIDATION.md)
-- [GitHub setup](Documentation/GITHUB.md)
-- [Credits and licences](Documentation/CREDITS.md)
+Tarkistustyökaluille käytetään Python-versiota 3.12:
 
-For the complete static check suite:
-
-```sh
+~~~sh
 python -m pip install -r Tools/requirements-ci.txt
 python Tools/check.py
-```
+~~~
 
-To create a single distributable source project ZIP, run `python Tools/package.py`.
-Meshes use lossless vertex ordering and compact indices. Diagnostic previews
-are reduced for sharing; the city geometry and original texture quality remain
-intact. `Tools/optimize.py` can repack meshes after source generation.
-For a Windows application, install Windows Build Support in Unity and use
-**File → Build Profiles**. The saved world is already in the build scene list.
+Tulokset tallentuvat kansioon `.artifacts`. GitHub Actions suorittaa samat
+tarkistukset. Komento `python Tools/package.py` kokoaa yhden jaettavan ZIP-paketin.
 
-Static checks are included. **Unity import, C# and shader compilation, Play Mode
-and an application build have not been run here.** Preview images were rendered
-outside Unity and do not verify URP or physics.
+Tarkistukset tutkivat tallennetut tiedostot ja geometrian. Unity-tuontia,
+C#- tai shader-käännöstä, Play Modea ja sovelluksen buildia ei ole ajettu tässä.
 
-Map © OpenStreetMap contributors, ODbL 1.0. Modified EU-DEM / Copernicus elevation.
+## Lähteet ja lisenssit
+
+Kartta © OpenStreetMap contributors, ODbL 1.0. Muokattu EU-DEM / Copernicus-korkeusaineisto.
+Oman koodin ja itse tehtyjen proseduraalisten assettien MIT-lisenssi:
+[LICENSE-CODE.txt](LICENSE-CODE.txt). Muilla aineistoilla on omat ehtonsa:
+[tekijätiedot ja lisenssit](Documentation/CREDITS.md).

@@ -1,0 +1,16 @@
+name: Parannusehdotus
+description: Ehdota muutosta kaupunkiin, hahmoon tai projektiin.
+title: "[Ehdotus] "
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Mitä haluaisit parantaa?
+      description: Kuvaa nykyinen ongelma ja toivottu lopputulos.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Paikka ja viitteet
+      description: Lisää esimerkiksi rakennuksen nimi, karttalinkki tai oma kuva.

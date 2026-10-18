@@ -1,5 +1,7 @@
 # Version 1 validation
 
+[All guides](README.md) · [Report guide](Reports/README.md)
+
 **17 October 2026: all eleven static checks passed**, including the complete world,
 Tori, student, Wiklund grounding, library stairs, bus-stop audit, Marilyn and
 the new building-detail layer.
@@ -19,6 +21,13 @@ The ten unchanged C# files retain their 16 October syntax-parse report;
 this is not Unity compilation.
 
 ## Geometry preservation and sharing optimization
+
+The GitHub documentation and repository cleanup leaves every file under
+`Assets`, `Packages` and `ProjectSettings` byte-for-byte identical to the
+complete building-detail release. Its comparison, Markdown link checks and
+GitHub configuration checks are recorded in `Reports/github-preparation.json`.
+The current static results are summarized in [Reports/checks.md](Reports/checks.md);
+GitHub Actions displays the same readable summary for each new run.
 
 `Reports/preservation.json` compares all **6,808 original meshes** against the
 previous complete ZIP: the files are byte-for-byte identical. All **6,883

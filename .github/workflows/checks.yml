@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    name: Repository and map geometry
+    name: Project files and saved geometry
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -38,14 +38,24 @@ jobs:
       - name: Run complete project checks
         run: python Tools/check.py
 
+      - name: Show check summary
+        if: always()
+        run: |
+          if [ -f .artifacts/checks.md ]; then
+            cat .artifacts/checks.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'The check runner did not finish. See the failed step above.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Upload validation report
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
-          name: map-validation
+          name: project-check-reports
           path: |
             .artifacts/*.json
             .artifacts/repository-check.txt
+            .artifacts/checks.md
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14

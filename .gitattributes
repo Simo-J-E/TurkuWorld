@@ -1,5 +1,7 @@
 # This project is deliberately usable from GitHub's Download ZIP without Git LFS.
 * text=auto eol=lf
+*.cmd text eol=crlf
+*.command text eol=lf
 *.cs text diff=csharp
 *.unity text linguist-language=yaml
 *.asset text linguist-language=yaml
@@ -11,4 +13,19 @@
 *.png -text -diff -merge -filter
 *.zip -text -diff -merge -filter
 *.pdf -text -diff -merge -filter
+*.webp -text -diff -merge -filter
+*.ttf -text -diff -merge -filter
 Packages/packages-lock.json linguist-generated
+
+# Generated geometry stays in Git, but does not dominate code reviews or language stats.
+Assets/Turku/Meshes/** linguist-generated
+Assets/Game/Characters/Student/Meshes/** linguist-generated
+Assets/Game/Characters/Guests/Meshes/** linguist-generated
+*.meta linguist-generated
+Documentation/Reports/*.json linguist-generated
+Documentation/Reports/checks.md linguist-generated
+Documentation/Reports/repository-check.txt linguist-generated
+Documentation/Sources/*.json linguist-generated
+Tools/Resources/generated-files.json linguist-generated
+Assets/Turku/Data/** linguist-detectable=false
+Documentation/** linguist-documentation

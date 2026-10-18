@@ -1,2 +1,2 @@
-PASS: 13912 project files, Unity metadata pairs and GUIDs, package JSON, release version and file sizes.
+PASS: 13925 tracked files, Unity metadata pairs and GUIDs, package JSON, release version and file sizes.
 Largest file: Assets/Turku/Scenes/TurkuWorld.unity (18.93 MiB).

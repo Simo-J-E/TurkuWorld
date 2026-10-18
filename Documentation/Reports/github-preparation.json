@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "date": "2026-10-18",
+  "errors": [],
+  "baseline_zip_sha256": "d0d980648dd3d7c88a002f7b41aeaac05913200eaf4759b82a616cc14c8f667c",
+  "unchanged_unity_files": 13811,
+  "changed_unity_files": [],
+  "yaml_files_validated": 3,
+  "ignored_path_fixtures": 7,
+  "retained_path_fixtures": 5,
+  "runtime_assets_modified": false,
+  "remote_operations_performed": false,
+  "not_run": [
+    "Remote GitHub Actions execution",
+    "Unity compilation and Play Mode"
+  ],
+  "links_checked": 91,
+  "broken_links": []
+}

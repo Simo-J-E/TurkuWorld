@@ -1,5 +1,7 @@
 # Editing Version 1
 
+[All guides](README.md) · [Contributing](../.github/CONTRIBUTING.md)
+
 ## Edit the saved scene
 
 Open the delivered world and use **Turku → Save editable copy**. Work in that

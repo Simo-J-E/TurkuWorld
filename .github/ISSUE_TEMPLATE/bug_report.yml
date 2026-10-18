@@ -1,0 +1,31 @@
+name: Virheilmoitus
+description: Ilmoita projektissa tai kaupungissa näkyvästä virheestä.
+title: "[Virhe] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Mitä tapahtuu?
+      description: Kerro mitä näet ja mitä odotit tapahtuvan.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Miten virheen voi toistaa?
+      description: Kerro paikka tai rakennus sekä vaiheet. Voit liittää kuvan.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Unity-versio ja käyttöjärjestelmä
+      placeholder: Unity 6000.3.10f1, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Consolen ensimmäinen punainen virhe
+      description: Lisää virheteksti, jos sellainen näkyy.
+      render: text

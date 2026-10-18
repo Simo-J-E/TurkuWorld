@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ('Assets', 'Packages', 'ProjectSettings', 'Documentation', 'Tools', '.github')
-ROOT_FILES = ('README.md', 'START_HERE.txt', 'VERSION', 'CONTRIBUTING.md',
+ROOT_FILES = ('README.md', 'VERSION',
               'LICENSE-CODE.txt', 'OPEN_TURKU.cmd', 'OPEN_TURKU.command',
               '.gitignore', '.gitattributes', '.editorconfig')
 

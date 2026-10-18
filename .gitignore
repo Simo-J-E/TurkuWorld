@@ -1,6 +1,5 @@
 # Unity .gitignore Template
-# Source: https://github.com/github/gitignore/blob/main/Unity.gitignore
-# Last synced: 2026-07-02
+# Based on: https://github.com/github/gitignore/blob/main/Unity.gitignore
 # License: CC0-1.0
 #
 # This template is maintained from the github/gitignore repository
@@ -121,3 +120,16 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Local Python environments and OS files
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Distribution archives belong in GitHub Releases, not source commits
+/TurkuWorld-v*.zip
+/dist/
+/release/
+/releases/
+*.zip.tmp

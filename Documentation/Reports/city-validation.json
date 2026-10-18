@@ -16,8 +16,8 @@
     "crossings": 375,
     "new_road_terrain_samples": 5594,
     "road_clearance_m": [
-      0.08098941535263293,
-      0.08100998486044375
+      0.08098858466836134,
+      0.08101075410376524
     ],
     "ground_collision_seams_repaired": {
       "patch_count": 19,

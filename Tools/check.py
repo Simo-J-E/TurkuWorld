@@ -40,7 +40,10 @@ def main():
     results = []
     for script, filename in CHECKS:
         report = output / filename
-        report.unlink(missing_ok=True)
+        # Keep tracked TXT reports present while the repository check runs.
+        # They are always replaced from this subprocess's output below.
+        if report.suffix == '.json':
+            report.unlink(missing_ok=True)
         command = [sys.executable, str(ROOT / 'Tools/Checks' / script)]
         if report.suffix == '.json':
             command += ['--output', str(report)]
@@ -63,6 +66,15 @@ def main():
                    syntax_errors=syntax_errors, results=results,
                    not_run=['Unity import, C# and shader compilation, Play Mode and application build'])
     (output / 'checks.json').write_text(json.dumps(summary, indent=2) + '\n')
+    passed_count = sum(r['status'] == 'PASS' for r in results)
+    lines = [f'# Project checks: {summary["status"]}', '',
+             f'Version {summary["version"]} — {passed_count}/{len(results)} checks passed.', '',
+             f'Python syntax: {"FAIL" if syntax_errors else "PASS"} ({len(sources)} tools).', '',
+             '| Check | Result |', '| --- | --- |']
+    lines += [f'| {r["check"]} | {r["status"]} |' for r in results]
+    lines += ['', 'Unity import, C# and shader compilation, Play Mode and builds were not run.',
+              'Detailed results are in the JSON/TXT files next to this summary.', '']
+    (output / 'checks.md').write_text('\n'.join(lines), encoding='utf-8')
     print(f"{'PASS' if passed else 'FAIL'} {sum(r['status'] == 'PASS' for r in results)}/{len(results)} checks; reports: {output}")
     return 0 if passed else 1
 
