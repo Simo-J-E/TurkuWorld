@@ -64,3 +64,7 @@ Original C#, Python, shader code and authored procedural assets use the MIT
 licence in `LICENSE-CODE.txt`. It does not replace OSM, elevation, font, texture
 or dependency licences. Unity and its packages are installed separately under
 their own terms; editor binaries and Asset Store assets are not bundled.
+
+## Appro-Peli environment import
+
+Updated map geometry and authored classroom/Mirage interior geometry from SIMER-LABS/Appro-Peli, commit 8308e652e6a80965e9ba912fc4f40338e7ce0353. No gameplay, characters or audio imported.

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using CosineKitty;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
 namespace TurkuWorld
@@ -96,14 +95,6 @@ namespace TurkuWorld
             double now = Time.realtimeSinceStartupAsDouble;
             double elapsed = Math.Min(1,Math.Max(0,now-lastTick)); lastTick = now;
             CurrentUtc = useSystemUtc ? DateTime.UtcNow : CurrentUtc.AddSeconds(elapsed*timeScale);
-            if (Application.isPlaying)
-            {
-                var k = Keyboard.current;
-                if (k?.nKey.wasPressedThisFrame == true) PreviewDayOrNight();
-                if (k?.f2Key.wasPressedThisFrame == true) { useSystemUtc = true; ResetClock(); nextSkyTick = 0; }
-                if (k?.rightBracketKey.wasPressedThisFrame == true) SetRate(timeScale < 60 ? 60 : 600);
-                if (k?.leftBracketKey.wasPressedThisFrame == true) SetRate(timeScale > 60 ? 60 : 1);
-            }
             if (now >= nextSkyTick) { UpdateSky(); nextSkyTick = now + .2; }
             if (now >= nextLampTick) { UpdateLamps(false); nextLampTick = now + .3; }
         }

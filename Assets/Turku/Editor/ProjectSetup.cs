@@ -115,8 +115,6 @@ namespace TurkuWorld.Editor
             FramePlace(new Vector3(-15, 7, 632), 17);
             var lighting = Object.FindFirstObjectByType<TurkuLighting>();
             if (lighting) lighting.PreviewClubEvening();
-            var nightlife = Object.FindFirstObjectByType<MarilynNightlife>();
-            if (nightlife) nightlife.RefreshImmediate();
             SceneView.RepaintAll();
         }
 
@@ -187,7 +185,7 @@ namespace TurkuWorld.Editor
             AssetDatabase.SaveAssets();
         }
 
-        [MenuItem("Turku/Open playable world")]
+        [MenuItem("Turku/Open city map")]
         static void OpenWorld()
         {
             try { EnsurePipeline(); }
@@ -221,9 +219,7 @@ namespace TurkuWorld.Editor
                     if (!mat || !mat.shader || !mat.shader.isSupported) { Debug.LogError("Missing/unsupported material: " + t.name, t); errors++; }
             }
             Physics.SyncTransforms();
-            var player = Object.FindFirstObjectByType<ExplorerController>();
-            if (!player || !Physics.Raycast(player.transform.position + Vector3.up * 2, Vector3.down, 12)) { Debug.LogError("No ground below player spawn"); errors++; }
-            Debug.Log("Turku reference/collision validation completed. Errors: " + errors + ". Walk and bridge traversal still require Play Mode.");
+            Debug.Log("Turku reference/collision validation completed. Errors: " + errors + ". Static environment validation.");
         }
 
         // Optional automated invocation with an installed and licensed editor:

@@ -15,7 +15,7 @@ CHECKS = [
     ('validate_market_arcades.py', 'market-arcade-validation.json'),
     ('validate_landmarks.py', 'landmark-validation.json'),
     ('validate_tori.py', 'tori-validation.json'),
-    ('validate_student_character.py', 'student-validation.json'),
+    ('validate_map_only.py', 'map-only-validation.json'),
     ('validate_streets.py', 'street-validation.json'),
     ('validate_nightlife.py', 'nightlife-validation.json'),
     ('validate_building_details.py', 'building-details-validation.json'),
