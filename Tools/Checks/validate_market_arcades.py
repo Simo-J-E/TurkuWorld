@@ -90,10 +90,6 @@ for x in np.linspace(minx,maxx,25):
   check(not any(cent['base_y']+.2<y<cent['soffit_y']-.10 for y in ys),'Arcade passage blocked below soffit')
 check(clear_samples>5,'No measurable covered walkway clearance');checks['centrium_roof_samples']=roof_samples;checks['clear_arcade_samples']=clear_samples;checks['columns_with_saved_caps']=samples;checks['centrium_storefront_m']=sum(f['length_m'] for f in cent['frontages'])
 check(checks['centrium_storefront_m']>35,'Retail frontage still too small')
-script=(ROOT/'Assets/Turku/Scripts/ExplorerController.cs').read_text();check('sprintSpeed = 35f' in script and '  sprintSpeed: 35\n' in scene,'Shift speed mismatch between source and scene');check('rightShiftKey' in script and 'leftShiftKey' in script,'Both Shift keys required');check('body.Move(step)' in script and 'Mathf.CeilToInt(displacement.magnitude / maxStep)' in script,'High speed movement is not substepped')
-for dt in [1/240,1/60,1/20,.1,.5]:
- d=np.linalg.norm([35*min(dt,.05),45*min(dt,.05)]);count=max(1,np.ceil(d/.25));check(d/count<=.2500001,'Substep bound violated')
-checks['player_configuration']='35 m/s, both Shift keys, <=0.25 m movement steps; runtime NOT tested'
 soffit_samples=0
 for r in data['arcade_audit']['soffits']:
  v0,i0=assets['Detail041_Arcade_support_'+r['source'].replace('/','_')]

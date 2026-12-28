@@ -199,7 +199,7 @@ for b in json.loads((ROOT/'Assets/Turku/Data/building-estimates.json').read_text
     check(b['wall_top_m']>=b['base']+b['min_height']-.001,'Roof pushes wall below minimum height '+key)
 stats['roof_height_bounds']='Total heights include roof; checked against saved meshes'
 
-check('m_SlopeLimit: 48' in scene and 'm_Height: 1.8' in scene,'Player proportions/configuration missing')
+check('CharacterController:' not in scene, 'Map must not contain a player controller')
 object_names={i:re.search(r'^  m_Name: (.+)$',b,re.M)[1].strip('"') for i,b in re.findall(r'^--- !u!1 &(\d+)\n(.*?)(?=^--- !u!|\Z)',scene,re.M|re.S)}
 building_lods=0;detail_lods=0
 for body in re.findall(r'^--- !u!205 &\d+\n(.*?)(?=^--- !u!|\Z)',scene,re.M|re.S):

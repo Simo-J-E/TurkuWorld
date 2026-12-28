@@ -4176,7 +4176,7 @@
         "length_m": 31.155394325679076
       }
     ],
-    "store_name": "K-Supermarket Centrum",
+    "store_name": "Suuuupmarket",
     "basis": "OSM footprint + Google Street View July 2026; facade heights, pier positions and cladding divisions estimated"
   },
   "arcade_audit": {
@@ -26808,8 +26808,8 @@
       "path": "Assets/Turku/Meshes/Detail041_Centrum_shopfront_and_cladding.asset",
       "collision": false,
       "guid": "f9fc6187b9a2b50b2969573af47d6599",
-      "triangles": 6976,
-      "vertices": 13910,
+      "triangles": 6940,
+      "vertices": 13838,
       "bounds": [
         [
           -24.147615432739258,
@@ -26822,7 +26822,7 @@
           707.7127685546875
         ]
       ],
-      "sha256": "b8df43fa9c6a3335cde73d664c635e1f903563e44638910dd1adbae9c19b279f"
+      "sha256": "3ab1fcbc92a5cb751d574b02d0f9a2f974c46f70793c803b9b809e694cd52365"
     },
     {
       "path": "Assets/Turku/Meshes/Detail041_Arcade_support_way_987605561.asset",

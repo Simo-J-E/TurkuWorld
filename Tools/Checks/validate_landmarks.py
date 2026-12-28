@@ -143,12 +143,6 @@ for p in bank['landings']:
  points.append([p['x'],p['z']])
 check(max_error<.002,'Bank heights do not match saved ground');checks['safe_bank_samples']=len(points);checks['maximum_bank_height_error_m']=max_error
 check(hashlib.sha256((DATA/'shore-recovery.json').read_bytes()).hexdigest()==r['shore_recovery']['data_sha256'],'Shore data hash mismatch')
-script=(ROOT/'Assets/Turku/Scripts/ExplorerController.cs').read_text();recovery=(ROOT/'Assets/Turku/Scripts/ShoreRecovery.cs').read_text()
-check('keyboard?.spaceKey.isPressed == true' in script and 'spaceKey.wasPressedThisFrame' not in script,'Hold-to-repeat jump not configured')
-check('TryFindLanding(transform.position, body' in script and 'Teleport(shore)' in script,'Shore recovery not wired into walking')
-check('Array.Sort(distances, order)' in recovery and 'Physics.CheckCapsule' in recovery and 'Physics.Raycast' in recovery,'Nearest clear bank selection checks missing')
-shore_guid=re.search(r'^guid: (\w+)',(DATA/'shore-recovery.json.meta').read_text(),re.M)[1];check('shoreData: {fileID: 4900000, guid: '+shore_guid in scene,'Shore data is not saved in scene')
-checks['input_and_recovery']='Static wiring only; hold jump, nearest clear bank; Unity Play Mode not run'
 removed=np.array(r['trees_removed_from_landmarks'])
 if len(removed):
  tree=STRtree([Point(p).buffer(.64) for p in removed[:,[0,2]]]);hits=0

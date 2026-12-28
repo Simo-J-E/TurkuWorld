@@ -5565,7 +5565,7 @@
       {
         "path": "Assets/Turku/Meshes/Detail042_Real_storefronts_2_6.asset",
         "before_sha256": "4d70c4efe55e3d268fc57208112a32dcca1b6b4d94e6aaf7539e760472f49051",
-        "after_sha256": "356f6a47b6ac6c5138a79771d657148881ce3f4896ae6534560a27c6197518ae",
+        "after_sha256": "e4498d910f91a96daa5039844152915026ce9d9747572fcc38eea4fb9b313125",
         "removed_triangles": 2548
       },
       {
@@ -5578,7 +5578,7 @@
       {
         "path": "Assets/Turku/Meshes/Detail042_Real_storefronts_1_5.asset",
         "before_sha256": "ab90b5215875698ff936389bb4a82d9c2dda77b9902e3077fe9ff1ea12de28df",
-        "after_sha256": "59442a3481127855eb7d6aa3d62339c554fd7fd28b0e02940158720db9792d0f",
+        "after_sha256": "3965731de4a573fe340ee636dcb56ab966e5f9216c70a65fab25b871047047dd",
         "removed_triangles": 4142
       }
     ]
@@ -5624,8 +5624,8 @@
       "path": "Assets/Turku/Meshes/Detail043_Abo_Svenska_Teater_facade.asset",
       "collision": false,
       "guid": "8b4ab96828ae301ad7c38b8982bb9445",
-      "triangles": 6648,
-      "vertices": 14692,
+      "triangles": 6218,
+      "vertices": 13420,
       "bounds": [
         [
           160.43154907226562,
@@ -5638,7 +5638,7 @@
           797.2568359375
         ]
       ],
-      "sha256": "d95058ed3ce366f596ad712955a9be63b33075d4b452d2e9dd5eb73e488ad438"
+      "sha256": "99406d37ef8a12a6910120d019315e45d0d6c490a5b62eb0ca5a0f9fb27a1be4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail043_Hansa_historic_Aurakatu10_shell.asset",
@@ -5664,8 +5664,8 @@
       "path": "Assets/Turku/Meshes/Detail043_Hansa_historic_Aurakatu10_facade.asset",
       "collision": false,
       "guid": "a027946b786127acd275343098de9d86",
-      "triangles": 1548,
-      "vertices": 3428,
+      "triangles": 1782,
+      "vertices": 4122,
       "bounds": [
         [
           153.14608764648438,
@@ -5674,11 +5674,11 @@
         ],
         [
           168.49273681640625,
-          21.979738235473633,
+          21.863908767700195,
           822.5744018554688
         ]
       ],
-      "sha256": "7137cf973ee5af81ab103c6432abc4cb5670cc6759e3334bd22e2c293edbd950"
+      "sha256": "1748e04d8288d9c7959b2cdc63dda022a1067331e98f88841be2288ccbe1c7d1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail043_Hansa_glazed_entrance_shell.asset",
@@ -5704,8 +5704,8 @@
       "path": "Assets/Turku/Meshes/Detail043_Hansa_glazed_entrance_facade.asset",
       "collision": false,
       "guid": "66a0d88d8e3bb5d83cc158cd052c75c6",
-      "triangles": 524,
-      "vertices": 1376,
+      "triangles": 758,
+      "vertices": 2070,
       "bounds": [
         [
           167.462158203125,
@@ -5718,7 +5718,7 @@
           800.8818359375
         ]
       ],
-      "sha256": "f2f6aef7d375a4bfaf80c47fd576c45faa1574707dc6362154545d6dde0c2baa"
+      "sha256": "257d5c150aea3c3e315c819186daccc20ebd2dc553b81c9b88caadce7c605798"
     },
     {
       "path": "Assets/Turku/Meshes/Detail043_Kultatalo_shell.asset",
@@ -5744,8 +5744,8 @@
       "path": "Assets/Turku/Meshes/Detail043_Kultatalo_facade.asset",
       "collision": false,
       "guid": "690b5926563fe7c3f811d5b136fc786f",
-      "triangles": 8518,
-      "vertices": 18456,
+      "triangles": 8340,
+      "vertices": 17990,
       "bounds": [
         [
           89.13883972167969,
@@ -5754,11 +5754,11 @@
         ],
         [
           153.5691680908203,
-          32.06950759887695,
+          31.853147506713867,
           849.1494140625
         ]
       ],
-      "sha256": "634f7c6dde08ee2948b0991c743c72994bddce94ec12b8af0771f2217ab517aa"
+      "sha256": "5eafd341b93a76150092dca13b526e0f97569ff17bffe1572d1ae09ced5f431d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail043_Teraksenkulma_shell.asset",
@@ -5784,8 +5784,8 @@
       "path": "Assets/Turku/Meshes/Detail043_Teraksenkulma_facade.asset",
       "collision": false,
       "guid": "5e4ff6090aa450aa22fedaae1bdfb032",
-      "triangles": 4776,
-      "vertices": 10132,
+      "triangles": 4298,
+      "vertices": 8736,
       "bounds": [
         [
           105.97216796875,
@@ -5798,7 +5798,7 @@
           873.40380859375
         ]
       ],
-      "sha256": "642de16110121bc42757c7bb108f738fcc36948d042775617c78067d34af63e2"
+      "sha256": "01bfa2e6898ce277dc0efa70567186c644acdc2b145f60951f7b2315a505bdd5"
     },
     {
       "path": "Assets/Turku/Meshes/Detail043_KOP_kolmio_shell.asset",
@@ -5824,8 +5824,8 @@
       "path": "Assets/Turku/Meshes/Detail043_KOP_kolmio_facade.asset",
       "collision": false,
       "guid": "728d404c65516f1a24e6b81c6a622b4f",
-      "triangles": 18660,
-      "vertices": 42400,
+      "triangles": 19204,
+      "vertices": 44092,
       "bounds": [
         [
           164.44308471679688,
@@ -5838,7 +5838,7 @@
           746.8023681640625
         ]
       ],
-      "sha256": "d4432f2b18f373f735d0b8cbeae62a4a8b10ac750c28b6d1fe14d4df74c01010"
+      "sha256": "002efd0f6f0cfdb6a4effcebf52767ddd7b808d22524492b66946e9770fcff61"
     },
     {
       "path": "Assets/Turku/Meshes/Detail043_Affarscentrum_Forum_corner_shell.asset",

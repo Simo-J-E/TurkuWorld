@@ -11376,8 +11376,8 @@
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5263324813.asset",
       "collision": false,
       "guid": "80f9917a01b7fcff6c47aaaf72f40859",
-      "triangles": 1066,
-      "vertices": 3086,
+      "triangles": 1214,
+      "vertices": 3516,
       "bounds": [
         [
           1912.33056640625,
@@ -11390,14 +11390,14 @@
           329.647705078125
         ]
       ],
-      "sha256": "03f65fb36026216f079d44259f609a939fc5da840c13efd96eaceb9a58f62ea6"
+      "sha256": "d662f15b5738770f0ebb9220ff580e690a9374b4afa7e6127ea1150e6ed025a1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_260274293.asset",
       "collision": false,
       "guid": "cc27b32b83e380f69d1076e4e4bdd3ed",
-      "triangles": 972,
-      "vertices": 2786,
+      "triangles": 1120,
+      "vertices": 3224,
       "bounds": [
         [
           560.0454711914062,
@@ -11410,14 +11410,14 @@
           277.4490966796875
         ]
       ],
-      "sha256": "4deab7cb20acd83d992786bb212b3df73476139b8e7377e0a9f8b52bcce18c7b"
+      "sha256": "4940cc36c4b368cb43c2cddebbd4561f9aa43435ac50e97afdcf13a8b631ad37"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1731086204.asset",
       "collision": false,
       "guid": "62afc1a0461329e960db40e89862031b",
-      "triangles": 856,
-      "vertices": 2332,
+      "triangles": 1004,
+      "vertices": 2766,
       "bounds": [
         [
           307.41876220703125,
@@ -11430,14 +11430,14 @@
           601.0357666015625
         ]
       ],
-      "sha256": "4086affb60b07b6289fa615532bbb5c68ada8ab3c10f8d0617f31411d5b45d18"
+      "sha256": "a03ecc48b9b0a44b33a2612a505fc88b44752104687825a85f9e9d671371129d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2772660337.asset",
       "collision": false,
       "guid": "1c4beedebaf7a6834306adf900f65b6e",
-      "triangles": 1098,
-      "vertices": 3198,
+      "triangles": 1246,
+      "vertices": 3620,
       "bounds": [
         [
           349.0056457519531,
@@ -11450,14 +11450,14 @@
           451.42193603515625
         ]
       ],
-      "sha256": "0e5436705d2eb34c8dff2f85544ddf7bc53787df4b131954391dc7c438635495"
+      "sha256": "7e2fda0244527c470daa6c80d23e21a6ff58eea517460538108bad33079f451d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2779589750.asset",
       "collision": false,
       "guid": "23041106325038daf889734ae9a0d5dd",
-      "triangles": 1146,
-      "vertices": 3338,
+      "triangles": 1294,
+      "vertices": 3776,
       "bounds": [
         [
           330.5410461425781,
@@ -11470,14 +11470,14 @@
           434.7706298828125
         ]
       ],
-      "sha256": "bfadd12ddc37281c8c3fdbce51e16900b452882f0672f40f5589259367c4f7ca"
+      "sha256": "ad3ceb0b893e602918b801e2e8469ba178751faf49726f234a423dd089b8efbd"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_3211250044.asset",
       "collision": false,
       "guid": "ba8be2b9c6cd2877482145cebe2857d2",
-      "triangles": 622,
-      "vertices": 1720,
+      "triangles": 770,
+      "vertices": 2158,
       "bounds": [
         [
           251.72866821289062,
@@ -11490,14 +11490,14 @@
           646.3363037109375
         ]
       ],
-      "sha256": "024c91e4ef96751618a1d85e68b943bf780af7010b3943629e82d05f26c0f0bc"
+      "sha256": "400589505a6ac0ce5372bc147a5c215b64a9775de099bd0b603caa6f25f064e7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_3231677103.asset",
       "collision": false,
       "guid": "f4ee8783abf35e5ae248581a72ba313f",
-      "triangles": 548,
-      "vertices": 1416,
+      "triangles": 696,
+      "vertices": 1854,
       "bounds": [
         [
           -114.27165222167969,
@@ -11510,14 +11510,14 @@
           372.3175354003906
         ]
       ],
-      "sha256": "63cab7c242bc791a0568035bdc0d0bcd2e375c6050668e6a236d25b43a78c2e0"
+      "sha256": "d741910a5f170b52ed55e32e485a0469440548109ad9812b0b217d01f4e5615c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4810358484.asset",
       "collision": false,
       "guid": "e9112c4dc63ff5ff742d810ebb45851a",
-      "triangles": 990,
-      "vertices": 2712,
+      "triangles": 1138,
+      "vertices": 3150,
       "bounds": [
         [
           507.05181884765625,
@@ -11530,14 +11530,14 @@
           316.20611572265625
         ]
       ],
-      "sha256": "a8b1766fb3e7cad1bf24fe833fb7a900b821d9053f1c6666daff76fcfffe294d"
+      "sha256": "e38fd6cde86d7d41591072cda98d07791cd20c68e58a7b656c3b86733b4fac22"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4913763536.asset",
       "collision": false,
       "guid": "4d5357e1dfbe49513be3f523a57ffcb6",
-      "triangles": 866,
-      "vertices": 2330,
+      "triangles": 1014,
+      "vertices": 2774,
       "bounds": [
         [
           189.6349639892578,
@@ -11550,14 +11550,14 @@
           741.7020263671875
         ]
       ],
-      "sha256": "69828f6acf80c9244787e395d53f3e0bde1caace186f306f16c5f10f8feff68b"
+      "sha256": "431f073f44f1b98ac4edd51de3127a0830bbec0b8b9ae25f258e49e37f8c124e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4914603710.asset",
       "collision": false,
       "guid": "87328f7e2aae071fda196fbf2fe3b5a5",
-      "triangles": 898,
-      "vertices": 2556,
+      "triangles": 1046,
+      "vertices": 2994,
       "bounds": [
         [
           141.7667694091797,
@@ -11570,14 +11570,14 @@
           732.5648193359375
         ]
       ],
-      "sha256": "97bbb3d10d959792776296cdfda5a0a66c0be4f341b599bdd9704859d576cef2"
+      "sha256": "29e993d5729a5c2ab182f1de12ff325f4c5b1638629d07d68a51ccc7ac1e3fe1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4928888102.asset",
       "collision": false,
       "guid": "1dac2f3ece5dbf26dc03de2c2eb25e68",
-      "triangles": 888,
-      "vertices": 2552,
+      "triangles": 1036,
+      "vertices": 2984,
       "bounds": [
         [
           225.51065063476562,
@@ -11590,14 +11590,14 @@
           754.056640625
         ]
       ],
-      "sha256": "725f3ca91436a2d1045d001c26c72daea8f44df2eec8240a3035f1877b0e0f0d"
+      "sha256": "537fedd1cd33ad5d8308fe380141029ae4538bf5e85d67904a02ff15d24647eb"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4928888104.asset",
       "collision": false,
       "guid": "e48bde21edc585270d0f6cd4ef1bc198",
-      "triangles": 748,
-      "vertices": 2132,
+      "triangles": 896,
+      "vertices": 2570,
       "bounds": [
         [
           257.2125244140625,
@@ -11610,14 +11610,14 @@
           708.5864868164062
         ]
       ],
-      "sha256": "148c231bf214458b062f2de0679dec2c2d037d1ea5f75d52fdd421714e9898d7"
+      "sha256": "0671ff2c4e37ee27d045fcde35e73b24fa9412226c890c5147056b0caebdd766"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5081708633.asset",
       "collision": false,
       "guid": "b1be95ea1d096cc40065584a03f8802e",
-      "triangles": 1132,
-      "vertices": 3168,
+      "triangles": 1280,
+      "vertices": 3600,
       "bounds": [
         [
           219.05718994140625,
@@ -11630,14 +11630,14 @@
           723.0912475585938
         ]
       ],
-      "sha256": "c077ca1e75eaf2876e7fad2da0d3502a5218c10559a37b91d4da622631ffbd11"
+      "sha256": "eeac34177fcb620e8cb1aa3963482556245b289d9533c6e41f1310f58f49c220"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5161590700.asset",
       "collision": false,
       "guid": "3bf3de0f834f47b44261bb35cc7de764",
-      "triangles": 314,
-      "vertices": 804,
+      "triangles": 462,
+      "vertices": 1242,
       "bounds": [
         [
           158.17034912109375,
@@ -11650,14 +11650,14 @@
           560.6444702148438
         ]
       ],
-      "sha256": "30ff4716af8256ad8b80968f6bf6b77dc01ad35ab715da871eb08f4366a46382"
+      "sha256": "8e2b280a9382bf3d20b03b46ef171a7551e0f1a3f7628fff45022db0957fb57e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5231435675.asset",
       "collision": false,
       "guid": "acd451540f282f913057a0fde77a5154",
-      "triangles": 884,
-      "vertices": 2548,
+      "triangles": 1032,
+      "vertices": 2986,
       "bounds": [
         [
           253.7191925048828,
@@ -11670,14 +11670,14 @@
           681.7098388671875
         ]
       ],
-      "sha256": "30a5bfb55a68b90b4f81ed04c8bb9d72d25432df244ea50af5f6d7ee58928775"
+      "sha256": "4366e82e7fbd040bbc55b132026aa530fcd832cd61e9594dd9581d5b896c1d10"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5922375477.asset",
       "collision": false,
       "guid": "e5dfce4be9d7351edf8a72eb996fec1a",
-      "triangles": 612,
-      "vertices": 1714,
+      "triangles": 760,
+      "vertices": 2148,
       "bounds": [
         [
           313.6553039550781,
@@ -11690,14 +11690,14 @@
           628.4446411132812
         ]
       ],
-      "sha256": "c4e04048789eaa786cce7b68e655587b692e2fcdcf6a22482e3a79b925f7c199"
+      "sha256": "3108bba998832a2546df920f2ecbd931215c5a98de709ed5d34674e1b05fbef1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5922382951.asset",
       "collision": false,
       "guid": "0ea5a5edd3fbcd913fd7059a47223e9d",
-      "triangles": 898,
-      "vertices": 2554,
+      "triangles": 1046,
+      "vertices": 2990,
       "bounds": [
         [
           359.4945983886719,
@@ -11710,14 +11710,14 @@
           716.3621215820312
         ]
       ],
-      "sha256": "b1ab06020fde3a70d3a1a77f7ca0f192398b2ec8e7f4ef27a6bcaf8b57817166"
+      "sha256": "7f9633c9a06d500fb07939c77718102248154fa23bc46c2f15eb134da6db7e86"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5922382952.asset",
       "collision": false,
       "guid": "56126f75baf5ecfa8e7a250c5d6a8d0b",
-      "triangles": 758,
-      "vertices": 2136,
+      "triangles": 906,
+      "vertices": 2574,
       "bounds": [
         [
           329.69989013671875,
@@ -11730,14 +11730,14 @@
           696.2112426757812
         ]
       ],
-      "sha256": "8215a4c37cdfdfc08029e49c1a11e677d00726e93ab43db9f7b5cc674026ef53"
+      "sha256": "598898e631e74d9eac7131c0bf990a55df966fb70b5d7cdb783d0d4fbcf4804d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703894.asset",
       "collision": false,
       "guid": "434002dfe4272a11312ccc7a951148d2",
-      "triangles": 904,
-      "vertices": 2442,
+      "triangles": 1052,
+      "vertices": 2878,
       "bounds": [
         [
           214.3048553466797,
@@ -11750,14 +11750,14 @@
           795.9113159179688
         ]
       ],
-      "sha256": "8dc81e0307ee2087397e37155183cbba05663f6bca0bcbef6ddd8df6ff160f10"
+      "sha256": "b7fe006c0f1083bc829dc2182c6d718bca18180e30d8e08dc5b84a72bf076ea1"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703899.asset",
       "collision": false,
       "guid": "eac8ec9041cd92fdda2a8eecfbe9ec3e",
-      "triangles": 730,
-      "vertices": 1920,
+      "triangles": 878,
+      "vertices": 2356,
       "bounds": [
         [
           229.39791870117188,
@@ -11770,14 +11770,14 @@
           777.7630004882812
         ]
       ],
-      "sha256": "c9f97490d9b24a16cc21325210f8c7a5dc973923973e1e1e3e7bef52d8980501"
+      "sha256": "5385185887cba238119db21168ebc5ebea511239b2acca4e68b603a64d848daa"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703900.asset",
       "collision": false,
       "guid": "74f621b2aeb7a42fb34c202e45fb6c59",
-      "triangles": 902,
-      "vertices": 2466,
+      "triangles": 1050,
+      "vertices": 2900,
       "bounds": [
         [
           260.9442138671875,
@@ -11790,14 +11790,14 @@
           799.65576171875
         ]
       ],
-      "sha256": "d456c4eba2673ccfffa26899face131ef3ba0892cf8ba24dc0671ece2d404643"
+      "sha256": "20f84ff666a0ab3cce59f295f3c1e3a180eb2aa72b6a3bc4da80d1b24955eb8c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703901.asset",
       "collision": false,
       "guid": "63dfc19b16b8dc5f8710dba9de991f86",
-      "triangles": 992,
-      "vertices": 2738,
+      "triangles": 1140,
+      "vertices": 3178,
       "bounds": [
         [
           288.83154296875,
@@ -11810,14 +11810,14 @@
           818.4296875
         ]
       ],
-      "sha256": "ded62f80ee607f4f3479f444e6076809e5f9b6f3e45ab3f1552ef1584ddbdc5c"
+      "sha256": "437feb3ff2c80cf3f4148539e9dd3815bc6aab555efdf8b43caa37c80a1754ae"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703902.asset",
       "collision": false,
       "guid": "23c94ecdac6392083bae05d023920002",
-      "triangles": 712,
-      "vertices": 1896,
+      "triangles": 860,
+      "vertices": 2334,
       "bounds": [
         [
           315.5130615234375,
@@ -11830,14 +11830,14 @@
           836.4497680664062
         ]
       ],
-      "sha256": "ac1082e8a74a735140d17509ab396440b6a952f51582205f725020932e98c03d"
+      "sha256": "6dea1e6430d2c51cffcada4fc5dc5751e50dd2ca31a3041fd8de8e3f03e5c27e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703908.asset",
       "collision": false,
       "guid": "4402001e4f4e302227ecc72856f8c9aa",
-      "triangles": 1272,
-      "vertices": 3588,
+      "triangles": 1420,
+      "vertices": 4024,
       "bounds": [
         [
           175.9669189453125,
@@ -11850,14 +11850,14 @@
           793.9180297851562
         ]
       ],
-      "sha256": "ea6b0b8cb50889613d96f6767d2dd24b56c606d9f8a9b0cf5e8fd5d8e7f174cb"
+      "sha256": "9caf96814fb0a286858af68cb1504a3ae9c1e65810a4d5d8813d1f93f0ada80c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_11216155167.asset",
       "collision": false,
       "guid": "d41c5c7e5624ff5bb9e7b88e87cd4106",
-      "triangles": 878,
-      "vertices": 2514,
+      "triangles": 1026,
+      "vertices": 2952,
       "bounds": [
         [
           328.685791015625,
@@ -11870,14 +11870,14 @@
           573.9901733398438
         ]
       ],
-      "sha256": "979566aa47b362fd3407c40085776e4262073275833f631665342df4a6f1920e"
+      "sha256": "75ec1f5b499273b0a8864d7f4978c888b32e5e6c83732d7d81beff4bedb788f6"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2739345259.asset",
       "collision": false,
       "guid": "1695dd98524d1bb00b352e553c29e5bf",
-      "triangles": 848,
-      "vertices": 2448,
+      "triangles": 996,
+      "vertices": 2886,
       "bounds": [
         [
           982.3089599609375,
@@ -11890,14 +11890,14 @@
           854.958740234375
         ]
       ],
-      "sha256": "b6de649e004cabed6bc586f1df231ee472348ddda600cf69c582f53c88c9a5d6"
+      "sha256": "1ee815ab8c820c200860d9bfcf6fb1dbbe900e636c534dbebb494519551fb9bd"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2739345262.asset",
       "collision": false,
       "guid": "30f2159fab45c11bb79394ede06feefa",
-      "triangles": 758,
-      "vertices": 2164,
+      "triangles": 906,
+      "vertices": 2610,
       "bounds": [
         [
           1248.701416015625,
@@ -11910,14 +11910,14 @@
           1030.5294189453125
         ]
       ],
-      "sha256": "215b3213712ba8d806a2d332420e14ff58376c7cd429c7049ce32515edc50b59"
+      "sha256": "bc34fd4540de23d0c4c9e34f578bc805b01e504e759186f3452b6fc838c37208"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_3213400445.asset",
       "collision": false,
       "guid": "f6194b4ce88ce95f8f23d095e0a5149d",
-      "triangles": 1342,
-      "vertices": 3804,
+      "triangles": 1490,
+      "vertices": 4240,
       "bounds": [
         [
           1101.05712890625,
@@ -11930,14 +11930,14 @@
           842.7382202148438
         ]
       ],
-      "sha256": "bf336f8b288d7a41cd6f754776fd7e3bce0aa4419224d3ab751052882ad09dbd"
+      "sha256": "1eccaeb5e553ce5e59e31c07ad4b4504ce9a34eb21fd5c06449a9adbab0b6237"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4766977340.asset",
       "collision": false,
       "guid": "15647abe04566c920ebff3e9b5653641",
-      "triangles": 1008,
-      "vertices": 2924,
+      "triangles": 1156,
+      "vertices": 3362,
       "bounds": [
         [
           1121.0621337890625,
@@ -11950,14 +11950,14 @@
           843.279052734375
         ]
       ],
-      "sha256": "6ea89590c8c51e4267e8641bb7c3ce1486512c34bf561f2501502ba563c32691"
+      "sha256": "3fd3f80dbe6fe1f3d125a3ca6c6703764354d69be096d4551604bcd5a5ccb54a"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5140830768.asset",
       "collision": false,
       "guid": "a93d54329d50a17fa3100f358238fbbc",
-      "triangles": 612,
-      "vertices": 1596,
+      "triangles": 760,
+      "vertices": 2034,
       "bounds": [
         [
           1258.5782470703125,
@@ -11970,14 +11970,14 @@
           1009.867431640625
         ]
       ],
-      "sha256": "68a6db0a5d00ab514d5e9dac9e3a165f3ed864da79c474d30c1d801b97146b58"
+      "sha256": "a4f3d6026581dfa8db66e73a15c731e05d0859afa4a8e799d49ed53f5d8adcbf"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5157434551.asset",
       "collision": false,
       "guid": "f720e88cd215bfb17a52403a9ad3a213",
-      "triangles": 332,
-      "vertices": 842,
+      "triangles": 480,
+      "vertices": 1288,
       "bounds": [
         [
           991.0557250976562,
@@ -11990,14 +11990,14 @@
           833.0567626953125
         ]
       ],
-      "sha256": "2e92a69a14852e49f8082ed94193228c8bfb94cd33430630a32069fd4735835f"
+      "sha256": "f46faeb9e8439a1bdb548b4a1d1e53da5d626ffffab021cfb0d02422f49282ed"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_360213581.asset",
       "collision": false,
       "guid": "1156f05a8fd116435abc9a1dfd1604de",
-      "triangles": 730,
-      "vertices": 2086,
+      "triangles": 878,
+      "vertices": 2524,
       "bounds": [
         [
           1106.9482421875,
@@ -12010,14 +12010,14 @@
           363.6272277832031
         ]
       ],
-      "sha256": "1fbc57e5da9e9406addfabb0db296d9b0d8ba730788cfb2134b79a7b2cd7e3bd"
+      "sha256": "11a97fb634c83b204d075d43be315dee6d97876d99bd1a6310085ccfe503e3b3"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4766965904.asset",
       "collision": false,
       "guid": "53ca8f778fb6dad50955fb2f10553165",
-      "triangles": 954,
-      "vertices": 2762,
+      "triangles": 1102,
+      "vertices": 3198,
       "bounds": [
         [
           1265.0859375,
@@ -12030,14 +12030,14 @@
           592.8501586914062
         ]
       ],
-      "sha256": "c7d5e4fb2a8ad37ba12c9b8d40ad9343a31f39ac8c0ef6608d7d93afc11c64e4"
+      "sha256": "c94bf1c0a7fb7a269bc74f05a4346b80b995b9e358c39bfc8108476f998fdd1a"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4766970155.asset",
       "collision": false,
       "guid": "5d40e793fce1fc5d9935c6a421d04727",
-      "triangles": 980,
-      "vertices": 2708,
+      "triangles": 1128,
+      "vertices": 3142,
       "bounds": [
         [
           1254.6571044921875,
@@ -12050,14 +12050,14 @@
           642.108154296875
         ]
       ],
-      "sha256": "1fb55b0c068f0172861ef029cc0b1b62122b86b398880471007c42e0f4bd67cf"
+      "sha256": "750c2f5a953186afd805e51be6f7eb8f88294791e10a4896cd5be78500e1a521"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5166506003.asset",
       "collision": false,
       "guid": "ce84d664dd0439c1780c523520d03034",
-      "triangles": 1156,
-      "vertices": 3354,
+      "triangles": 1304,
+      "vertices": 3796,
       "bounds": [
         [
           1001.250244140625,
@@ -12070,14 +12070,14 @@
           711.007080078125
         ]
       ],
-      "sha256": "081a9b49d3a70c82deb00b0b0cd276bd4881c852edda7de6fb6568ce824e7cc9"
+      "sha256": "633be63bc3fc93245d48a59cc82e91ede141a013741f14b96add1861d60725fb"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134198.asset",
       "collision": false,
       "guid": "f10c37a65dc86e3ab0fc4b9317a5d626",
-      "triangles": 608,
-      "vertices": 1686,
+      "triangles": 756,
+      "vertices": 2122,
       "bounds": [
         [
           1104.7357177734375,
@@ -12090,14 +12090,14 @@
           284.5277404785156
         ]
       ],
-      "sha256": "d6ee258e4c6117be1b83d34df42a1d3b8a1e0105d60295ad9d97696c165f4fa6"
+      "sha256": "37a4976e2af3c8358ec9e2159769ab79ba9d78f9e6ecb668c64fe5141dafc5a9"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5953794817.asset",
       "collision": false,
       "guid": "2e6748360b577794f27975e34f121651",
-      "triangles": 296,
-      "vertices": 780,
+      "triangles": 444,
+      "vertices": 1218,
       "bounds": [
         [
           1341.986572265625,
@@ -12110,14 +12110,14 @@
           447.156982421875
         ]
       ],
-      "sha256": "b659077a2b593bf8366a727617e6cbf0a04ffcc400bfa6d36489b7e1c02ce4d7"
+      "sha256": "52e5f0c8a712eb585e1e1aeadd7d0b4d1b5367528980b20128affc0f3f6742d4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_6096789766.asset",
       "collision": false,
       "guid": "8e7510bf48509c91fe955f7d7ed7f4ea",
-      "triangles": 978,
-      "vertices": 2698,
+      "triangles": 1126,
+      "vertices": 3140,
       "bounds": [
         [
           977.511962890625,
@@ -12130,14 +12130,14 @@
           540.2232666015625
         ]
       ],
-      "sha256": "4460e657db42a2df85429d1ef99820f6abb30c2605120aa5b078d0cff1e8459f"
+      "sha256": "e57074480f61e0d222292c4e5e81dfa7fa29965e02832249e417acc35abecb0f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_6096789767.asset",
       "collision": false,
       "guid": "5d586cae9e6a8dbd858a7d9ac8c46e8c",
-      "triangles": 874,
-      "vertices": 2518,
+      "triangles": 1022,
+      "vertices": 2956,
       "bounds": [
         [
           985.2077026367188,
@@ -12150,14 +12150,14 @@
           483.951904296875
         ]
       ],
-      "sha256": "5c9e30e3e4035c0f2d61713b81d69fd904d93b7be9d796df176f6715a389ea66"
+      "sha256": "cce7264cae88189b33be415a94307a9a984d719379b4ff0f1bcbadd881c833b2"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4737815545.asset",
       "collision": false,
       "guid": "3ee7945f7b4b5b4314686f8f6dcb08de",
-      "triangles": 516,
-      "vertices": 1396,
+      "triangles": 664,
+      "vertices": 1834,
       "bounds": [
         [
           1587.1080322265625,
@@ -12170,14 +12170,14 @@
           683.1867065429688
         ]
       ],
-      "sha256": "2cbcf8530162f44ee090ec2721154e02a1218d77971f891fe5b61bb4582ae642"
+      "sha256": "2a0cbe3e3a6785124d3ac269b750ab97630d7961d4c85ccec82575948239be8d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4737815546.asset",
       "collision": false,
       "guid": "a20be354b3a9235561954bb163fcf72a",
-      "triangles": 790,
-      "vertices": 2250,
+      "triangles": 938,
+      "vertices": 2688,
       "bounds": [
         [
           1579.6441650390625,
@@ -12190,14 +12190,14 @@
           655.3621215820312
         ]
       ],
-      "sha256": "42d5f682b22079445d54de8a828f1d0812fdb8d047b2f863c8eb3672ee76d7a8"
+      "sha256": "66e315adf936b7d45a31beec23e597499effa2ca8143de871ba660caeddd6c1d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154714.asset",
       "collision": false,
       "guid": "bdeff3346b6df3545e067de116255d81",
-      "triangles": 796,
-      "vertices": 2236,
+      "triangles": 944,
+      "vertices": 2674,
       "bounds": [
         [
           1706.34326171875,
@@ -12210,14 +12210,14 @@
           517.8778686523438
         ]
       ],
-      "sha256": "b9d698ad46095f7ec0d1d593bf0ec86a0153e4b89d70818cea2bb36a1499ade4"
+      "sha256": "f108c5328316b76321869977561f58e07e07ac5975528222dbe58a410d75c7f8"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154715.asset",
       "collision": false,
       "guid": "86803e6801f998025d67b4e48fff67c1",
-      "triangles": 926,
-      "vertices": 2666,
+      "triangles": 1074,
+      "vertices": 3096,
       "bounds": [
         [
           1717.122314453125,
@@ -12230,14 +12230,14 @@
           490.1488037109375
         ]
       ],
-      "sha256": "dbc3f0ed825e17421940bce333fb8e641f5f708574c266edb7ffff5b72615c5f"
+      "sha256": "633aa04c7260d833178dbc62ff58268aa013ec8206b102b9d7b45772399256a4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5953794818.asset",
       "collision": false,
       "guid": "0284192d5d1e864bd58d6b8426dab6b1",
-      "triangles": 590,
-      "vertices": 1640,
+      "triangles": 738,
+      "vertices": 2078,
       "bounds": [
         [
           1406.908203125,
@@ -12250,14 +12250,14 @@
           464.0619201660156
         ]
       ],
-      "sha256": "874c85524780458d99bcaa0b5855e4bc9317a9e1ea89e3fc9c89f791d4e6a878"
+      "sha256": "3b5e8e4b99b2246363377b49df7ac39fa134c3f3aa4bbe5eb08af1279ec5980f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_295348052.asset",
       "collision": false,
       "guid": "c39645554560af0a9d6cd94d0b861517",
-      "triangles": 1098,
-      "vertices": 3028,
+      "triangles": 1246,
+      "vertices": 3454,
       "bounds": [
         [
           702.0652465820312,
@@ -12270,14 +12270,14 @@
           854.6961059570312
         ]
       ],
-      "sha256": "06ca04186471fbdd39fecf51a7a66d31ca00ed812c8ce4f49f3aaebbee0362eb"
+      "sha256": "43e36ecefdfef399718503769fa1a4348be31fb22b375a11f0a2e97a4b04d2cd"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_295348092.asset",
       "collision": false,
       "guid": "791a185637cbdce36870c6bace7b7c68",
-      "triangles": 706,
-      "vertices": 1882,
+      "triangles": 854,
+      "vertices": 2312,
       "bounds": [
         [
           723.662353515625,
@@ -12290,14 +12290,14 @@
           825.0740356445312
         ]
       ],
-      "sha256": "701ac8e6b540b4366d390282ced2a840367763e0905f11ff40f7afc28a4fa3bb"
+      "sha256": "a60166e70d8035485ec98ee1f3691f003234ee1609855bf9d3afcff864c0658d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_344203023.asset",
       "collision": false,
       "guid": "f0f91aa17ccb45852b2c78fcec83332a",
-      "triangles": 944,
-      "vertices": 2736,
+      "triangles": 1092,
+      "vertices": 3174,
       "bounds": [
         [
           541.8052368164062,
@@ -12310,14 +12310,14 @@
           1010.6763305664062
         ]
       ],
-      "sha256": "73c4139f87cb0dd61bd1fdd26b46a7513d30c505e7c239053f192ec8ac773abf"
+      "sha256": "b1aea474169d218656af1d3af805c499a9276bf41a13ba8017c45bcfac9c0457"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1497527152.asset",
       "collision": false,
       "guid": "1d7b00854f0dbd08529322ea503e8c1b",
-      "triangles": 712,
-      "vertices": 1874,
+      "triangles": 860,
+      "vertices": 2312,
       "bounds": [
         [
           746.151611328125,
@@ -12330,14 +12330,14 @@
           850.7384643554688
         ]
       ],
-      "sha256": "b602ec787300ebbc94d3fde51cd390bcea5184c2816f5c9a2aeadd7ebf187360"
+      "sha256": "25d98b3a64c80ec60777b1f12d23510c046db3668e3c674d9f1f5297d2f702fe"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1497527164.asset",
       "collision": false,
       "guid": "55af3f4bd3870c8b8dbde7c8d536d6b0",
-      "triangles": 854,
-      "vertices": 2414,
+      "triangles": 1002,
+      "vertices": 2860,
       "bounds": [
         [
           724.146240234375,
@@ -12350,14 +12350,14 @@
           877.3949584960938
         ]
       ],
-      "sha256": "390e9a979fee87f7d087e0f04e3ec88d0b94d902c1737b2adec11261ebf49c52"
+      "sha256": "592374c7177e9a701a54c8cc01ee35f65bd67ffd527120f94884fa712b2dcc30"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5049378275.asset",
       "collision": false,
       "guid": "a5262db3ccea4550486e0c5dd7f261ed",
-      "triangles": 684,
-      "vertices": 1824,
+      "triangles": 832,
+      "vertices": 2262,
       "bounds": [
         [
           507.8948059082031,
@@ -12370,14 +12370,14 @@
           959.8297119140625
         ]
       ],
-      "sha256": "b76319f84fe619309023d4455e03bf67a44e768a7668d35b744f4fa1a82a3746"
+      "sha256": "d08b30341872ea96e218c02decae72a8176f3843734087fa141154049a6a77a2"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5121993443.asset",
       "collision": false,
       "guid": "d0871e05ade59b3706411a59de44921b",
-      "triangles": 566,
-      "vertices": 1462,
+      "triangles": 714,
+      "vertices": 1900,
       "bounds": [
         [
           555.06787109375,
@@ -12390,19 +12390,19 @@
           989.0825805664062
         ]
       ],
-      "sha256": "6469ae1c84e83204ccbf8fe374b07ced8b266e84d33ddd20b36689aa145561cc"
+      "sha256": "7db4e0a491fd68c8125e9cb77690be51b7492399a77a7d087836f57fc78194fd"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154709.asset",
       "collision": false,
       "guid": "5e7a8064fd8b7508832585cd00e6a4ce",
-      "triangles": 740,
-      "vertices": 2112,
+      "triangles": 888,
+      "vertices": 2550,
       "bounds": [
         [
           1617.203857421875,
           19.69487762451172,
-          201.26858520507812
+          201.26760864257812
         ],
         [
           1617.745849609375,
@@ -12410,14 +12410,14 @@
           201.36322021484375
         ]
       ],
-      "sha256": "0e049ebdb93e34c51ead73bd5754fa685ca50fe4125690ee80783faa20dbf21a"
+      "sha256": "20ade91417300073ea94d503cf70a47f547d5f703e98b3e1ede75c9612652b48"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863736.asset",
       "collision": false,
       "guid": "a59aa4d5568056273668ea945df9e3ef",
-      "triangles": 1346,
-      "vertices": 3818,
+      "triangles": 1494,
+      "vertices": 4254,
       "bounds": [
         [
           1602.8524169921875,
@@ -12427,22 +12427,22 @@
         [
           1606.4085693359375,
           31.409175872802734,
-          865.7157592773438
+          865.7168579101562
         ]
       ],
-      "sha256": "573eb896fd31cd6f287a0863a22a3baba9f6b4ba7bf2b55bb50629411be239d1"
+      "sha256": "2a018ce151d16b1c54f4d0a6680f4f33a36ccba635f3535d3f082df84c71b2f4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863737.asset",
       "collision": false,
       "guid": "43b3ecd5843be166ae45a513b6b0fd74",
-      "triangles": 970,
-      "vertices": 2686,
+      "triangles": 1118,
+      "vertices": 3124,
       "bounds": [
         [
           1593.7298583984375,
           29.033397674560547,
-          880.6805419921875
+          880.6795043945312
         ],
         [
           1597.2860107421875,
@@ -12450,19 +12450,19 @@
           882.489990234375
         ]
       ],
-      "sha256": "4fb1b38c3a8bc097f3cb125a14a92f7b0c7b34cfcf250fb5731b1007a3029adf"
+      "sha256": "6714aa5df477febe8afcb201c37d2a146ff3f2d08475d3101f3bd87dca300d6c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863738.asset",
       "collision": false,
       "guid": "1d3105e2bca76a5a4f9ef82f5b2c4e62",
-      "triangles": 1160,
-      "vertices": 3256,
+      "triangles": 1308,
+      "vertices": 3694,
       "bounds": [
         [
           1576.6593017578125,
           28.995851516723633,
-          881.5245971679688
+          881.5236206054688
         ],
         [
           1580.211669921875,
@@ -12470,14 +12470,14 @@
           883.6284790039062
         ]
       ],
-      "sha256": "6c7b5aa8f10f94e21ca495f1ddf7ef1a16ce44088e2a07d5f51aaf58aec0c7f2"
+      "sha256": "5080e18f85ca6b0c89038f9dadf6c3b0f1155d642b8ec806d78341d7a3d886da"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863739.asset",
       "collision": false,
       "guid": "c0c5c119a653a0f9b3db1b920ec521e3",
-      "triangles": 1250,
-      "vertices": 3530,
+      "triangles": 1398,
+      "vertices": 3964,
       "bounds": [
         [
           1580.305419921875,
@@ -12487,22 +12487,22 @@
         [
           1583.85595703125,
           31.38352394104004,
-          866.622802734375
+          866.623779296875
         ]
       ],
-      "sha256": "1f39045b958c2cb794564d9d2936ba1eb4435a9719adedbcbb3f2094ee3e0127"
+      "sha256": "98d77447baabc50c96d199fc39ff88065d7abd5aa9136a49825b8577f05cca38"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863740.asset",
       "collision": false,
       "guid": "6ccea076ff7f92770dd26098edc36ec0",
-      "triangles": 1254,
-      "vertices": 3542,
+      "triangles": 1402,
+      "vertices": 3980,
       "bounds": [
         [
           1534.0787353515625,
           28.474754333496094,
-          883.520751953125
+          883.5196533203125
         ],
         [
           1537.635009765625,
@@ -12510,14 +12510,14 @@
           885.3701782226562
         ]
       ],
-      "sha256": "f5ad51d0c04fa1a85260d87aeebd174d11c7867893b05200201528c67e41cf59"
+      "sha256": "3ae9f58d29f1b30abfa2a57c665f9465f37e29ccb31a760e0afe748d96f19738"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863741.asset",
       "collision": false,
       "guid": "d71b3ee8be5220caa717044e53fa8f7f",
-      "triangles": 1114,
-      "vertices": 3122,
+      "triangles": 1262,
+      "vertices": 3560,
       "bounds": [
         [
           1524.080322265625,
@@ -12527,17 +12527,17 @@
         [
           1529.1014404296875,
           30.349445343017578,
-          868.9684448242188
+          868.9695434570312
         ]
       ],
-      "sha256": "00690404c60eeda110a09d6f0527d4cfe17eb57ccc3c7a35e62dc71e83dd93c7"
+      "sha256": "a48e66b80cf09204b3612a7f98607b89531302dc83b4faf3dc2dd1071da7cdc5"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863742.asset",
       "collision": false,
       "guid": "7ae2fc6f4bbd1fa1cf299d1b317f3147",
-      "triangles": 988,
-      "vertices": 2710,
+      "triangles": 1136,
+      "vertices": 3148,
       "bounds": [
         [
           1546.3642578125,
@@ -12547,22 +12547,22 @@
         [
           1549.9205322265625,
           31.150781631469727,
-          868.1590576171875
+          868.16015625
         ]
       ],
-      "sha256": "72e83642b7b75b1d87be0aa8fa5d18cb7056e08323a0c4fe5000b6ce2aa9f176"
+      "sha256": "1eb82ad17a755b8dc18e4783ac66605736cdc1f047edea7ecd5297be62127a62"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_12880863743.asset",
       "collision": false,
       "guid": "88be28b8908e741b4d4e17f30acb0696",
-      "triangles": 978,
-      "vertices": 2706,
+      "triangles": 1126,
+      "vertices": 3144,
       "bounds": [
         [
           1511.983154296875,
           27.689815521240234,
-          884.4710693359375
+          884.4700317382812
         ],
         [
           1515.5391845703125,
@@ -12570,14 +12570,14 @@
           886.6195678710938
         ]
       ],
-      "sha256": "3e8027c8cb2f835ec332b1cbaad963a528e6316bb22149b5dd17a1ba84d586c2"
+      "sha256": "e41af94dc36a2a114b4db957de9b07e0d80d7b48213404473a6c3e174f8381e6"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703891.asset",
       "collision": false,
       "guid": "62db2098a40b3cb54740b100a548e3be",
-      "triangles": 894,
-      "vertices": 2430,
+      "triangles": 1042,
+      "vertices": 2860,
       "bounds": [
         [
           140.73439025878906,
@@ -12590,14 +12590,14 @@
           878.45458984375
         ]
       ],
-      "sha256": "7a30a82ba8b1fd1a322d772e729c97a35342dbb25881edb697be2cb5ada2a7ca"
+      "sha256": "962485df1126e17d40f25357f98d1efb7e250a6e9774cfa9bf4b34ec2cee86da"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703892.asset",
       "collision": false,
       "guid": "27a19c4e63ae5f987a1442646c814bbe",
-      "triangles": 1030,
-      "vertices": 2850,
+      "triangles": 1178,
+      "vertices": 3292,
       "bounds": [
         [
           165.33529663085938,
@@ -12610,14 +12610,14 @@
           843.1041870117188
         ]
       ],
-      "sha256": "be765ddfba1c34fb4d0e21898620c123a566622077c6b1865cc526eb95bc1cc8"
+      "sha256": "2181f344515df5ea71af5b4141338d2646d51815bf974c6d73a2e5a5638ff94a"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703893.asset",
       "collision": false,
       "guid": "396bb6c612d6d3148cec19b21dbc66da",
-      "triangles": 1170,
-      "vertices": 3274,
+      "triangles": 1318,
+      "vertices": 3712,
       "bounds": [
         [
           194.64056396484375,
@@ -12630,14 +12630,14 @@
           805.9696044921875
         ]
       ],
-      "sha256": "2cfc168388e538277cdf2754ee561b9c431bc657f45137c44cc0a5115112f0ce"
+      "sha256": "361ed80acb358d21d9570e045b8530a05ce910e8fef8eb00e30b33b3fe4a632d"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703895.asset",
       "collision": false,
       "guid": "df6091ceef1025d51838f7196f3fdc99",
-      "triangles": 1076,
-      "vertices": 2986,
+      "triangles": 1224,
+      "vertices": 3424,
       "bounds": [
         [
           238.65806579589844,
@@ -12650,14 +12650,14 @@
           812.1618041992188
         ]
       ],
-      "sha256": "90bb7f2008a4b4d8845818381fca82149d257346ae86b9820830902a3e0c5d00"
+      "sha256": "3a33cb607ff3aadcbd014ec331ae351ffe090b5080b41b45258f326ce29ec2bc"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703896.asset",
       "collision": false,
       "guid": "55633f65dea6bf31daae21007842fd24",
-      "triangles": 886,
-      "vertices": 2418,
+      "triangles": 1034,
+      "vertices": 2856,
       "bounds": [
         [
           303.36676025390625,
@@ -12670,14 +12670,14 @@
           856.8351440429688
         ]
       ],
-      "sha256": "40d93aa0ce3c5337806f219ff214674e09e533a0e62a8590e758509e14002478"
+      "sha256": "573dad0afc2f7c08c42c4b17ede22d6ec25299fdc708342f1ed507c36223ae63"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703897.asset",
       "collision": false,
       "guid": "24799d83dd9eb77ddaeabac9088a2b28",
-      "triangles": 1154,
-      "vertices": 3342,
+      "triangles": 1302,
+      "vertices": 3788,
       "bounds": [
         [
           377.1524963378906,
@@ -12690,14 +12690,14 @@
           895.7410888671875
         ]
       ],
-      "sha256": "b67cc66821c79d3bd420157abb6cf1070c0e773a2b0119a4afe0afc89f1c8cfe"
+      "sha256": "dbf4eb19a1d28b9862bbfb8a7dd34066e1c8979970c27f54f4e1720817dbedde"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703898.asset",
       "collision": false,
       "guid": "99c406f4899c1cae985b64acad3e7d28",
-      "triangles": 1058,
-      "vertices": 3050,
+      "triangles": 1206,
+      "vertices": 3480,
       "bounds": [
         [
           424.26104736328125,
@@ -12710,14 +12710,14 @@
           927.6397094726562
         ]
       ],
-      "sha256": "e7bcfc4e6795bb14859a33ff73731111e37f1f46cad0c1d35fb8cabd3ee047ab"
+      "sha256": "31054996cc1858fa8517e7b8e8f0788f51c4f840bf48fd681582b6df0e833344"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703903.asset",
       "collision": false,
       "guid": "ec387edc963c74f6402fec4be1bda031",
-      "triangles": 1166,
-      "vertices": 3260,
+      "triangles": 1314,
+      "vertices": 3700,
       "bounds": [
         [
           265.8332824707031,
@@ -12730,14 +12730,14 @@
           830.671875
         ]
       ],
-      "sha256": "122e092d1e26b3471156ae841177b6d7a54e2465cdfbeab55b9a543352ba8a70"
+      "sha256": "c61055e29caac2caf0b87f04282f634a3dd310f56b77371d094d137f0eacfb8c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703904.asset",
       "collision": false,
       "guid": "bcf7b302e3240c346e7655e8e61b861b",
-      "triangles": 980,
-      "vertices": 2828,
+      "triangles": 1128,
+      "vertices": 3266,
       "bounds": [
         [
           385.69049072265625,
@@ -12750,14 +12750,14 @@
           883.5166015625
         ]
       ],
-      "sha256": "64ede44741c0121605c4d36b55a1cd93ce931e84dd31c9978d02156e1fb95227"
+      "sha256": "f67e5569e658d849df8c260d31a776833e239e892fa7d90089a155630019cdd7"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703905.asset",
       "collision": false,
       "guid": "9736d87ff8ee4e76c77c7989567ff9c7",
-      "triangles": 884,
-      "vertices": 2540,
+      "triangles": 1032,
+      "vertices": 2978,
       "bounds": [
         [
           438.73663330078125,
@@ -12770,14 +12770,14 @@
           910.1193237304688
         ]
       ],
-      "sha256": "9ffa14cce1dcb6dc8952a538fcd4ae096de75627d848e5f62fd4bca82c1c90e3"
+      "sha256": "ff723ab5ae9c815e9c3a47e5fe0e1241e6f42fbd09584d11c6dd8ed39999e158"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703906.asset",
       "collision": false,
       "guid": "53c03969e31434234033ffd0643a5e9b",
-      "triangles": 996,
-      "vertices": 2750,
+      "triangles": 1144,
+      "vertices": 3182,
       "bounds": [
         [
           126.50630187988281,
@@ -12790,14 +12790,14 @@
           863.9556274414062
         ]
       ],
-      "sha256": "ae9047f1eb080b894b6fcc1fff2d77bd0198ce3e393aeae75506461b19b14e8b"
+      "sha256": "5f15bf7c08d5188f59d2867343bfa72c578cb7c332b667d05fa48e44ffa39b13"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10093703907.asset",
       "collision": false,
       "guid": "7970e1d3ff95063cf83438c02596ff7c",
-      "triangles": 1132,
-      "vertices": 3168,
+      "triangles": 1280,
+      "vertices": 3606,
       "bounds": [
         [
           151.39035034179688,
@@ -12810,14 +12810,14 @@
           828.71337890625
         ]
       ],
-      "sha256": "26a849dbfed94f554046e73e8082cfc561b405d6dc3823b9e7156ef763a74b66"
+      "sha256": "0aaf5cdff6f52c97dbaac0ac1918c9b6b0ce07c2c51fb6521a13e42252b14f61"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167154716.asset",
       "collision": false,
       "guid": "2bb246cf83c657df8112c75a7403436a",
-      "triangles": 990,
-      "vertices": 2710,
+      "triangles": 1138,
+      "vertices": 3146,
       "bounds": [
         [
           1967.2171630859375,
@@ -12830,14 +12830,14 @@
           832.4947509765625
         ]
       ],
-      "sha256": "f81f41095517d2ceee0f96919686335302f9dcd9632fab01e5f21e4c744406e0"
+      "sha256": "a9b757e4413a4abc3440321445825c79e97f78a423d6f5b5e98b937cd3336420"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_296299995.asset",
       "collision": false,
       "guid": "55eb166467d0edfb652094a678b95423",
-      "triangles": 964,
-      "vertices": 2656,
+      "triangles": 1112,
+      "vertices": 3098,
       "bounds": [
         [
           1773.0888671875,
@@ -12850,14 +12850,14 @@
           769.2675170898438
         ]
       ],
-      "sha256": "038c6c744b87bc61faf64dfa86e805d81937349f70bb36decf6a8a2380a42a5a"
+      "sha256": "f70490dac5cd9a24ef3a1722ea9b4c7dc85e28a6259e8f72b0360d0607181342"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_619352600.asset",
       "collision": false,
       "guid": "79e5443e64361c0000d02d18ebf4fcd0",
-      "triangles": 1264,
-      "vertices": 3556,
+      "triangles": 1412,
+      "vertices": 3998,
       "bounds": [
         [
           1930.81103515625,
@@ -12870,14 +12870,14 @@
           809.7019653320312
         ]
       ],
-      "sha256": "ad87dab848d22bb7c62fc5ad55818c584683f6aa608ab52be8f38802ddb51ec7"
+      "sha256": "70f6b88d2046fbc0220b7330c1451d1e0f514d73484ed444d6b4ef8dac0a3e5b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_4737815547.asset",
       "collision": false,
       "guid": "2a3465f8995e49c4f9976d45a64edc7e",
-      "triangles": 1080,
-      "vertices": 2986,
+      "triangles": 1228,
+      "vertices": 3424,
       "bounds": [
         [
           1738.2479248046875,
@@ -12890,14 +12890,14 @@
           790.0238647460938
         ]
       ],
-      "sha256": "611ea09848828a63103ccdc100cb23991cf110c6958f5c8164e811af239fbed0"
+      "sha256": "ec1f58840bcdc8c4d52f2fd04af98ba438c1d6fabd4ecea1057e931daee60a45"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_10632472567.asset",
       "collision": false,
       "guid": "1cf795abcd03e4a7d14cc1a69cd7b3c1",
-      "triangles": 640,
-      "vertices": 1812,
+      "triangles": 788,
+      "vertices": 2248,
       "bounds": [
         [
           1954.1497802734375,
@@ -12910,14 +12910,14 @@
           1027.1832275390625
         ]
       ],
-      "sha256": "c6d00167988b3f9868df507ea0842174d2e50205a81041184d8786fde7b0ad9b"
+      "sha256": "0220311fa71ce7f8f1ffdbc7086b27d564b996e7ec6ddab3e27f024f3364eeb4"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5164493729.asset",
       "collision": false,
       "guid": "e6d807e06f9e9e4d887fadc21ac02d2c",
-      "triangles": 1252,
-      "vertices": 3650,
+      "triangles": 1400,
+      "vertices": 4090,
       "bounds": [
         [
           835.130859375,
@@ -12930,14 +12930,14 @@
           109.74225616455078
         ]
       ],
-      "sha256": "5d5359613ba8b155f317b3505c9d305eb66e8fe94386959c97fcaf8effbbd355"
+      "sha256": "ef94f105f1dd2fb592ae8aa4ce2141a13f114c0764bdd42f959cab8ce2133a96"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134196.asset",
       "collision": false,
       "guid": "08d8ab88d88d4bea9fae9f63c4195aa8",
-      "triangles": 780,
-      "vertices": 2232,
+      "triangles": 928,
+      "vertices": 2670,
       "bounds": [
         [
           939.5415649414062,
@@ -12950,14 +12950,14 @@
           175.2447967529297
         ]
       ],
-      "sha256": "8b65233221667cd945af626addd59580d08de731a9eb3bb71a024a7e4acf4860"
+      "sha256": "d67118c5a4027d53a53041c6db62e25e6bdca08099e6c9b4aff89c632a65e7dc"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_9441917452.asset",
       "collision": false,
       "guid": "e8d67c43c3562fb9a0350abb226578c4",
-      "triangles": 768,
-      "vertices": 2192,
+      "triangles": 916,
+      "vertices": 2630,
       "bounds": [
         [
           768.8949584960938,
@@ -12970,14 +12970,14 @@
           35.859413146972656
         ]
       ],
-      "sha256": "e3fe6452648931558681c195144c354917e4a7eef203b0e8d22155586c0e118f"
+      "sha256": "86d7ce6fc1348696ead287c021a47de3a996078af13cab8eddc6b2368de9b47e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_13159240365.asset",
       "collision": false,
       "guid": "5024af6b0941592800b24d1eb73f0ac1",
-      "triangles": 878,
-      "vertices": 2514,
+      "triangles": 1026,
+      "vertices": 2952,
       "bounds": [
         [
           727.1343994140625,
@@ -12990,14 +12990,14 @@
           322.94677734375
         ]
       ],
-      "sha256": "939dbb514325c22b8a7656451ff277abe0b3bea43bce34c822da9e23404ee16e"
+      "sha256": "d3b300e8b069cf1f71ca92c35a3e5c7709a46c56ddec2347fd093b8122c4b56c"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_344931372.asset",
       "collision": false,
       "guid": "b8ea9e5cf7c832f47273af8fbb31a3ac",
-      "triangles": 864,
-      "vertices": 2480,
+      "triangles": 1012,
+      "vertices": 2918,
       "bounds": [
         [
           -151.23216247558594,
@@ -13010,14 +13010,14 @@
           510.2591247558594
         ]
       ],
-      "sha256": "08abbf13f79d3afb7a37029145f1fcecb74f48e9bc6fa615ed26980163cc270b"
+      "sha256": "8e3bfd997ab4d4e26302ba2b86a9473226200cc297f73efeac3d37893584d79f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_596254169.asset",
       "collision": false,
       "guid": "c5575c19eeee31bee680aa92bdff1f10",
-      "triangles": 694,
-      "vertices": 1828,
+      "triangles": 842,
+      "vertices": 2266,
       "bounds": [
         [
           -141.45327758789062,
@@ -13030,14 +13030,14 @@
           376.99737548828125
         ]
       ],
-      "sha256": "7efbe4c4a14126a0f3b2e7ce884e3b7780048fe9b4b8b9ca4914f2eda495c084"
+      "sha256": "4a4a9d7b3ca6212662f85e236bd83ab7198cae3528c131ba0d24867a95442e07"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2739591938.asset",
       "collision": false,
       "guid": "0cb8c9472368a69396a58c263ef43339",
-      "triangles": 808,
-      "vertices": 2162,
+      "triangles": 956,
+      "vertices": 2598,
       "bounds": [
         [
           -14.078254699707031,
@@ -13050,14 +13050,14 @@
           631.343017578125
         ]
       ],
-      "sha256": "6e7bf224f8e8fd54e2c54f0dfa5d06a77808269d0ba9051b6eb4862cd04dd57f"
+      "sha256": "f0b2d8f73af20eec847a5c2f5a23cade1572ad95f3956209c729a07b25cf1263"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_2742772108.asset",
       "collision": false,
       "guid": "ee19a625ed4b186551267c8f382e01bf",
-      "triangles": 768,
-      "vertices": 2192,
+      "triangles": 916,
+      "vertices": 2622,
       "bounds": [
         [
           9.37372875213623,
@@ -13070,14 +13070,14 @@
           619.7294311523438
         ]
       ],
-      "sha256": "19fdd0643fa45866667de40623de693ea16db4fd6071cc39fe29288bb820a419"
+      "sha256": "1726c97e3e10cd49e1ca4c3d4aba017df4f35261f6e97679b5926802f3c4467b"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_8387684466.asset",
       "collision": false,
       "guid": "f900ac5e11ca8a09f09ddc9f80bb6901",
-      "triangles": 878,
-      "vertices": 2512,
+      "triangles": 1026,
+      "vertices": 2950,
       "bounds": [
         [
           -74.90048217773438,
@@ -13090,14 +13090,14 @@
           458.969970703125
         ]
       ],
-      "sha256": "68fe5fbbf6de86c2617d8bdb3962872367b94b46505131e0223bf05ec121fd82"
+      "sha256": "3e14493c5cec9896ccef9de586d8b09e34bc8d89b21f40dc8414c15b94b33193"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_1693369710.asset",
       "collision": false,
       "guid": "87458c3055db9d155ec06e3bab3899ed",
-      "triangles": 1270,
-      "vertices": 3578,
+      "triangles": 1418,
+      "vertices": 4016,
       "bounds": [
         [
           1187.441162109375,
@@ -13110,14 +13110,14 @@
           187.91519165039062
         ]
       ],
-      "sha256": "4f3b3b069eec9a78f9b58da1a8eabab1f10ed91205c42bfc722b07108736579c"
+      "sha256": "a9ccea16feca716ef745e1fde40e5b8889bd10cbd2b1bdc758d6fc03fd69c551"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134197.asset",
       "collision": false,
       "guid": "5739c17187983c673c0c6ce109550408",
-      "triangles": 594,
-      "vertices": 1670,
+      "triangles": 742,
+      "vertices": 2108,
       "bounds": [
         [
           998.9749755859375,
@@ -13130,14 +13130,14 @@
           189.33363342285156
         ]
       ],
-      "sha256": "e3f64ca0d08c1cbad383b8921de2f982c03e1d436e93c959fbda8db57691f4da"
+      "sha256": "0b18c729db7f32268d40dc587b05e610829382e440da867b22dd6812d62225ae"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134199.asset",
       "collision": false,
       "guid": "aa81662bd8162f56c48cd7c3a89bd024",
-      "triangles": 772,
-      "vertices": 2204,
+      "triangles": 920,
+      "vertices": 2628,
       "bounds": [
         [
           1149.983154296875,
@@ -13150,14 +13150,14 @@
           252.00111389160156
         ]
       ],
-      "sha256": "8c4d4e40a14cf2c1e7e31356e387ca6d337517b636c61f40e24a2702a3a819d1"
+      "sha256": "5b8802f3bf8d32b8df237e1169c6388aa220e2fa3a943b6e3117c17aea29d7a6"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134200.asset",
       "collision": false,
       "guid": "c7f3c0374bbd8fdf6c39052a9f8392b4",
-      "triangles": 606,
-      "vertices": 1554,
+      "triangles": 754,
+      "vertices": 1992,
       "bounds": [
         [
           1248.6910400390625,
@@ -13170,14 +13170,14 @@
           106.4202880859375
         ]
       ],
-      "sha256": "bb01a18c21d243634e80c1b21836768169538ac32d9bc206e9914b7e24dbdaef"
+      "sha256": "a66497f7fbb1a71a796af2952a88a9766d206482cb0ab7186a674403e6e1ad66"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5167134201.asset",
       "collision": false,
       "guid": "142650c5adb74b3352b166198f239e26",
-      "triangles": 1006,
-      "vertices": 2922,
+      "triangles": 1154,
+      "vertices": 3358,
       "bounds": [
         [
           1217.3099365234375,
@@ -13190,14 +13190,14 @@
           0.47087711095809937
         ]
       ],
-      "sha256": "a15ef8f8e847a4bbe67d8a3ab5717ff896546a9e5864b020f6ab2daa78018247"
+      "sha256": "b8e28a7e34118ea243954dea07bdbb1a72db196af2bd9bfe95449fdfd971370e"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_395361505.asset",
       "collision": false,
       "guid": "27dc6e6d6fe3987dd81e8aa5271c9b4e",
-      "triangles": 730,
-      "vertices": 2086,
+      "triangles": 878,
+      "vertices": 2522,
       "bounds": [
         [
           757.219482421875,
@@ -13210,14 +13210,14 @@
           706.6703491210938
         ]
       ],
-      "sha256": "2da79bbd24b8deb5a5357ce23ecdd8a448d31cda8b01569b95db09938c37c68d"
+      "sha256": "9abcfda9c5c7957c32e9c0ad4649f9ad520410494af54520b7bf7b1101f41180"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5142628276.asset",
       "collision": false,
       "guid": "ea5058951c1019f2f2d59699153c8a7d",
-      "triangles": 1000,
-      "vertices": 2896,
+      "triangles": 1148,
+      "vertices": 3334,
       "bounds": [
         [
           713.574951171875,
@@ -13230,14 +13230,14 @@
           665.6688232421875
         ]
       ],
-      "sha256": "13e316ef5b86f2eacfca606bc952c8e47ec486a4008da03b57b211cbb7921a64"
+      "sha256": "c5e51f96ffb13dd47164450fb30033119546a8b6e5b1bb8088350dcc6b2e8736"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5164493727.asset",
       "collision": false,
       "guid": "67ae3a0530e5bf61da1a198c70a25fcf",
-      "triangles": 722,
-      "vertices": 2066,
+      "triangles": 870,
+      "vertices": 2488,
       "bounds": [
         [
           535.4390258789062,
@@ -13250,14 +13250,14 @@
           549.902587890625
         ]
       ],
-      "sha256": "5991ba7d3d8fad789508d20721f253b0fda0326fb70437bf3710e4246c7095b8"
+      "sha256": "58f0a47385d55fd4e77ff1ddce44631516860bcab8d0d49ce7eeea74dcebe760"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5164493728.asset",
       "collision": false,
       "guid": "d2750a461ed21b2caddbc29828fe03fb",
-      "triangles": 768,
-      "vertices": 2192,
+      "triangles": 916,
+      "vertices": 2636,
       "bounds": [
         [
           523.25537109375,
@@ -13270,14 +13270,14 @@
           552.2155151367188
         ]
       ],
-      "sha256": "f3c1849560bd08af605452cec09f89e627f3df5776c0434f2b8141ec3a4abcd5"
+      "sha256": "fa7a03d9ff5481d515ace913566f22f1529266db24ab978133fc66509a3d9d4f"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5166506000.asset",
       "collision": false,
       "guid": "37c73b2c47986dfa7390f90e9ca1aee6",
-      "triangles": 734,
-      "vertices": 2098,
+      "triangles": 882,
+      "vertices": 2536,
       "bounds": [
         [
           827.1925659179688,
@@ -13290,14 +13290,14 @@
           687.4802856445312
         ]
       ],
-      "sha256": "eb9da653e3eb6d644f5a21ea919b38ee0d620830357583795c58fd04444b36e7"
+      "sha256": "0f904a95c9d9697ab3bfa0446d2d601c56f19ef968fb682c37e2ba9d175ff153"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_259262512.asset",
       "collision": false,
       "guid": "2f787563835556dc3bfada7f5f767663",
-      "triangles": 838,
-      "vertices": 2286,
+      "triangles": 986,
+      "vertices": 2724,
       "bounds": [
         [
           -148.78399658203125,
@@ -13310,14 +13310,14 @@
           184.0271759033203
         ]
       ],
-      "sha256": "b31a2631ffd53a3a8b7c3d2b27197a1bdeb3b4257412331233c80acb23340421"
+      "sha256": "c78834337308bf56d7ccce87febb8c5a443015a03c8f9097f206bcd5a876c039"
     },
     {
       "path": "Assets/Turku/Meshes/Detail045_Bus_stop_node_5263324812.asset",
       "collision": false,
       "guid": "f2e786d1af1320d5869cc4c0a3dedfc0",
-      "triangles": 706,
-      "vertices": 1968,
+      "triangles": 854,
+      "vertices": 2406,
       "bounds": [
         [
           1873.49658203125,
@@ -13330,7 +13330,7 @@
           380.99615478515625
         ]
       ],
-      "sha256": "6ef9065028df1cfa8cbe4fb7a742aee49d8c38e129298d4fac2aa95c0b602eba"
+      "sha256": "9e0e52363c0c6a0e9628e45e8325966f3d5e09586a7e0d02dfd86a65564b6a9b"
     }
   ],
   "scene_ids": [
